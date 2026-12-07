@@ -314,8 +314,6 @@ export default {
           ).bind(user.id).run();
 
         } else {
-          // Google accounts use Google authentication.
-          // No temporary password hash is needed.
           stage = "database_user_insert";
 
           const userId = crypto.randomUUID();
@@ -338,7 +336,7 @@ export default {
         const sessionToken = await createSession(env, user.id);
 
         const headers = new Headers({
-          Location: "/",
+          Location: "/dashboard.html",
           "Cache-Control": "no-store"
         });
 
@@ -460,7 +458,6 @@ export default {
 
           const parts = user.password_hash.split("$");
 
-          // Google-only accounts cannot use password login.
           if (parts.length !== 4 || parts[0] !== "pbkdf2") {
             return json({ error: "Invalid email or password" }, 401);
           }
