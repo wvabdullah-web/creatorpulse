@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | CreatorPulse</title>
+
   <style>
     * { box-sizing: border-box; }
 
@@ -55,7 +56,10 @@
       cursor: pointer;
     }
 
-    button:disabled { opacity: .6; cursor: wait; }
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
 
     .google-btn {
       display: block;
@@ -78,7 +82,11 @@
       font-size: 13px;
     }
 
-    #message { margin-top: 18px; line-height: 1.5; }
+    #message {
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+
     a { color: #38bdf8; }
 
     .foot {
@@ -88,6 +96,7 @@
     }
   </style>
 </head>
+
 <body>
   <main class="card">
     <h1>Welcome back</h1>
@@ -128,7 +137,12 @@
     </p>
 
     <p class="foot">
-      Don't have an account? <a href="signup.html">Sign up</a>
+      Don't have an account?
+      <a href="signup.html">Sign up</a>
+    </p>
+
+    <p class="foot">
+      <a href="/">Back to Home</a>
     </p>
   </main>
 
@@ -146,7 +160,9 @@
       try {
         const response = await fetch("/api/login", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json"
+          },
           body: JSON.stringify({
             email: document.getElementById("email").value,
             password: document.getElementById("password").value
@@ -156,11 +172,15 @@
         const data = await response.json();
 
         if (response.ok) {
-          message.textContent = "Login successful!";
-        } else {
-          message.textContent = data.error || "Login failed.";
+          message.textContent = "Login successful! Opening dashboard...";
+
+          window.location.href = "/dashboard.html";
+          return;
         }
-      } catch {
+
+        message.textContent = data.error || "Login failed.";
+
+      } catch (error) {
         message.textContent = "Network error. Please try again.";
       } finally {
         button.disabled = false;
