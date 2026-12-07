@@ -387,7 +387,8 @@ export default {
           });
         }
 
-        if (url.method !== "POST" && url.pathname !== "/api/me") {
+        // Corrected: use request.method, not url.method
+        if (request.method !== "POST" && url.pathname !== "/api/me") {
           return json({ error: "Method not allowed" }, 405);
         }
 
