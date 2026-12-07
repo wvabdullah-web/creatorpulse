@@ -111,7 +111,7 @@ async function getUser(request, env) {
 
   const tokenHash = toHex(await sha256(token));
 
-  const result = await env.DB.prepare(`
+  return await env.DB.prepare(`
     SELECT users.id, users.email, users.email_verified
     FROM sessions
     JOIN users ON users.id = sessions.user_id
@@ -119,8 +119,6 @@ async function getUser(request, env) {
       AND sessions.expires_at > ?
       AND users.email_verified = 1
   `).bind(tokenHash, new Date().toISOString()).first();
-
-  return result || null;
 }
 
 async function verifyGoogleIdToken(idToken, expectedClientId, expectedNonce) {
@@ -144,7 +142,7 @@ async function verifyGoogleIdToken(idToken, expectedClientId, expectedNonce) {
   );
 
   if (!keysResponse.ok) {
-    throw new Error("Could not verify Google token");
+    throw new Error("Could not retrieve Google signing keys");
   }
 
   const keyData = await keysResponse.json();
@@ -173,6 +171,7 @@ async function verifyGoogleIdToken(idToken, expectedClientId, expectedNonce) {
   if (!signatureValid) throw new Error("Invalid Google signature");
 
   const now = Math.floor(Date.now() / 1000);
+
   const validIssuer =
     payload.iss === "https://accounts.google.com" ||
     payload.iss === "accounts.google.com";
@@ -210,15 +209,19 @@ export default {
       const state = base64url(
         crypto.getRandomValues(new Uint8Array(32))
       );
+
       const nonce = base64url(
         crypto.getRandomValues(new Uint8Array(32))
       );
+
       const verifier = base64url(
         crypto.getRandomValues(new Uint8Array(32))
       );
+
       const challenge = base64url(await sha256(verifier));
 
       const redirectUri = url.origin + "/auth/google/callback";
+
       const googleUrl = new URL(
         "https://accounts.google.com/o/oauth2/v2/auth"
       );
@@ -242,10 +245,12 @@ export default {
         "Set-Cookie",
         `cp_google_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
       );
+
       headers.append(
         "Set-Cookie",
         `cp_google_nonce=${nonce}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
       );
+
       headers.append(
         "Set-Cookie",
         `cp_google_verifier=${verifier}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
@@ -254,7 +259,7 @@ export default {
       return new Response(null, { status: 302, headers });
     }
 
-    // Google login callback
+    // Google callback
     if (url.pathname === "/auth/google/callback") {
       if (request.method !== "GET") {
         return json({ error: "Method not allowed" }, 405);
@@ -292,6 +297,8 @@ export default {
         );
       }
 
+      let stage = "token_exchange";
+
       try {
         const redirectUri = url.origin + "/auth/google/callback";
 
@@ -314,9 +321,7 @@ export default {
         );
 
         if (!tokenResponse.ok) {
-          const errorDetails = await tokenResponse.text();
-          console.error("Google token exchange failed:", errorDetails);
-          throw new Error("Google token exchange failed");
+          throw new Error("Google token exchange rejected");
         }
 
         const tokens = await tokenResponse.json();
@@ -325,6 +330,8 @@ export default {
           throw new Error("Google did not return an ID token");
         }
 
+        stage = "google_token_verification";
+
         const identity = await verifyGoogleIdToken(
           tokens.id_token,
           env.GOOGLE_CLIENT_ID,
@@ -332,6 +339,8 @@ export default {
         );
 
         const email = String(identity.email).trim().toLowerCase();
+
+        stage = "database_user_lookup";
 
         let user = await env.DB.prepare(
           "SELECT id FROM users WHERE email = ?"
@@ -343,9 +352,11 @@ export default {
           ).bind(user.id).run();
         } else {
           const userId = crypto.randomUUID();
+
           const randomPassword = toHex(
             crypto.getRandomValues(new Uint8Array(32))
           );
+
           const passwordResult = await hashPassword(randomPassword);
 
           await env.DB.prepare(`
@@ -359,6 +370,8 @@ export default {
 
           user = { id: userId };
         }
+
+        stage = "session_creation";
 
         const sessionToken = await createSession(env, user.id);
 
@@ -376,7 +389,7 @@ export default {
         return new Response(null, { status: 302, headers });
 
       } catch (error) {
-        console.error("Google login callback error:", error);
+        console.error("CreatorPulse Google login failed:", stage, error);
 
         const headers = new Headers({
           "Content-Type": "text/plain; charset=utf-8",
@@ -388,7 +401,8 @@ export default {
         );
 
         return new Response(
-          "Google login failed. Please try again.",
+          "Google login failed at stage: " + stage +
+          ". Please share this stage with support.",
           { status: 400, headers }
         );
       }
@@ -416,6 +430,7 @@ export default {
 
         if (url.pathname === "/api/signup") {
           const body = await request.json();
+
           const email = String(body.email || "").trim().toLowerCase();
           const password = String(body.password || "");
 
@@ -460,6 +475,7 @@ export default {
 
         if (url.pathname === "/api/login") {
           const body = await request.json();
+
           const email = String(body.email || "").trim().toLowerCase();
           const password = String(body.password || "");
 
@@ -547,7 +563,7 @@ export default {
         return json({ error: "API route not found" }, 404);
 
       } catch (error) {
-        console.error("API error:", error);
+        console.error("CreatorPulse API error:", error);
         return json({ error: "Something went wrong" }, 500);
       }
     }
