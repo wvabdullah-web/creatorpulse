@@ -36,11 +36,7 @@ async function hashPassword(password, saltHex) {
     : crypto.getRandomValues(new Uint8Array(16));
 
   const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"]
+    "raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]
   );
 
   const bits = await crypto.subtle.deriveBits(
@@ -112,6 +108,7 @@ async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
   const header = JSON.parse(
     new TextDecoder().decode(fromBase64url(parts[0]))
   );
+
   const payload = JSON.parse(
     new TextDecoder().decode(fromBase64url(parts[1]))
   );
@@ -125,6 +122,7 @@ async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
 
   const keys = await response.json();
   const jwk = keys.keys.find(k => k.kid === header.kid);
+
   if (!jwk) throw new Error("Google signing key not found");
 
   const publicKey = await crypto.subtle.importKey(
@@ -169,6 +167,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // GOOGLE LOGIN START
     if (url.pathname === "/auth/google") {
       if (request.method !== "GET") {
         return json({ error: "Method not allowed" }, 405);
@@ -205,10 +204,12 @@ export default {
         "Set-Cookie",
         `cp_google_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
       );
+
       headers.append(
         "Set-Cookie",
         `cp_google_nonce=${nonce}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
       );
+
       headers.append(
         "Set-Cookie",
         `cp_google_verifier=${verifier}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
@@ -217,6 +218,7 @@ export default {
       return new Response(null, { status: 302, headers });
     }
 
+    // GOOGLE LOGIN CALLBACK
     if (url.pathname === "/auth/google/callback") {
       if (request.method !== "GET") {
         return json({ error: "Method not allowed" }, 405);
@@ -277,6 +279,7 @@ export default {
         }
 
         const tokens = await tokenResponse.json();
+
         if (!tokens.id_token) {
           throw new Error("Google ID token missing");
         }
@@ -311,24 +314,21 @@ export default {
           ).bind(user.id).run();
 
         } else {
-          stage = "password_hash_creation";
+          // Google accounts use Google authentication.
+          // No temporary password hash is needed.
+          stage = "database_user_insert";
 
           const userId = crypto.randomUUID();
-          const randomPassword = toHex(
-            crypto.getRandomValues(new Uint8Array(32))
-          );
-
-          const passwordResult = await hashPassword(randomPassword);
-
-          const passwordHash =
-            `pbkdf2$310000$${passwordResult.salt}$${passwordResult.hash}`;
-
-          stage = "database_user_insert";
+          const googleOnlyPassword = "google$" + crypto.randomUUID();
 
           await env.DB.prepare(`
             INSERT INTO users (id, email, password_hash, email_verified)
             VALUES (?, ?, ?, 1)
-          `).bind(userId, email, passwordHash).run();
+          `).bind(
+            userId,
+            email,
+            googleOnlyPassword
+          ).run();
 
           user = { id: userId };
         }
@@ -369,6 +369,7 @@ export default {
       }
     }
 
+    // API ROUTES
     if (url.pathname.startsWith("/api/")) {
       try {
         if (url.pathname === "/api/health" && request.method === "GET") {
@@ -459,6 +460,7 @@ export default {
 
           const parts = user.password_hash.split("$");
 
+          // Google-only accounts cannot use password login.
           if (parts.length !== 4 || parts[0] !== "pbkdf2") {
             return json({ error: "Invalid email or password" }, 401);
           }
