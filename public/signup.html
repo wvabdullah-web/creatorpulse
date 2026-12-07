@@ -2,474 +2,538 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Your Free Account | CreatorPulse</title>
-<meta name="description" content="Join CreatorPulse and explore tools to analyze, optimize and grow your YouTube channel.">
-<style>
-:root {
-  --bg: #060d19;
-  --panel: #0d192b;
-  --border: #203653;
-  --blue: #258cff;
-  --cyan: #23c5df;
-  --muted: #91a4bd;
-  --white: #f5f9ff;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 28px;
-  font-family: Inter, Arial, sans-serif;
-  color: var(--white);
-  background:
-    radial-gradient(ellipse at 15% 15%, #12376a66, transparent 42%),
-    radial-gradient(ellipse at 85% 85%, #087c9560, transparent 38%),
-    var(--bg);
-}
-a { color: inherit; text-decoration: none; }
-.topbar {
-  max-width: 1180px;
-  margin: 0 auto 35px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.brand {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -.8px;
-}
-.brand span {
-  color: var(--cyan);
-}
-.top-login {
-  color: #b9c9dd;
-  font-size: 14px;
-}
-.top-login a {
-  color: #55bdff;
-  font-weight: 700;
-  margin-left: 5px;
-}
-.layout {
-  width: 100%;
-  max-width: 1050px;
-  min-height: 610px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 440px;
-  overflow: hidden;
-  border: 1px solid #25405f;
-  border-radius: 25px;
-  background: #0a1525e8;
-  box-shadow: 0 30px 100px #0008;
-}
-.intro {
-  padding: 65px 55px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 20% 25%, #1764b044, transparent 38%),
-    linear-gradient(145deg, #102744, #091525 75%);
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #75dfff;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.7px;
-  text-transform: uppercase;
-}
-.eyebrow:before {
-  content: "";
-  width: 23px;
-  height: 2px;
-  background: var(--cyan);
-}
-h1 {
-  margin: 23px 0 17px;
-  max-width: 490px;
-  font-size: clamp(37px, 5vw, 54px);
-  line-height: 1.08;
-  letter-spacing: -2px;
-}
-h1 span {
-  background: linear-gradient(90deg, #42a6ff, #39e0e1);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.intro-text {
-  max-width: 430px;
-  color: #a8bad0;
-  font-size: 16px;
-  line-height: 1.8;
-}
-.benefits {
-  display: grid;
-  gap: 17px;
-  margin-top: 34px;
-}
-.benefit {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  color: #dceaff;
-  font-size: 14px;
-}
-.check {
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #238ecb;
-  border-radius: 8px;
-  color: #54d9e9;
-  background: #123c5a;
-  font-weight: 800;
-}
-.tagline {
-  margin-top: 48px;
-  color: #6f89a8;
-  font-size: 12px;
-  letter-spacing: 1.4px;
-}
-.signup-area {
-  padding: 48px 38px;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  background: linear-gradient(160deg, #101f34, #0b1728);
-}
-.form-heading {
-  margin-bottom: 25px;
-}
-.form-heading h2 {
-  margin: 0 0 9px;
-  font-size: 29px;
-  letter-spacing: -.7px;
-}
-.form-heading p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-.google {
-  min-height: 49px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid #d8e1ec;
-  border-radius: 10px;
-  background: #fff;
-  color: #182334;
-  font-size: 14px;
-  font-weight: 700;
-  transition: transform .2s, background .2s;
-}
-.google:hover {
-  background: #edf5ff;
-  transform: translateY(-2px);
-}
-.google-mark {
-  font-size: 20px;
-  font-weight: 900;
-  color: #4285f4;
-}
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin: 22px 0;
-  color: #71869f;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-.divider:before, .divider:after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: #293d56;
-}
-label {
-  display: block;
-  margin: 16px 0 8px;
-  color: #dce8f7;
-  font-size: 13px;
-  font-weight: 600;
-}
-input {
-  width: 100%;
-  height: 49px;
-  padding: 0 14px;
-  border: 1px solid #2b4260;
-  border-radius: 9px;
-  outline: none;
-  background: #081321;
-  color: white;
-  font-size: 14px;
-  transition: border .2s, box-shadow .2s;
-}
-input::placeholder { color: #647b96; }
-input:focus {
-  border-color: #299eff;
-  box-shadow: 0 0 0 3px #258cff20;
-}
-.password-wrap { position: relative; }
-.password-wrap input { padding-right: 70px; }
-.show-password {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 49px;
-  padding: 0 13px;
-  border: 0;
-  background: transparent;
-  color: #69bfff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.submit {
-  width: 100%;
-  height: 51px;
-  margin-top: 25px;
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(100deg, #1879f5, #17b9d4);
-  color: white;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 9px 25px #087edb35;
-  transition: transform .2s, filter .2s;
-}
-.submit:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
-}
-.submit:disabled {
-  opacity: .65;
-  cursor: wait;
-  transform: none;
-}
-.message {
-  min-height: 20px;
-  margin-top: 14px;
-  color: #80d9f4;
-  font-size: 13px;
-  line-height: 1.6;
-  text-align: center;
-}
-.bottom-login {
-  margin-top: 20px;
-  color: #91a4bd;
-  font-size: 13px;
-  text-align: center;
-}
-.bottom-login a {
-  color: #55bdff;
-  font-weight: 700;
-}
-.terms {
-  margin-top: 19px;
-  color: #71859e;
-  font-size: 11px;
-  line-height: 1.7;
-  text-align: center;
-}
-.home-link {
-  display: block;
-  margin: 24px auto 0;
-  color: #91a4bd;
-  font-size: 12px;
-  text-align: center;
-}
-.home-link:hover { color: white; }
-@media(max-width: 850px) {
-  .layout { grid-template-columns: 1fr 400px; }
-  .intro { padding: 45px 32px; }
-  .signup-area { padding: 40px 28px; }
-}
-@media(max-width: 700px) {
-  body { padding: 18px 14px 30px; }
-  .topbar { margin-bottom: 22px; }
-  .brand { font-size: 22px; }
-  .layout {
-    max-width: 470px;
-    grid-template-columns: 1fr;
-    border-radius: 19px;
-  }
-  .intro { padding: 35px 27px 27px; }
-  h1 { font-size: 37px; }
-  .intro-text { font-size: 14px; }
-  .benefits { gap: 12px; margin-top: 23px; }
-  .tagline { margin-top: 25px; }
-  .signup-area { padding: 34px 25px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | CreatorPulse</title>
+  <meta name="description" content="Create your free CreatorPulse account.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080d1b;
+      color: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      padding: 23px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .nav-link {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .nav-link:hover {
+      color: #38bdf8;
+    }
+
+    .main {
+      min-height: calc(100vh - 75px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 20px 65px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1050px;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .intro h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro p {
+      color: #9aa8c0;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 440px;
+    }
+
+    .benefits {
+      margin-top: 30px;
+      display: grid;
+      gap: 17px;
+    }
+
+    .benefit {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .benefit span {
+      color: #38bdf8;
+      margin-right: 10px;
+    }
+
+    .card {
+      background: #111a2e;
+      border: 1px solid #263751;
+      border-radius: 20px;
+      padding: 34px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    }
+
+    .card h2 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .google-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #17243b;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .google-btn:hover {
+      border-color: #38bdf8;
+      background: #1b2b45;
+    }
+
+    .google-icon {
+      width: 19px;
+      height: 19px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 23px 0;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #29364b;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 47px;
+      padding: 0 14px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background: #0b1426;
+      color: white;
+      outline: none;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .field input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56,189,248,.1);
+    }
+
+    .field input::placeholder {
+      color: #64748b;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 75px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #38bdf8;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .hint {
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 49px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(100deg, #2563eb, #0891b2);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: .2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37,99,235,.25);
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(34,197,94,.1);
+      border: 1px solid rgba(34,197,94,.3);
+      color: #86efac;
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(239,68,68,.1);
+      border: 1px solid rgba(239,68,68,.3);
+      color: #fca5a5;
+    }
+
+    .bottom-text {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      margin-top: 22px;
+    }
+
+    .bottom-text a {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .terms {
+      text-align: center;
+      color: #64748b;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 850px) {
+      .container {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        gap: 35px;
+      }
+
+      .intro {
+        text-align: center;
+      }
+
+      .intro p {
+        margin: auto;
+      }
+
+      .benefits {
+        display: none;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .navbar {
+        padding: 20px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .card {
+        padding: 25px 20px;
+      }
+
+      .main {
+        padding: 20px 15px 45px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="topbar">
-  <a class="brand" href="/">Creator<span>Pulse</span></a>
-  <div class="top-login">
-    Already a member?
-    <a href="/login.html">Login</a>
-  </div>
-</header>
+  <header class="navbar">
+    <a href="/" class="logo">Creator<span>Pulse</span></a>
+    <a href="/" class="nav-link">← Back to Home</a>
+  </header>
 
-<main class="layout">
-  <section class="intro">
-    <div class="eyebrow">Your creator journey starts here</div>
+  <main class="main">
+    <div class="container">
 
-    <h1>Build smarter.<br><span>Grow faster.</span></h1>
+      <section class="intro">
+        <h1>
+          Build smarter.<br>
+          <span class="gradient">Grow faster.</span>
+        </h1>
 
-    <p class="intro-text">
-      Take your YouTube journey to the next level.
-      Explore CreatorPulse tools designed to help you
-      understand your channel, improve your content
-      strategy and grow with confidence.
-    </p>
+        <p>
+          Join CreatorPulse and discover powerful tools to
+          analyze your YouTube channel, optimize your content
+          and make smarter creator decisions.
+        </p>
 
-    <div class="benefits">
-      <div class="benefit">
-        <span class="check">✓</span>
-        Explore creator-focused tools
-      </div>
-      <div class="benefit">
-        <span class="check">✓</span>
-        Discover channel insights and ideas
-      </div>
-      <div class="benefit">
-        <span class="check">✓</span>
-        Start with a free account
-      </div>
+        <div class="benefits">
+          <div class="benefit"><span>✓</span> Free account registration</div>
+          <div class="benefit"><span>✓</span> Powerful creator dashboard</div>
+          <div class="benefit"><span>✓</span> YouTube growth tools</div>
+          <div class="benefit"><span>✓</span> No paid plans or subscriptions</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Create your account</h2>
+        <p class="subtitle">Start your creator journey with CreatorPulse.</p>
+
+        <a href="/auth/google" class="google-btn">
+          <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.62 5.91c4.45-4.11 7.15-10.17 7.15-17.56z"/>
+            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.79l-7.62-5.91c-2.11 1.42-4.81 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Continue with Google
+        </a>
+
+        <div class="divider">OR SIGN UP WITH EMAIL</div>
+
+        <form id="signupForm">
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a strong password"
+                minlength="12"
+                autocomplete="new-password"
+                required
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                id="togglePassword"
+              >Show</button>
+            </div>
+
+            <p class="hint">Use at least 12 characters.</p>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Create Free Account →
+          </button>
+
+          <div class="message" id="message" role="status"></div>
+
+        </form>
+
+        <p class="bottom-text">
+          Already have an account?
+          <a href="/login.html">Log in</a>
+        </p>
+
+        <p class="terms">
+          By creating an account, you agree to use CreatorPulse
+          responsibly.
+        </p>
+
+      </section>
     </div>
+  </main>
 
-    <div class="tagline">ANALYZE. OPTIMIZE. GROW.</div>
-  </section>
+  <script>
+    const form = document.getElementById("signupForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+    const togglePassword = document.getElementById("togglePassword");
 
-  <section class="signup-area">
-    <div class="form-heading">
-      <h2>Create your account</h2>
-      <p>Join CreatorPulse for free. Your creator journey starts today.</p>
-    </div>
+    // Redirect users who already have an active session.
+    async function checkExistingSession() {
+      try {
+        const response = await fetch("/api/me", {
+          credentials: "same-origin",
+          cache: "no-store"
+        });
 
-    <a class="google" href="/auth/google">
-      <span class="google-mark">G</span>
-      Continue with Google
-    </a>
+        if (response.ok) {
+          window.location.replace("/dashboard.html");
+        }
+      } catch (error) {
+        console.log("Session check unavailable.");
+      }
+    }
 
-    <div class="divider">OR SIGN UP WITH EMAIL</div>
+    checkExistingSession();
 
-    <form id="signupForm">
-      <label for="email">Email address</label>
-      <input
-        id="email"
-        type="email"
-        placeholder="you@example.com"
-        autocomplete="email"
-        required
-      >
+    // Show and hide password.
+    togglePassword.addEventListener("click", function () {
+      const isHidden = passwordInput.type === "password";
 
-      <label for="password">Password</label>
-      <div class="password-wrap">
-        <input
-          id="password"
-          type="password"
-          placeholder="Create a password (8+ characters)"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        >
-        <button class="show-password" type="button" id="togglePassword">
-          Show
-        </button>
-      </div>
-
-      <button class="submit" id="submitButton" type="submit">
-        Create Free Account
-      </button>
-    </form>
-
-    <div class="message" id="message" role="status" aria-live="polite"></div>
-
-    <div class="bottom-login">
-      Already have an account? <a href="/login.html">Sign in</a>
-    </div>
-
-    <div class="terms">
-      By creating an account, you agree to use CreatorPulse responsibly.
-    </div>
-
-    <a class="home-link" href="/">← Back to CreatorPulse</a>
-  </section>
-</main>
-
-<script>
-const form = document.getElementById("signupForm");
-const message = document.getElementById("message");
-const submitButton = document.getElementById("submitButton");
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
-
-togglePassword.addEventListener("click", function () {
-  const isHidden = passwordInput.type === "password";
-  passwordInput.type = isHidden ? "text" : "password";
-  togglePassword.textContent = isHidden ? "Hide" : "Show";
-});
-
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  message.textContent = "Creating your account...";
-  submitButton.disabled = true;
-  submitButton.textContent = "Please wait...";
-
-  try {
-    const response = await fetch("/api/signup", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email: document.getElementById("email").value.trim(),
-        password: passwordInput.value
-      })
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePassword.textContent = isHidden ? "Hide" : "Show";
     });
 
-    const data = await response.json();
+    // Email signup.
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
 
-    if (response.ok) {
-      message.textContent =
-        data.message ||
-        "Account created. Please follow the next verification instructions when available.";
-      form.reset();
-      passwordInput.type = "password";
-      togglePassword.textContent = "Show";
-    } else {
-      message.textContent =
-        data.error || "Signup failed. Please try again.";
-    }
-  } catch (error) {
-    message.textContent = "Connection error. Please try again.";
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Create Free Account";
-  }
-});
-</script>
+      message.className = "message";
+      message.textContent = "";
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (password.length < 12) {
+        message.textContent = "Password must be at least 12 characters.";
+        message.className = "message error";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating account...";
+
+      try {
+        const response = await fetch("/api/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            email: email,
+            password: password
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          message.textContent = data.message ||
+            "Account created. Email verification setup is still pending.";
+          message.className = "message success";
+          form.reset();
+          passwordInput.type = "password";
+          togglePassword.textContent = "Show";
+        } else {
+          message.textContent = data.error ||
+            data.message ||
+            "Unable to create your account. Please try again.";
+          message.className = "message error";
+        }
+
+      } catch (error) {
+        message.textContent =
+          "Connection error. Please check your internet and try again.";
+        message.className = "message error";
+
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Free Account →";
+      }
+    });
+  </script>
 
 </body>
 </html>
