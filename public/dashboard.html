@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - CreatorPulse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#07111f;color:#fff}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0c192a;border-right:1px solid #20334c;padding:25px 17px;flex-shrink:0}
+.logo{font-size:25px;font-weight:bold;color:#31baff;margin:5px 10px 35px}
+.nav-title{font-size:11px;color:#71849e;margin:20px 12px 10px;text-transform:uppercase;letter-spacing:1px}
+.nav a{display:block;padding:13px 12px;margin:5px 0;border-radius:8px;color:#aebed2;text-decoration:none;font-size:14px}
+.nav a.active,.nav a:hover{background:#142d49;color:#43c4ff}
+.main{flex:1;min-width:0;padding:30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
+.topbar h1{font-size:25px;margin:0}
+.account{font-size:13px;color:#9eb1c9;background:#10243a;padding:11px 15px;border-radius:9px;overflow-wrap:anywhere}
+.welcome{background:linear-gradient(110deg,#102e50,#10466a);border:1px solid #17618c;padding:28px;border-radius:16px;margin-bottom:28px}
+.welcome h2{font-size:25px;margin:0 0 10px}
+.welcome p{color:#c2d8ec;margin:0;line-height:1.6}
+.section-title{font-size:19px;margin:30px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#101f32;border:1px solid #203650;border-radius:13px;padding:21px;min-height:165px}
+.card-icon{font-size:25px;margin-bottom:17px}
+.card h3{font-size:16px;margin:0 0 9px}
+.card p{font-size:13px;color:#9aadc4;line-height:1.6;margin:0 0 15px}
+.tag{display:inline-block;background:#123653;color:#55caff;padding:6px 9px;border-radius:20px;font-size:11px}
+.quick{display:flex;flex-wrap:wrap;gap:12px}
+.quick a{display:inline-block;padding:12px 17px;border-radius:8px;background:#117fce;color:white;text-decoration:none;font-size:13px}
+.quick a.secondary{background:#152b43;color:#c9d9ea}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid #20334c;color:#71849e;font-size:12px}
+#message{color:#ffbd70;margin-top:20px;font-size:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:17px}
+ .logo{margin:5px 8px 15px}
+ .nav{display:flex;overflow-x:auto;gap:5px}
+ .nav a{white-space:nowrap}
+ .nav-title{display:none}
+ .main{padding:20px 15px}
+ .cards{grid-template-columns:1fr}
+ .topbar{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">CreatorPulse</div>
+  <div class="nav-title">Workspace</div>
+  <nav class="nav">
+    <a class="active" href="/dashboard.html">Overview</a>
+    <a href="/index.html">Home</a>
+    <a href="/index.html#features">Features</a>
+    <a href="/login.html" id="logout">Logout</a>
+  </nav>
+  <div class="nav-title">Your Tools</div>
+  <nav class="nav">
+    <a href="#analytics">Channel Analytics</a>
+    <a href="#seo">YouTube SEO</a>
+    <a href="#competitors">Competitor Research</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <h1>Dashboard</h1>
+    <div class="account" id="userEmail">Checking account...</div>
+  </div>
+
+  <section class="welcome">
+    <h2>Welcome to CreatorPulse! 👋</h2>
+    <p>Your creator workspace is ready. Explore your tools and grow your YouTube channel with smarter insights.</p>
+  </section>
+
+  <h2 class="section-title">Your Creator Tools</h2>
+
+  <section class="cards">
+    <article class="card" id="analytics">
+      <div class="card-icon">📊</div>
+      <h3>Channel Analytics</h3>
+      <p>Understand channel performance and track important growth metrics.</p>
+      <span class="tag">Coming Soon</span>
+    </article>
+
+    <article class="card" id="seo">
+      <div class="card-icon">🔎</div>
+      <h3>YouTube SEO</h3>
+      <p>Plan better titles, keywords and descriptions for your videos.</p>
+      <span class="tag">Coming Soon</span>
+    </article>
+
+    <article class="card" id="competitors">
+      <div class="card-icon">🎯</div>
+      <h3>Competitor Research</h3>
+      <p>Explore other channels and discover content opportunities.</p>
+      <span class="tag">Coming Soon</span>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">💡</div>
+      <h3>Video Ideas</h3>
+      <p>Discover content ideas for your next YouTube videos.</p>
+      <span class="tag">Coming Soon</span>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🏷️</div>
+      <h3>Tag Generator</h3>
+      <p>Find relevant tags to help organize your video content.</p>
+      <span class="tag">Coming Soon</span>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">📝</div>
+      <h3>Title Generator</h3>
+      <p>Explore ideas for clear and engaging video titles.</p>
+      <span class="tag">Coming Soon</span>
+    </article>
+  </section>
+
+  <h2 class="section-title">Quick Access</h2>
+  <div class="quick">
+    <a href="/index.html">Visit Website</a>
+    <a class="secondary" href="/login.html" id="logout2">Logout</a>
+  </div>
+
+  <div id="message"></div>
+  <div class="footer">© 2026 CreatorPulse. Analyze. Optimize. Grow.</div>
+</main>
+</div>
+
+<script>
+async function loadAccount(){
+  const emailBox = document.getElementById("userEmail");
+  const message = document.getElementById("message");
+
+  try{
+    const response = await fetch("/api/me", {
+      method:"GET",
+      credentials:"same-origin"
+    });
+
+    if(!response.ok){
+      window.location.href="/login.html";
+      return;
+    }
+
+    const user = await response.json();
+    emailBox.textContent = user.email || "Creator account";
+  }catch(error){
+    emailBox.textContent = "Account unavailable";
+    message.textContent = "Could not load account information. Please refresh.";
+  }
+}
+
+async function logout(event){
+  event.preventDefault();
+  try{
+    await fetch("/api/logout", {
+      method:"POST",
+      credentials:"same-origin"
+    });
+  }finally{
+    window.location.href="/login.html";
+  }
+}
+
+document.getElementById("logout").addEventListener("click",logout);
+document.getElementById("logout2").addEventListener("click",logout);
+
+loadAccount();
+</script>
+</body>
+</html>
