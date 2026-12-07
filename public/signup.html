@@ -4,172 +4,472 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign Up - CreatorPulse</title>
+<title>Create Your Free Account | CreatorPulse</title>
+<meta name="description" content="Join CreatorPulse and explore tools to analyze, optimize and grow your YouTube channel.">
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#07111f;
-  color:#fff;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+:root {
+  --bg: #060d19;
+  --panel: #0d192b;
+  --border: #203653;
+  --blue: #258cff;
+  --cyan: #23c5df;
+  --muted: #91a4bd;
+  --white: #f5f9ff;
 }
-.container{
-  width:100%;
-  max-width:430px;
-  background:#101d30;
-  border:1px solid #203653;
-  border-radius:18px;
-  padding:35px;
-  box-shadow:0 15px 50px #0005;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 15% 15%, #12376a66, transparent 42%),
+    radial-gradient(ellipse at 85% 85%, #087c9560, transparent 38%),
+    var(--bg);
 }
-.logo{
-  text-align:center;
-  font-size:27px;
-  font-weight:bold;
-  color:#36b9ff;
-  margin-bottom:8px;
+a { color: inherit; text-decoration: none; }
+.topbar {
+  max-width: 1180px;
+  margin: 0 auto 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-.subtitle{
-  text-align:center;
-  color:#9aabc2;
-  margin-bottom:28px;
+.brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.8px;
 }
-h2{text-align:center;margin:0 0 22px}
-label{
-  display:block;
-  margin:15px 0 8px;
-  color:#dce8f7;
-  font-size:14px;
+.brand span {
+  color: var(--cyan);
 }
-input{
-  width:100%;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid #304764;
-  background:#091626;
-  color:white;
-  outline:none;
+.top-login {
+  color: #b9c9dd;
+  font-size: 14px;
 }
-input:focus{border-color:#21aaff}
-button,.google{
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:9px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  text-align:center;
-  text-decoration:none;
-  display:block;
+.top-login a {
+  color: #55bdff;
+  font-weight: 700;
+  margin-left: 5px;
 }
-.submit{
-  margin-top:22px;
-  background:linear-gradient(90deg,#168bff,#20c5df);
-  color:white;
+.layout {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 610px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  overflow: hidden;
+  border: 1px solid #25405f;
+  border-radius: 25px;
+  background: #0a1525e8;
+  box-shadow: 0 30px 100px #0008;
 }
-.google{
-  background:#fff;
-  color:#222;
-  margin-top:15px;
+.intro {
+  padding: 65px 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 25%, #1764b044, transparent 38%),
+    linear-gradient(145deg, #102744, #091525 75%);
 }
-.google span{margin-right:9px;font-weight:bold}
-.divider{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#8496ad;
-  margin:20px 0;
-  font-size:13px;
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #75dfff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
 }
-.divider:before,.divider:after{
-  content:"";
-  height:1px;
-  background:#30435d;
-  flex:1;
+.eyebrow:before {
+  content: "";
+  width: 23px;
+  height: 2px;
+  background: var(--cyan);
 }
-.message{
-  margin-top:15px;
-  text-align:center;
-  font-size:14px;
-  line-height:1.5;
-  color:#9edcff;
+h1 {
+  margin: 23px 0 17px;
+  max-width: 490px;
+  font-size: clamp(37px, 5vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -2px;
 }
-.footer{
-  text-align:center;
-  color:#9aabc2;
-  margin-top:22px;
-  font-size:14px;
+h1 span {
+  background: linear-gradient(90deg, #42a6ff, #39e0e1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-a{color:#39baff;text-decoration:none}
+.intro-text {
+  max-width: 430px;
+  color: #a8bad0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.benefits {
+  display: grid;
+  gap: 17px;
+  margin-top: 34px;
+}
+.benefit {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  color: #dceaff;
+  font-size: 14px;
+}
+.check {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #238ecb;
+  border-radius: 8px;
+  color: #54d9e9;
+  background: #123c5a;
+  font-weight: 800;
+}
+.tagline {
+  margin-top: 48px;
+  color: #6f89a8;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+}
+.signup-area {
+  padding: 48px 38px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(160deg, #101f34, #0b1728);
+}
+.form-heading {
+  margin-bottom: 25px;
+}
+.form-heading h2 {
+  margin: 0 0 9px;
+  font-size: 29px;
+  letter-spacing: -.7px;
+}
+.form-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.google {
+  min-height: 49px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #d8e1ec;
+  border-radius: 10px;
+  background: #fff;
+  color: #182334;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+.google:hover {
+  background: #edf5ff;
+  transform: translateY(-2px);
+}
+.google-mark {
+  font-size: 20px;
+  font-weight: 900;
+  color: #4285f4;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0;
+  color: #71869f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.divider:before, .divider:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #293d56;
+}
+label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #dce8f7;
+  font-size: 13px;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  border: 1px solid #2b4260;
+  border-radius: 9px;
+  outline: none;
+  background: #081321;
+  color: white;
+  font-size: 14px;
+  transition: border .2s, box-shadow .2s;
+}
+input::placeholder { color: #647b96; }
+input:focus {
+  border-color: #299eff;
+  box-shadow: 0 0 0 3px #258cff20;
+}
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 70px; }
+.show-password {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 49px;
+  padding: 0 13px;
+  border: 0;
+  background: transparent;
+  color: #69bfff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.submit {
+  width: 100%;
+  height: 51px;
+  margin-top: 25px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #1879f5, #17b9d4);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 9px 25px #087edb35;
+  transition: transform .2s, filter .2s;
+}
+.submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+.submit:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+.message {
+  min-height: 20px;
+  margin-top: 14px;
+  color: #80d9f4;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+.bottom-login {
+  margin-top: 20px;
+  color: #91a4bd;
+  font-size: 13px;
+  text-align: center;
+}
+.bottom-login a {
+  color: #55bdff;
+  font-weight: 700;
+}
+.terms {
+  margin-top: 19px;
+  color: #71859e;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+.home-link {
+  display: block;
+  margin: 24px auto 0;
+  color: #91a4bd;
+  font-size: 12px;
+  text-align: center;
+}
+.home-link:hover { color: white; }
+@media(max-width: 850px) {
+  .layout { grid-template-columns: 1fr 400px; }
+  .intro { padding: 45px 32px; }
+  .signup-area { padding: 40px 28px; }
+}
+@media(max-width: 700px) {
+  body { padding: 18px 14px 30px; }
+  .topbar { margin-bottom: 22px; }
+  .brand { font-size: 22px; }
+  .layout {
+    max-width: 470px;
+    grid-template-columns: 1fr;
+    border-radius: 19px;
+  }
+  .intro { padding: 35px 27px 27px; }
+  h1 { font-size: 37px; }
+  .intro-text { font-size: 14px; }
+  .benefits { gap: 12px; margin-top: 23px; }
+  .tagline { margin-top: 25px; }
+  .signup-area { padding: 34px 25px; }
+}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="logo">CreatorPulse</div>
-  <div class="subtitle">Analyze. Optimize. Grow.</div>
 
-  <h2>Create your account</h2>
-
-  <a class="google" href="/auth/google">
-    <span>G</span> Continue with Google
-  </a>
-
-  <div class="divider">OR</div>
-
-  <form id="signupForm">
-    <label for="email">Email address</label>
-    <input id="email" type="email" placeholder="Enter your email" required>
-
-    <label for="password">Password</label>
-    <input id="password" type="password" placeholder="Create a password" minlength="8" required>
-
-    <button class="submit" type="submit">Create Account</button>
-  </form>
-
-  <div class="message" id="message"></div>
-
-  <div class="footer">
-    Already have an account? <a href="/login.html">Login</a>
+<header class="topbar">
+  <a class="brand" href="/">Creator<span>Pulse</span></a>
+  <div class="top-login">
+    Already a member?
+    <a href="/login.html">Login</a>
   </div>
-</div>
+</header>
+
+<main class="layout">
+  <section class="intro">
+    <div class="eyebrow">Your creator journey starts here</div>
+
+    <h1>Build smarter.<br><span>Grow faster.</span></h1>
+
+    <p class="intro-text">
+      Take your YouTube journey to the next level.
+      Explore CreatorPulse tools designed to help you
+      understand your channel, improve your content
+      strategy and grow with confidence.
+    </p>
+
+    <div class="benefits">
+      <div class="benefit">
+        <span class="check">✓</span>
+        Explore creator-focused tools
+      </div>
+      <div class="benefit">
+        <span class="check">✓</span>
+        Discover channel insights and ideas
+      </div>
+      <div class="benefit">
+        <span class="check">✓</span>
+        Start with a free account
+      </div>
+    </div>
+
+    <div class="tagline">ANALYZE. OPTIMIZE. GROW.</div>
+  </section>
+
+  <section class="signup-area">
+    <div class="form-heading">
+      <h2>Create your account</h2>
+      <p>Join CreatorPulse for free. Your creator journey starts today.</p>
+    </div>
+
+    <a class="google" href="/auth/google">
+      <span class="google-mark">G</span>
+      Continue with Google
+    </a>
+
+    <div class="divider">OR SIGN UP WITH EMAIL</div>
+
+    <form id="signupForm">
+      <label for="email">Email address</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="you@example.com"
+        autocomplete="email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input
+          id="password"
+          type="password"
+          placeholder="Create a password (8+ characters)"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+        <button class="show-password" type="button" id="togglePassword">
+          Show
+        </button>
+      </div>
+
+      <button class="submit" id="submitButton" type="submit">
+        Create Free Account
+      </button>
+    </form>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+    <div class="bottom-login">
+      Already have an account? <a href="/login.html">Sign in</a>
+    </div>
+
+    <div class="terms">
+      By creating an account, you agree to use CreatorPulse responsibly.
+    </div>
+
+    <a class="home-link" href="/">← Back to CreatorPulse</a>
+  </section>
+</main>
 
 <script>
 const form = document.getElementById("signupForm");
 const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
 
-form.addEventListener("submit", async function(e){
-  e.preventDefault();
+togglePassword.addEventListener("click", function () {
+  const isHidden = passwordInput.type === "password";
+  passwordInput.type = isHidden ? "text" : "password";
+  togglePassword.textContent = isHidden ? "Hide" : "Show";
+});
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
 
   message.textContent = "Creating your account...";
+  submitButton.disabled = true;
+  submitButton.textContent = "Please wait...";
 
-  try{
-    const response = await fetch("/api/signup",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        email:document.getElementById("email").value.trim(),
-        password:document.getElementById("password").value
+  try {
+    const response = await fetch("/api/signup", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: document.getElementById("email").value.trim(),
+        password: passwordInput.value
       })
     });
 
     const data = await response.json();
 
-    if(response.ok){
-      message.textContent = data.message || "Account created. Please verify your email before login.";
+    if (response.ok) {
+      message.textContent =
+        data.message ||
+        "Account created. Please follow the next verification instructions when available.";
       form.reset();
-    }else{
-      message.textContent = data.error || "Signup failed. Please try again.";
+      passwordInput.type = "password";
+      togglePassword.textContent = "Show";
+    } else {
+      message.textContent =
+        data.error || "Signup failed. Please try again.";
     }
-  }catch(error){
+  } catch (error) {
     message.textContent = "Connection error. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Create Free Account";
   }
 });
 </script>
+
 </body>
 </html>
