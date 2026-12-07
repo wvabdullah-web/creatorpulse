@@ -9,9 +9,7 @@ function toHex(bytes) {
 }
 
 function fromHex(hex) {
-  return new Uint8Array(
-    hex.match(/.{2}/g).map(x => parseInt(x, 16))
-  );
+  return new Uint8Array(hex.match(/.{2}/g).map(x => parseInt(x, 16)));
 }
 
 function base64url(bytes) {
@@ -33,18 +31,28 @@ async function sha256(value) {
 }
 
 async function hashPassword(password, saltHex) {
-  const salt = saltHex ? fromHex(saltHex) : crypto.getRandomValues(new Uint8Array(16));
+  const salt = saltHex
+    ? fromHex(saltHex)
+    : crypto.getRandomValues(new Uint8Array(16));
 
   const key = await crypto.subtle.importKey(
-    "raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
   );
 
   const bits = await crypto.subtle.deriveBits(
     { name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" },
-    key, 256
+    key,
+    256
   );
 
-  return { salt: toHex(salt), hash: toHex(new Uint8Array(bits)) };
+  return {
+    salt: toHex(salt),
+    hash: toHex(new Uint8Array(bits))
+  };
 }
 
 function getCookie(request, name) {
@@ -101,8 +109,12 @@ async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
   const parts = idToken.split(".");
   if (parts.length !== 3) throw new Error("Invalid ID token");
 
-  const header = JSON.parse(new TextDecoder().decode(fromBase64url(parts[0])));
-  const payload = JSON.parse(new TextDecoder().decode(fromBase64url(parts[1])));
+  const header = JSON.parse(
+    new TextDecoder().decode(fromBase64url(parts[0]))
+  );
+  const payload = JSON.parse(
+    new TextDecoder().decode(fromBase64url(parts[1]))
+  );
 
   if (header.alg !== "RS256" || !header.kid) {
     throw new Error("Invalid token algorithm");
@@ -116,9 +128,11 @@ async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
   if (!jwk) throw new Error("Google signing key not found");
 
   const publicKey = await crypto.subtle.importKey(
-    "jwk", jwk,
+    "jwk",
+    jwk,
     { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-    false, ["verify"]
+    false,
+    ["verify"]
   );
 
   const valid = await crypto.subtle.verify(
@@ -129,12 +143,14 @@ async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
   );
 
   const now = Math.floor(Date.now() / 1000);
+
   const issuer =
     payload.iss === "https://accounts.google.com" ||
     payload.iss === "accounts.google.com";
 
   if (
-    !valid || !issuer ||
+    !valid ||
+    !issuer ||
     payload.aud !== clientId ||
     !payload.sub ||
     !payload.email ||
@@ -153,7 +169,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Google login start
     if (url.pathname === "/auth/google") {
       if (request.method !== "GET") {
         return json({ error: "Method not allowed" }, 405);
@@ -186,17 +201,22 @@ export default {
         "Cache-Control": "no-store"
       });
 
-      headers.append("Set-Cookie",
-        `cp_google_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`);
-      headers.append("Set-Cookie",
-        `cp_google_nonce=${nonce}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`);
-      headers.append("Set-Cookie",
-        `cp_google_verifier=${verifier}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`);
+      headers.append(
+        "Set-Cookie",
+        `cp_google_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
+      );
+      headers.append(
+        "Set-Cookie",
+        `cp_google_nonce=${nonce}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
+      );
+      headers.append(
+        "Set-Cookie",
+        `cp_google_verifier=${verifier}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
+      );
 
       return new Response(null, { status: 302, headers });
     }
 
-    // Google login callback
     if (url.pathname === "/auth/google/callback") {
       if (request.method !== "GET") {
         return json({ error: "Method not allowed" }, 405);
@@ -209,13 +229,18 @@ export default {
       const code = url.searchParams.get("code");
 
       if (
-        !stateCookie || !state || stateCookie !== state ||
-        !nonceCookie || !verifierCookie || !code
+        !stateCookie ||
+        !state ||
+        stateCookie !== state ||
+        !nonceCookie ||
+        !verifierCookie ||
+        !code
       ) {
         const headers = new Headers({
           "Content-Type": "text/plain; charset=utf-8",
           "Cache-Control": "no-store"
         });
+
         googleCookieHeaders().forEach(c => headers.append("Set-Cookie", c));
 
         return new Response(
@@ -229,69 +254,87 @@ export default {
       try {
         const redirectUri = url.origin + "/auth/google/callback";
 
-        const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            code,
-            client_id: env.GOOGLE_CLIENT_ID,
-            client_secret: env.GOOGLE_CLIENT_SECRET,
-            redirect_uri: redirectUri,
-            grant_type: "authorization_code",
-            code_verifier: verifierCookie
-          })
-        });
+        const tokenResponse = await fetch(
+          "https://oauth2.googleapis.com/token",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+              code,
+              client_id: env.GOOGLE_CLIENT_ID,
+              client_secret: env.GOOGLE_CLIENT_SECRET,
+              redirect_uri: redirectUri,
+              grant_type: "authorization_code",
+              code_verifier: verifierCookie
+            })
+          }
+        );
 
         if (!tokenResponse.ok) {
           throw new Error("Google token exchange rejected");
         }
 
         const tokens = await tokenResponse.json();
-        if (!tokens.id_token) throw new Error("Google ID token missing");
+        if (!tokens.id_token) {
+          throw new Error("Google ID token missing");
+        }
 
         stage = "google_token_verification";
+
         const identity = await verifyGoogleIdToken(
-          tokens.id_token, env.GOOGLE_CLIENT_ID, nonceCookie
+          tokens.id_token,
+          env.GOOGLE_CLIENT_ID,
+          nonceCookie
         );
 
         const email = String(identity.email).trim().toLowerCase();
 
         stage = "database_connection";
-        if (!env.DB) throw new Error("D1 DB binding missing");
+
+        if (!env.DB) throw new Error("D1 binding missing");
+
         await env.DB.prepare("SELECT 1 AS connected").first();
 
         stage = "database_user_lookup";
+
         let user = await env.DB.prepare(
           "SELECT id FROM users WHERE email = ?"
         ).bind(email).first();
 
         if (user) {
           stage = "database_user_update";
+
           await env.DB.prepare(
             "UPDATE users SET email_verified = 1 WHERE id = ?"
           ).bind(user.id).run();
+
         } else {
-          stage = "database_user_create";
+          stage = "password_hash_creation";
 
           const userId = crypto.randomUUID();
           const randomPassword = toHex(
             crypto.getRandomValues(new Uint8Array(32))
           );
+
           const passwordResult = await hashPassword(randomPassword);
+
+          const passwordHash =
+            `pbkdf2$310000$${passwordResult.salt}$${passwordResult.hash}`;
+
+          stage = "database_user_insert";
 
           await env.DB.prepare(`
             INSERT INTO users (id, email, password_hash, email_verified)
             VALUES (?, ?, ?, 1)
-          `).bind(
-            userId,
-            email,
-            `pbkdf2$310000$${passwordResult.salt}$${passwordResult.hash}`
-          ).run();
+          `).bind(userId, email, passwordHash).run();
 
           user = { id: userId };
         }
 
         stage = "session_creation";
+
         const sessionToken = await createSession(env, user.id);
 
         const headers = new Headers({
@@ -305,7 +348,11 @@ export default {
         return new Response(null, { status: 302, headers });
 
       } catch (error) {
-        console.error("CreatorPulse Google login failed:", stage, error);
+        console.error(
+          "CreatorPulse Google login failed:",
+          stage,
+          error?.message || String(error)
+        );
 
         const headers = new Headers({
           "Content-Type": "text/plain; charset=utf-8",
@@ -316,17 +363,17 @@ export default {
 
         return new Response(
           "Google login failed at stage: " + stage +
-          ". Please share this stage with support.",
+          ". Please try again and share this stage with support.",
           { status: 400, headers }
         );
       }
     }
 
-    // API routes
     if (url.pathname.startsWith("/api/")) {
       try {
         if (url.pathname === "/api/health" && request.method === "GET") {
           await env.DB.prepare("SELECT 1").first();
+
           return json({
             status: "ok",
             app: "CreatorPulse",
@@ -336,6 +383,7 @@ export default {
 
         if (url.pathname === "/api/me" && request.method === "GET") {
           const user = await getUser(request, env);
+
           if (!user) return json({ error: "Not logged in" }, 401);
 
           return json({
@@ -359,7 +407,9 @@ export default {
           }
 
           if (password.length < 12) {
-            return json({ error: "Password must be at least 12 characters" }, 400);
+            return json({
+              error: "Password must be at least 12 characters"
+            }, 400);
           }
 
           const existing = await env.DB.prepare(
@@ -377,7 +427,8 @@ export default {
             INSERT INTO users (id, email, password_hash, email_verified)
             VALUES (?, ?, ?, 0)
           `).bind(
-            id, email,
+            id,
+            email,
             `pbkdf2$310000$${result.salt}$${result.hash}`
           ).run();
 
@@ -401,25 +452,36 @@ export default {
           }
 
           if (user.email_verified !== 1) {
-            return json({ error: "Please verify your email before logging in" }, 403);
+            return json({
+              error: "Please verify your email before logging in"
+            }, 403);
           }
 
           const parts = user.password_hash.split("$");
+
           if (parts.length !== 4 || parts[0] !== "pbkdf2") {
             return json({ error: "Invalid email or password" }, 401);
           }
 
           const result = await hashPassword(password, parts[2]);
+
           if (result.hash !== parts[3]) {
             return json({ error: "Invalid email or password" }, 401);
           }
 
           const token = await createSession(env, user.id);
-          const headers = new Headers({ "Content-Type": "application/json" });
+
+          const headers = new Headers({
+            "Content-Type": "application/json"
+          });
+
           headers.append("Set-Cookie", sessionCookie(token));
 
           return new Response(
-            JSON.stringify({ status: "ok", message: "Login successful" }),
+            JSON.stringify({
+              status: "ok",
+              message: "Login successful"
+            }),
             { headers }
           );
         }
@@ -433,7 +495,10 @@ export default {
             ).bind(toHex(await sha256(token))).run();
           }
 
-          const headers = new Headers({ "Content-Type": "application/json" });
+          const headers = new Headers({
+            "Content-Type": "application/json"
+          });
+
           headers.append("Set-Cookie", clearSessionCookie());
 
           return new Response(JSON.stringify({ status: "ok" }), { headers });
@@ -442,7 +507,11 @@ export default {
         return json({ error: "API route not found" }, 404);
 
       } catch (error) {
-        console.error("CreatorPulse API error:", error);
+        console.error(
+          "CreatorPulse API error:",
+          error?.message || String(error)
+        );
+
         return json({ error: "Something went wrong" }, 500);
       }
     }
