@@ -4,83 +4,462 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard - CreatorPulse</title>
+<title>Dashboard | CreatorPulse</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#07111f;color:#fff}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0c192a;border-right:1px solid #20334c;padding:25px 17px;flex-shrink:0}
-.logo{font-size:25px;font-weight:bold;color:#31baff;margin:5px 10px 35px}
-.nav-title{font-size:11px;color:#71849e;margin:20px 12px 10px;text-transform:uppercase;letter-spacing:1px}
-.nav a{display:block;padding:13px 12px;margin:5px 0;border-radius:8px;color:#aebed2;text-decoration:none;font-size:14px}
-.nav a.active,.nav a:hover{background:#142d49;color:#43c4ff}
-.main{flex:1;min-width:0;padding:30px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
-.topbar h1{font-size:25px;margin:0}
-.account{font-size:13px;color:#9eb1c9;background:#10243a;padding:11px 15px;border-radius:9px;overflow-wrap:anywhere}
-.welcome{background:linear-gradient(110deg,#102e50,#10466a);border:1px solid #17618c;padding:28px;border-radius:16px;margin-bottom:28px}
-.welcome h2{font-size:25px;margin:0 0 10px}
-.welcome p{color:#c2d8ec;margin:0;line-height:1.6}
-.section-title{font-size:19px;margin:30px 0 16px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:#101f32;border:1px solid #203650;border-radius:13px;padding:21px;min-height:165px}
-.card-icon{font-size:25px;margin-bottom:17px}
-.card h3{font-size:16px;margin:0 0 9px}
-.card p{font-size:13px;color:#9aadc4;line-height:1.6;margin:0 0 15px}
-.tag{display:inline-block;background:#123653;color:#55caff;padding:6px 9px;border-radius:20px;font-size:11px}
-.quick{display:flex;flex-wrap:wrap;gap:12px}
-.quick a{display:inline-block;padding:12px 17px;border-radius:8px;background:#117fce;color:white;text-decoration:none;font-size:13px}
-.quick a.secondary{background:#152b43;color:#c9d9ea}
-.footer{margin-top:40px;padding-top:20px;border-top:1px solid #20334c;color:#71849e;font-size:12px}
-#message{color:#ffbd70;margin-top:20px;font-size:14px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){
- .layout{display:block}
- .sidebar{width:100%;padding:17px}
- .logo{margin:5px 8px 15px}
- .nav{display:flex;overflow-x:auto;gap:5px}
- .nav a{white-space:nowrap}
- .nav-title{display:none}
- .main{padding:20px 15px}
- .cards{grid-template-columns:1fr}
- .topbar{align-items:flex-start;flex-direction:column}
+:root {
+  --bg:#080e1c;
+  --sidebar:#0c1729;
+  --panel:#101e33;
+  --panel2:#142640;
+  --blue:#3987ff;
+  --cyan:#19d4e8;
+  --white:#f4f8ff;
+  --muted:#9baac2;
+  --border:rgba(151,180,220,.15);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+}
+
+a{text-decoration:none;color:inherit}
+
+.layout{
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar{
+  width:250px;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  flex-shrink:0;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-.8px;
+  margin:5px 10px 38px;
+}
+
+.logo span{color:var(--cyan)}
+
+.nav-title{
+  font-size:11px;
+  color:#71849e;
+  margin:22px 12px 10px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+}
+
+.nav a{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 12px;
+  margin:5px 0;
+  border-radius:9px;
+  color:#aebed2;
+  font-size:14px;
+  transition:.2s;
+}
+
+.nav a:hover,
+.nav a.active{
+  background:#142d49;
+  color:#43c4ff;
+}
+
+.nav-icon{
+  width:21px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom{
+  margin-top:35px;
+  padding:15px 12px;
+  border-top:1px solid var(--border);
+}
+
+.sidebar-bottom p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.main{
+  flex:1;
+  min-width:0;
+  padding:30px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.topbar h1{
+  font-size:27px;
+  letter-spacing:-.5px;
+}
+
+.topbar p{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.account{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:11px;
+  max-width:300px;
+}
+
+.avatar{
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  font-weight:800;
+  color:white;
+  flex-shrink:0;
+}
+
+.account-info{
+  min-width:0;
+}
+
+.account-info strong{
+  display:block;
+  font-size:12px;
+  margin-bottom:3px;
+}
+
+.account-info span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.welcome{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(110deg,#102e50,#10466a);
+  border:1px solid #17618c;
+  padding:32px;
+  border-radius:17px;
+  margin-bottom:30px;
+}
+
+.welcome:after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:rgba(25,212,232,.09);
+  right:-65px;
+  top:-100px;
+}
+
+.welcome-label{
+  color:#62d9f2;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.welcome h2{
+  font-size:27px;
+  margin-bottom:10px;
+}
+
+.welcome p{
+  color:#c2d8ec;
+  max-width:570px;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.welcome-btn{
+  display:inline-block;
+  margin-top:21px;
+  padding:11px 17px;
+  border-radius:8px;
+  background:white;
+  color:#1451ae;
+  font-weight:700;
+  font-size:13px;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin:32px 0 17px;
+}
+
+.section-heading h2{
+  font-size:19px;
+}
+
+.section-heading span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+
+.card{
+  background:linear-gradient(145deg,var(--panel),#0d1728);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  min-height:190px;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(25,212,232,.4);
+}
+
+.card-icon{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  background:rgba(57,135,255,.13);
+  border-radius:11px;
+  font-size:22px;
+  margin-bottom:17px;
+}
+
+.card h3{
+  font-size:16px;
+  margin-bottom:9px;
+}
+
+.card p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.tag{
+  display:inline-block;
+  background:#123653;
+  color:#55caff;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.quick-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.quick-links a{
+  display:inline-block;
+  padding:12px 17px;
+  border-radius:8px;
+  background:#117fce;
+  color:white;
+  font-size:13px;
+  font-weight:600;
+}
+
+.quick-links a.secondary{
+  background:#152b43;
+  color:#c9d9ea;
+}
+
+.footer{
+  margin-top:45px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  color:#71849e;
+  font-size:12px;
+}
+
+#message{
+  color:#ffbd70;
+  margin-top:17px;
+  font-size:13px;
+}
+
+@media(max-width:1050px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:700px){
+  .layout{display:block}
+
+  .sidebar{
+    width:100%;
+    padding:15px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+
+  .logo{margin:5px 8px 16px}
+
+  .nav{
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+  }
+
+  .nav a{
+    white-space:nowrap;
+    padding:10px;
+  }
+
+  .nav-title,.sidebar-bottom{display:none}
+
+  .main{padding:20px 15px}
+
+  .topbar{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .account{max-width:100%;width:100%}
+}
+
+@media(max-width:480px){
+  .cards{grid-template-columns:1fr}
+  .welcome{padding:23px}
+  .welcome h2{font-size:23px}
+  .section-heading{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
+
 <body>
+
 <div class="layout">
 
 <aside class="sidebar">
-  <div class="logo">CreatorPulse</div>
+
+  <div class="logo">Creator<span>Pulse.</span></div>
+
   <div class="nav-title">Workspace</div>
+
   <nav class="nav">
-    <a class="active" href="/dashboard.html">Overview</a>
-    <a href="/index.html">Home</a>
-    <a href="/index.html#features">Features</a>
-    <a href="/login.html" id="logout">Logout</a>
+    <a class="active" href="/dashboard.html">
+      <span class="nav-icon">▦</span> Overview
+    </a>
+
+    <a href="/index.html">
+      <span class="nav-icon">⌂</span> Home
+    </a>
+
+    <a href="/index.html#features">
+      <span class="nav-icon">✦</span> Features
+    </a>
   </nav>
-  <div class="nav-title">Your Tools</div>
+
+  <div class="nav-title">Creator Tools</div>
+
   <nav class="nav">
-    <a href="#analytics">Channel Analytics</a>
-    <a href="#seo">YouTube SEO</a>
-    <a href="#competitors">Competitor Research</a>
+    <a href="#analytics">
+      <span class="nav-icon">📊</span> Channel Analytics
+    </a>
+
+    <a href="#seo">
+      <span class="nav-icon">🔎</span> YouTube SEO
+    </a>
+
+    <a href="#competitors">
+      <span class="nav-icon">🎯</span> Competitor Research
+    </a>
+
+    <a href="#ideas">
+      <span class="nav-icon">💡</span> Video Ideas
+    </a>
+
+    <a href="#tags">
+      <span class="nav-icon">🏷️</span> Tag Generator
+    </a>
+
+    <a href="#titles">
+      <span class="nav-icon">📝</span> Title Generator
+    </a>
   </nav>
+
+  <div class="sidebar-bottom">
+    <p>CreatorPulse</p>
+    <p>Analyze. Optimize. Grow.</p>
+  </div>
+
 </aside>
 
 <main class="main">
-  <div class="topbar">
-    <h1>Dashboard</h1>
-    <div class="account" id="userEmail">Checking account...</div>
-  </div>
+
+  <header class="topbar">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Your CreatorPulse workspace</p>
+    </div>
+
+    <div class="account">
+      <div class="avatar" id="avatar">C</div>
+      <div class="account-info">
+        <strong>Creator Account</strong>
+        <span id="userEmail">Checking account...</span>
+      </div>
+    </div>
+  </header>
 
   <section class="welcome">
+    <div class="welcome-label">CREATOR WORKSPACE</div>
     <h2>Welcome to CreatorPulse! 👋</h2>
-    <p>Your creator workspace is ready. Explore your tools and grow your YouTube channel with smarter insights.</p>
+    <p>
+      Your creator workspace is ready. Explore your tools,
+      discover content opportunities and grow your YouTube
+      channel with smarter insights.
+    </p>
+    <a class="welcome-btn" href="/index.html#features">
+      Explore Features →
+    </a>
   </section>
 
-  <h2 class="section-title">Your Creator Tools</h2>
+  <div class="section-heading">
+    <h2>Your Creator Tools</h2>
+    <span>Tools are being developed</span>
+  </div>
 
   <section class="cards">
+
     <article class="card" id="analytics">
       <div class="card-icon">📊</div>
       <h3>Channel Analytics</h3>
@@ -102,79 +481,102 @@ body{margin:0;font-family:Arial,sans-serif;background:#07111f;color:#fff}
       <span class="tag">Coming Soon</span>
     </article>
 
-    <article class="card">
+    <article class="card" id="ideas">
       <div class="card-icon">💡</div>
       <h3>Video Ideas</h3>
       <p>Discover content ideas for your next YouTube videos.</p>
       <span class="tag">Coming Soon</span>
     </article>
 
-    <article class="card">
+    <article class="card" id="tags">
       <div class="card-icon">🏷️</div>
       <h3>Tag Generator</h3>
       <p>Find relevant tags to help organize your video content.</p>
       <span class="tag">Coming Soon</span>
     </article>
 
-    <article class="card">
+    <article class="card" id="titles">
       <div class="card-icon">📝</div>
       <h3>Title Generator</h3>
       <p>Explore ideas for clear and engaging video titles.</p>
       <span class="tag">Coming Soon</span>
     </article>
+
   </section>
 
-  <h2 class="section-title">Quick Access</h2>
-  <div class="quick">
+  <div class="section-heading">
+    <h2>Quick Access</h2>
+  </div>
+
+  <div class="quick-links">
     <a href="/index.html">Visit Website</a>
-    <a class="secondary" href="/login.html" id="logout2">Logout</a>
+    <a class="secondary" href="/index.html#features">Explore Features</a>
+    <a class="secondary" href="/login.html" id="logout">Logout</a>
   </div>
 
   <div id="message"></div>
-  <div class="footer">© 2026 CreatorPulse. Analyze. Optimize. Grow.</div>
+
+  <footer class="footer">
+    © 2026 CreatorPulse. Analyze. Optimize. Grow.
+  </footer>
+
 </main>
 </div>
 
 <script>
-async function loadAccount(){
+async function loadAccount() {
   const emailBox = document.getElementById("userEmail");
+  const avatar = document.getElementById("avatar");
   const message = document.getElementById("message");
 
-  try{
+  try {
     const response = await fetch("/api/me", {
-      method:"GET",
-      credentials:"same-origin"
+      method: "GET",
+      credentials: "same-origin"
     });
 
-    if(!response.ok){
-      window.location.href="/login.html";
+    if (!response.ok) {
+      window.location.href = "/login.html";
       return;
     }
 
     const user = await response.json();
-    emailBox.textContent = user.email || "Creator account";
-  }catch(error){
+
+    const email = user.email || "Creator account";
+
+    emailBox.textContent = email;
+
+    avatar.textContent = email.charAt(0).toUpperCase();
+
+  } catch (error) {
     emailBox.textContent = "Account unavailable";
-    message.textContent = "Could not load account information. Please refresh.";
+    message.textContent =
+      "Could not load account information. Please refresh.";
   }
 }
 
-async function logout(event){
+async function logout(event) {
   event.preventDefault();
-  try{
+
+  const button = event.currentTarget;
+  button.textContent = "Logging out...";
+
+  try {
     await fetch("/api/logout", {
-      method:"POST",
-      credentials:"same-origin"
+      method: "POST",
+      credentials: "same-origin"
     });
-  }finally{
-    window.location.href="/login.html";
+  } catch (error) {
+    // Continue to login page even if the request fails.
   }
+
+  window.location.href = "/login.html";
 }
 
-document.getElementById("logout").addEventListener("click",logout);
-document.getElementById("logout2").addEventListener("click",logout);
+document.getElementById("logout").addEventListener("click", logout);
 
 loadAccount();
 </script>
+
 </body>
 </html>
