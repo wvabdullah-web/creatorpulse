@@ -143,7 +143,9 @@ async function verifyGoogleIdToken(idToken, expectedClientId, expectedNonce) {
     "https://www.googleapis.com/oauth2/v3/certs"
   );
 
-  if (!keysResponse.ok) throw new Error("Could not verify Google token");
+  if (!keysResponse.ok) {
+    throw new Error("Could not verify Google token");
+  }
 
   const keyData = await keysResponse.json();
   const jwk = keyData.keys.find(key => key.kid === header.kid);
@@ -205,9 +207,15 @@ export default {
         return json({ error: "Google login is not configured" }, 500);
       }
 
-      const state = base64url(crypto.getRandomValues(new Uint8Array(32)));
-      const nonce = base64url(crypto.getRandomValues(new Uint8Array(32)));
-      const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+      const state = base64url(
+        crypto.getRandomValues(new Uint8Array(32))
+      );
+      const nonce = base64url(
+        crypto.getRandomValues(new Uint8Array(32))
+      );
+      const verifier = base64url(
+        crypto.getRandomValues(new Uint8Array(32))
+      );
       const challenge = base64url(await sha256(verifier));
 
       const redirectUri = url.origin + "/auth/google/callback";
@@ -273,7 +281,10 @@ export default {
           "Content-Type": "text/plain; charset=utf-8",
           "Cache-Control": "no-store"
         });
-        clearCookies.forEach(cookie => headers.append("Set-Cookie", cookie));
+
+        clearCookies.forEach(cookie =>
+          headers.append("Set-Cookie", cookie)
+        );
 
         return new Response(
           "Google login could not be completed. Please try again.",
@@ -303,6 +314,8 @@ export default {
         );
 
         if (!tokenResponse.ok) {
+          const errorDetails = await tokenResponse.text();
+          console.error("Google token exchange failed:", errorDetails);
           throw new Error("Google token exchange failed");
         }
 
@@ -355,17 +368,24 @@ export default {
         });
 
         headers.append("Set-Cookie", sessionCookie(sessionToken));
-        clearCookies.forEach(cookie => headers.append("Set-Cookie", cookie));
+
+        clearCookies.forEach(cookie =>
+          headers.append("Set-Cookie", cookie)
+        );
 
         return new Response(null, { status: 302, headers });
 
       } catch (error) {
+        console.error("Google login callback error:", error);
+
         const headers = new Headers({
           "Content-Type": "text/plain; charset=utf-8",
           "Cache-Control": "no-store"
         });
 
-        clearCookies.forEach(cookie => headers.append("Set-Cookie", cookie));
+        clearCookies.forEach(cookie =>
+          headers.append("Set-Cookie", cookie)
+        );
 
         return new Response(
           "Google login failed. Please try again.",
@@ -387,8 +407,10 @@ export default {
           });
         }
 
-        // Corrected: use request.method, not url.method
-        if (request.method !== "POST" && url.pathname !== "/api/me") {
+        if (
+          request.method !== "POST" &&
+          url.pathname !== "/api/me"
+        ) {
           return json({ error: "Method not allowed" }, 405);
         }
 
@@ -412,7 +434,9 @@ export default {
           ).bind(email).first();
 
           if (existing) {
-            return json({ error: "Account could not be created" }, 400);
+            return json({
+              error: "Account could not be created"
+            }, 400);
           }
 
           const id = crypto.randomUUID();
@@ -444,7 +468,9 @@ export default {
           ).bind(email).first();
 
           if (!user || !user.password_hash) {
-            return json({ error: "Invalid email or password" }, 401);
+            return json({
+              error: "Invalid email or password"
+            }, 401);
           }
 
           if (user.email_verified !== 1) {
@@ -456,13 +482,17 @@ export default {
           const parts = user.password_hash.split("$");
 
           if (parts.length !== 4 || parts[0] !== "pbkdf2") {
-            return json({ error: "Invalid email or password" }, 401);
+            return json({
+              error: "Invalid email or password"
+            }, 401);
           }
 
           const result = await hashPassword(password, parts[2]);
 
           if (result.hash !== parts[3]) {
-            return json({ error: "Invalid email or password" }, 401);
+            return json({
+              error: "Invalid email or password"
+            }, 401);
           }
 
           const token = await createSession(env, user.id);
@@ -470,6 +500,7 @@ export default {
           const headers = new Headers({
             "Content-Type": "application/json"
           });
+
           headers.append("Set-Cookie", sessionCookie(token));
 
           return new Response(JSON.stringify({
@@ -504,6 +535,7 @@ export default {
           const headers = new Headers({
             "Content-Type": "application/json"
           });
+
           headers.append("Set-Cookie", clearSessionCookie());
 
           return new Response(
@@ -515,6 +547,7 @@ export default {
         return json({ error: "API route not found" }, 404);
 
       } catch (error) {
+        console.error("API error:", error);
         return json({ error: "Something went wrong" }, 500);
       }
     }
