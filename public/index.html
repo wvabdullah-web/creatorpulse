@@ -1,28 +1,925 @@
 
-<script>
-(async function () {
-  try {
-    const response = await fetch("/api/me", {
-      credentials: "same-origin",
-      cache: "no-store"
-    });
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CreatorPulse helps YouTube creators analyze, optimize and grow their channels with powerful free tools.">
+  <title>CreatorPulse — Analyze. Optimize. Grow.</title>
 
-    if (!response.ok) return;
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    // Already logged-in users go to their dashboard
-    document.querySelectorAll('a[href="/signup.html"]').forEach(link => {
-      link.href = "/dashboard.html";
-      link.textContent = "Open Dashboard →";
-    });
+    html {
+      scroll-behavior: smooth;
+    }
 
-    document.querySelectorAll('a[href="/login.html"]').forEach(link => {
-      link.href = "/dashboard.html";
-      link.textContent = "Dashboard";
-    });
-  } catch (error) {
-    console.log("Could not check login session.");
-  }
-})();
-</script>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080d1b;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,27,.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      color: #aab6ca;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .login-link {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border-radius: 9px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .25s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(100deg, #2563eb, #0891b2);
+      color: white;
+      box-shadow: 0 8px 25px rgba(37,99,235,.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(37,99,235,.35);
+    }
+
+    .btn-outline {
+      border-color: #334155;
+      color: #e2e8f0;
+      background: rgba(255,255,255,.02);
+    }
+
+    .btn-outline:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .hero {
+      padding: 100px 0 85px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: #1d4ed8;
+      filter: blur(180px);
+      opacity: .15;
+      top: -250px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid #164e63;
+      background: rgba(8,145,178,.1);
+      border-radius: 30px;
+      color: #67e8f9;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 670px;
+      margin: auto;
+      color: #9caac0;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .preview-wrap {
+      max-width: 900px;
+      margin: 65px auto 0;
+      position: relative;
+    }
+
+    .dashboard-preview {
+      background: #111a2e;
+      border: 1px solid #2a3b59;
+      border-radius: 17px;
+      padding: 20px;
+      box-shadow: 0 25px 90px rgba(0,0,0,.4);
+      text-align: left;
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #26344c;
+      padding-bottom: 17px;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .preview-top strong {
+      font-size: 15px;
+    }
+
+    .live-label {
+      color: #4ade80;
+      font-size: 11px;
+      background: rgba(34,197,94,.1);
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .stat-card {
+      padding: 17px;
+      border-radius: 11px;
+      background: #17243b;
+      border: 1px solid #283a56;
+    }
+
+    .stat-card small {
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .stat-card h3 {
+      font-size: 23px;
+      margin-top: 7px;
+    }
+
+    .stat-card span {
+      color: #38bdf8;
+      font-size: 11px;
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -1px;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: #94a3b8;
+      font-size: 15px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+    }
+
+    .feature-card {
+      background: #101a2d;
+      border: 1px solid #24334d;
+      border-radius: 15px;
+      padding: 26px;
+      transition: .25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: #1688c5;
+      background: #12213a;
+    }
+
+    .feature-icon {
+      width: 47px;
+      height: 47px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      background: rgba(14,165,233,.12);
+      border: 1px solid rgba(56,189,248,.2);
+      margin-bottom: 19px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: #94a3b8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .tools-section {
+      background: #0b1222;
+      border-top: 1px solid #17243b;
+      border-bottom: 1px solid #17243b;
+    }
+
+    .tool-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .tool-item {
+      background: #111a2e;
+      border: 1px solid #263751;
+      border-radius: 12px;
+      padding: 19px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tool-item .tool-icon {
+      font-size: 23px;
+    }
+
+    .tool-item h3 {
+      font-size: 14px;
+    }
+
+    .tool-item p {
+      font-size: 11px;
+      color: #8292aa;
+      margin-top: 3px;
+    }
+
+    .pricing-card {
+      max-width: 490px;
+      margin: auto;
+      padding: 38px;
+      text-align: center;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #111f38, #101729);
+      border: 1px solid #2563a7;
+      box-shadow: 0 15px 55px rgba(14,165,233,.08);
+    }
+
+    .pricing-card h3 {
+      font-size: 22px;
+    }
+
+    .price {
+      font-size: 55px;
+      font-weight: 800;
+      margin: 15px 0 5px;
+    }
+
+    .price small {
+      font-size: 14px;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+
+    .pricing-card p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .pricing-list {
+      list-style: none;
+      text-align: left;
+      margin: 25px 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .pricing-list li {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .pricing-list li::before {
+      content: "✓";
+      color: #38bdf8;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    .about-box {
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-box p {
+      color: #94a3b8;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .cta {
+      padding: 65px 25px;
+      text-align: center;
+      border: 1px solid #24436a;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #10213b, #102b42);
+      margin-bottom: 85px;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 13px;
+    }
+
+    .cta p {
+      color: #aab8cc;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #070b15;
+      border-top: 1px solid #1e293b;
+      padding: 35px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .footer-links a:hover {
+      color: #38bdf8;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tool-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-inner {
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .nav-actions {
+        gap: 10px;
+      }
+
+      .nav-actions .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+
+      .login-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .dashboard-preview {
+        padding: 13px;
+      }
+
+      .stat-card {
+        padding: 13px;
+      }
+
+      .stat-card h3 {
+        font-size: 20px;
+      }
+
+      .features-grid,
+      .tool-list {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .pricing-card {
+        padding: 28px 20px;
+      }
+
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="logo">Creator<span>Pulse</span></a>
+
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#tools">Tools</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/login.html" class="login-link">Login</a>
+        <a href="/signup.html" class="btn btn-primary" data-auth-cta>Get Started Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-content">
+
+        <div class="eyebrow">THE CREATOR GROWTH PLATFORM</div>
+
+        <h1>
+          Analyze. <span class="gradient-text">Optimize.</span><br>
+          Grow.
+        </h1>
+
+        <p>
+          Everything YouTube creators need to understand their channel,
+          discover opportunities, improve videos and grow smarter —
+          all in one powerful platform.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="/signup.html" class="btn btn-primary" data-auth-cta>
+            Start for Free →
+          </a>
+
+          <a href="#features" class="btn btn-outline">
+            Explore Features
+          </a>
+        </div>
+
+        <div class="hero-note">
+          Free to use · No paid plans · Built for creators
+        </div>
+
+        <div class="preview-wrap">
+          <div class="dashboard-preview">
+
+            <div class="preview-top">
+              <strong>CreatorPulse Analytics Preview</strong>
+              <span class="live-label">● Dashboard Preview</span>
+            </div>
+
+            <div class="preview-grid">
+              <div class="stat-card">
+                <small>Channel Views</small>
+                <h3>24.8K</h3>
+                <span>Sample data</span>
+              </div>
+
+              <div class="stat-card">
+                <small>Subscribers</small>
+                <h3>8.2K</h3>
+                <span>Sample data</span>
+              </div>
+
+              <div class="stat-card">
+                <small>Videos</small>
+                <h3>126</h3>
+                <span>Sample data</span>
+              </div>
+
+              <div class="stat-card">
+                <small>SEO Score</small>
+                <h3>92/100</h3>
+                <span>Sample data</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">POWERFUL FEATURES</div>
+          <h2>Everything you need to <span class="gradient-text">grow</span></h2>
+          <p>
+            Smart tools designed to help creators make better decisions
+            and build stronger YouTube channels.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Channel Analytics</h3>
+            <p>Understand channel performance and track important growth metrics.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Keyword Explorer</h3>
+            <p>Discover relevant search keywords and content opportunities.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Video SEO Analyzer</h3>
+            <p>Review video titles, descriptions and tags to improve discoverability.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Competitor Research</h3>
+            <p>Study other channels and learn from their content strategies.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3>ViralRadar</h3>
+            <p>Explore trending topics and discover ideas for your next video.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Creator Studio</h3>
+            <p>Get assistance with content ideas, titles and video planning.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🖼️</div>
+            <h3>Thumbnail Studio</h3>
+            <p>Plan attractive thumbnail concepts for your videos.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🧪</div>
+            <h3>Channel Audit</h3>
+            <p>Review your channel setup and identify areas for improvement.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Alerts & Tracking</h3>
+            <p>Keep track of important channel and content updates.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-section" id="tools">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">CREATOR TOOLKIT</div>
+          <h2>One platform. <span class="gradient-text">More possibilities.</span></h2>
+          <p>
+            Your creator workspace brings useful tools together in one place.
+          </p>
+        </div>
+
+        <div class="tool-list">
+
+          <div class="tool-item">
+            <span class="tool-icon">📈</span>
+            <div>
+              <h3>Growth Tracker</h3>
+              <p>Monitor channel growth</p>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span class="tool-icon">🔍</span>
+            <div>
+              <h3>Tag Generator</h3>
+              <p>Find relevant video tags</p>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span class="tool-icon">💡</span>
+            <div>
+              <h3>Video Ideas</h3>
+              <p>Discover content inspiration</p>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span class="tool-icon">📝</span>
+            <div>
+              <h3>Title Generator</h3>
+              <p>Explore title ideas</p>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span class="tool-icon">📋</span>
+            <div>
+              <h3>Description Helper</h3>
+              <p>Plan video descriptions</p>
+            </div>
+          </div>
+
+          <div class="tool-item">
+            <span class="tool-icon">⚡</span>
+            <div>
+              <h3>Channel Audit</h3>
+              <p>Review channel quality</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">SIMPLE PRICING</div>
+          <h2>Free means <span class="gradient-text">free.</span></h2>
+          <p>
+            Get access to CreatorPulse without worrying about subscriptions.
+          </p>
+        </div>
+
+        <div class="pricing-card">
+          <h3>CreatorPulse Free</h3>
+          <div class="price">$0 <small>/ forever</small></div>
+          <p>Everything starts here.</p>
+
+          <ul class="pricing-list">
+            <li>Free account registration</li>
+            <li>Creator dashboard</li>
+            <li>Access to available tools</li>
+            <li>Channel growth workspace</li>
+            <li>No subscription fees</li>
+            <li>No premium plans</li>
+          </ul>
+
+          <a href="/signup.html" class="btn btn-primary" data-auth-cta>
+            Get Started Free →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-box">
+
+          <div class="eyebrow">ABOUT CREATORPULSE</div>
+
+          <div class="section-heading">
+            <h2>Built for the <span class="gradient-text">next generation</span> of creators.</h2>
+          </div>
+
+          <p>
+            CreatorPulse is designed to make YouTube growth research
+            easier and more accessible. Our goal is to bring analytics,
+            SEO research, creator tools and useful insights into one
+            simple workspace.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta">
+        <h2>Ready to grow smarter?</h2>
+        <p>Start using CreatorPulse and take the next step in your creator journey.</p>
+        <a href="/signup.html" class="btn btn-primary" data-auth-cta>
+          Create Your Free Account →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+
+      <div>
+        <a href="/" class="logo">Creator<span>Pulse</span></a>
+        <p>Analyze. Optimize. Grow.</p>
+        <p>© <span id="year"></span> CreatorPulse. All rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="/login.html">Login</a>
+        <a href="/signup.html">Sign Up</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    async function checkLoginStatus() {
+      try {
+        const response = await fetch("/api/me", {
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        if (!response.ok) return;
+
+        document.querySelectorAll('a[href="/signup.html"]').forEach(link => {
+          link.href = "/dashboard.html";
+          link.textContent = "Open Dashboard →";
+        });
+
+        document.querySelectorAll('a[href="/login.html"]').forEach(link => {
+          link.href = "/dashboard.html";
+          link.textContent = "Dashboard";
+        });
+
+      } catch (error) {
+        console.log("Could not check login session.");
+      }
+    }
+
+    checkLoginStatus();
+  </script>
+
 </body>
 </html>
