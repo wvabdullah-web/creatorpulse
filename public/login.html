@@ -7,6 +7,7 @@
   <title>Login | CreatorPulse</title>
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -17,6 +18,7 @@
       color: #f1f5f9;
       font-family: Arial, sans-serif;
     }
+
     .card {
       width: 100%;
       max-width: 420px;
@@ -25,9 +27,12 @@
       border-radius: 18px;
       background: #0d1b2e;
     }
+
     h1 { margin: 0 0 8px; }
     .sub { color: #94a3b8; margin-bottom: 28px; }
+
     label { display: block; margin: 16px 0 8px; }
+
     input {
       width: 100%;
       padding: 13px;
@@ -37,6 +42,7 @@
       color: white;
       font-size: 15px;
     }
+
     button {
       width: 100%;
       margin-top: 24px;
@@ -49,10 +55,16 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     button:disabled { opacity: .6; cursor: wait; }
     #message { margin-top: 18px; line-height: 1.5; }
     a { color: #38bdf8; }
-    .foot { margin-top: 22px; color: #94a3b8; text-align: center; }
+
+    .foot {
+      margin-top: 20px;
+      color: #94a3b8;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -62,17 +74,31 @@
 
     <form id="loginForm">
       <label for="email">Email address</label>
-      <input id="email" type="email" required autocomplete="email"
-        placeholder="you@example.com">
+      <input
+        id="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+      >
 
       <label for="password">Password</label>
-      <input id="password" type="password" required
-        autocomplete="current-password" placeholder="Your password">
+      <input
+        id="password"
+        type="password"
+        required
+        autocomplete="current-password"
+        placeholder="Your password"
+      >
 
       <button id="submitBtn" type="submit">Log In</button>
     </form>
 
     <p id="message" role="status"></p>
+
+    <p class="foot">
+      <a href="forgot-password.html">Forgot Password?</a>
+    </p>
 
     <p class="foot">
       Don't have an account? <a href="signup.html">Sign up</a>
