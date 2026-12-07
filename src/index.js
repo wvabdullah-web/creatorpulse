@@ -36,7 +36,11 @@ async function hashPassword(password, saltHex) {
     : crypto.getRandomValues(new Uint8Array(16));
 
   const key = await crypto.subtle.importKey(
-    "raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
   );
 
   const bits = await crypto.subtle.deriveBits(
@@ -101,6 +105,53 @@ async function getUser(request, env) {
   `).bind(tokenHash, new Date().toISOString()).first();
 }
 
+// SEND VERIFICATION EMAIL
+async function sendVerificationEmail(env, email, token, origin) {
+  if (!env.RESEND_API_KEY) {
+    throw new Error("Resend API key is missing");
+  }
+
+  const verifyUrl =
+    `${origin}/auth/verify?token=${encodeURIComponent(token)}`;
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      from: "CreatorPulse <onboarding@resend.dev>",
+      to: [email],
+      subject: "Verify your CreatorPulse account",
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:30px;color:#172033">
+          <h1 style="color:#2563eb">CreatorPulse</h1>
+          <h2>Verify your email address</h2>
+          <p>Thanks for creating your CreatorPulse account.</p>
+          <p>Please verify your email address by clicking the button below.</p>
+          <p style="margin:30px 0">
+            <a href="${verifyUrl}"
+              style="background:#2563eb;color:white;padding:14px 24px;text-decoration:none;border-radius:8px;font-weight:bold">
+              Verify Email
+            </a>
+          </p>
+          <p>This link expires in 24 hours.</p>
+          <p>If you did not create this account, you can ignore this email.</p>
+          <p style="color:#64748b;font-size:13px">CreatorPulse — Analyze. Optimize. Grow.</p>
+        </div>
+      `
+    })
+  });
+
+  if (!response.ok) {
+    const details = await response.text();
+    console.error("Resend email error:", details);
+    throw new Error("Verification email could not be sent");
+  }
+}
+
+// GOOGLE ID TOKEN VERIFICATION
 async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
   const parts = idToken.split(".");
   if (parts.length !== 3) throw new Error("Invalid ID token");
@@ -122,7 +173,6 @@ async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
 
   const keys = await response.json();
   const jwk = keys.keys.find(k => k.kid === header.kid);
-
   if (!jwk) throw new Error("Google signing key not found");
 
   const publicKey = await crypto.subtle.importKey(
@@ -167,6 +217,52 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // EMAIL VERIFICATION LINK
+    if (url.pathname === "/auth/verify") {
+      if (request.method !== "GET") {
+        return new Response("Method not allowed", { status: 405 });
+      }
+
+      const token = url.searchParams.get("token");
+
+      if (!token || token.length > 200) {
+        return new Response("Invalid verification link.", { status: 400 });
+      }
+
+      try {
+        const tokenHash = toHex(await sha256(token));
+
+        const record = await env.DB.prepare(`
+          SELECT id, user_id
+          FROM email_verification_tokens
+          WHERE token_hash = ? AND expires_at > ?
+        `).bind(tokenHash, new Date().toISOString()).first();
+
+        if (!record) {
+          return new Response(
+            "This verification link is invalid or has expired. Please sign up again or request a new link.",
+            { status: 400 }
+          );
+        }
+
+        await env.DB.prepare(
+          "UPDATE users SET email_verified = 1 WHERE id = ?"
+        ).bind(record.user_id).run();
+
+        await env.DB.prepare(
+          "DELETE FROM email_verification_tokens WHERE user_id = ?"
+        ).bind(record.user_id).run();
+
+        return Response.redirect(url.origin + "/login.html?verified=1", 302);
+
+      } catch (error) {
+        console.error("Email verification error:", error);
+        return new Response("Verification could not be completed. Please try again.", {
+          status: 500
+        });
+      }
+    }
+
     // GOOGLE LOGIN START
     if (url.pathname === "/auth/google") {
       if (request.method !== "GET") {
@@ -204,12 +300,10 @@ export default {
         "Set-Cookie",
         `cp_google_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
       );
-
       headers.append(
         "Set-Cookie",
         `cp_google_nonce=${nonce}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
       );
-
       headers.append(
         "Set-Cookie",
         `cp_google_verifier=${verifier}; HttpOnly; Secure; SameSite=Lax; Path=/auth/google; Max-Age=600`
@@ -279,10 +373,7 @@ export default {
         }
 
         const tokens = await tokenResponse.json();
-
-        if (!tokens.id_token) {
-          throw new Error("Google ID token missing");
-        }
+        if (!tokens.id_token) throw new Error("Google ID token missing");
 
         stage = "google_token_verification";
 
@@ -295,9 +386,7 @@ export default {
         const email = String(identity.email).trim().toLowerCase();
 
         stage = "database_connection";
-
         if (!env.DB) throw new Error("D1 binding missing");
-
         await env.DB.prepare("SELECT 1 AS connected").first();
 
         stage = "database_user_lookup";
@@ -322,17 +411,12 @@ export default {
           await env.DB.prepare(`
             INSERT INTO users (id, email, password_hash, email_verified)
             VALUES (?, ?, ?, 1)
-          `).bind(
-            userId,
-            email,
-            googleOnlyPassword
-          ).run();
+          `).bind(userId, email, googleOnlyPassword).run();
 
           user = { id: userId };
         }
 
         stage = "session_creation";
-
         const sessionToken = await createSession(env, user.id);
 
         const headers = new Headers({
@@ -396,6 +480,7 @@ export default {
           return json({ error: "Method not allowed" }, 405);
         }
 
+        // SIGNUP + SEND VERIFICATION EMAIL
         if (url.pathname === "/api/signup") {
           const body = await request.json();
           const email = String(body.email || "").trim().toLowerCase();
@@ -411,16 +496,31 @@ export default {
             }, 400);
           }
 
+          if (!env.RESEND_API_KEY) {
+            return json({
+              error: "Email service is not configured yet."
+            }, 503);
+          }
+
           const existing = await env.DB.prepare(
-            "SELECT id FROM users WHERE email = ?"
+            "SELECT id, email_verified FROM users WHERE email = ?"
           ).bind(email).first();
 
           if (existing) {
-            return json({ error: "Account could not be created" }, 400);
+            if (existing.email_verified === 1) {
+              return json({
+                error: "An account with this email already exists. Please log in."
+              }, 409);
+            }
+
+            // Remove an old unverified account so signup can be retried.
+            await env.DB.prepare(
+              "DELETE FROM users WHERE id = ?"
+            ).bind(existing.id).run();
           }
 
           const id = crypto.randomUUID();
-          const result = await hashPassword(password);
+          const passwordResult = await hashPassword(password);
 
           await env.DB.prepare(`
             INSERT INTO users (id, email, password_hash, email_verified)
@@ -428,15 +528,52 @@ export default {
           `).bind(
             id,
             email,
-            `pbkdf2$310000$${result.salt}$${result.hash}`
+            `pbkdf2$310000$${passwordResult.salt}$${passwordResult.hash}`
           ).run();
+
+          const verificationToken =
+            toHex(crypto.getRandomValues(new Uint8Array(32)));
+
+          const tokenHash = toHex(await sha256(verificationToken));
+          const expires = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+
+          await env.DB.prepare(`
+            INSERT INTO email_verification_tokens
+            (id, user_id, token_hash, expires_at)
+            VALUES (?, ?, ?, ?)
+          `).bind(
+            crypto.randomUUID(),
+            id,
+            tokenHash,
+            expires
+          ).run();
+
+          try {
+            await sendVerificationEmail(
+              env,
+              email,
+              verificationToken,
+              url.origin
+            );
+          } catch (error) {
+            console.error("Verification email failed:", error);
+
+            await env.DB.prepare(
+              "DELETE FROM users WHERE id = ?"
+            ).bind(id).run();
+
+            return json({
+              error: "We could not send the verification email. Please try again later."
+            }, 502);
+          }
 
           return json({
             status: "created",
-            message: "Account created. Email verification setup is still pending."
+            message: "Account created! Please check your email and click the verification link before logging in."
           }, 201);
         }
 
+        // EMAIL + PASSWORD LOGIN
         if (url.pathname === "/api/login") {
           const body = await request.json();
           const email = String(body.email || "").trim().toLowerCase();
@@ -452,7 +589,7 @@ export default {
 
           if (user.email_verified !== 1) {
             return json({
-              error: "Please verify your email before logging in"
+              error: "Please verify your email before logging in."
             }, 403);
           }
 
@@ -485,6 +622,7 @@ export default {
           );
         }
 
+        // LOGOUT
         if (url.pathname === "/api/logout") {
           const token = getCookie(request, "cp_session");
 
@@ -500,7 +638,10 @@ export default {
 
           headers.append("Set-Cookie", clearSessionCookie());
 
-          return new Response(JSON.stringify({ status: "ok" }), { headers });
+          return new Response(
+            JSON.stringify({ status: "ok" }),
+            { headers }
+          );
         }
 
         return json({ error: "API route not found" }, 404);
