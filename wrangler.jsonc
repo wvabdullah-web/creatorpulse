@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "creatorpulse",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "creatorpulse-db",
+      "database_id": "06df429e-a8d4-497c-8c18-300ef60d3491"
+    }
+  ]
+}
