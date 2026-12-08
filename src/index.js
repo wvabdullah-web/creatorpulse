@@ -1,6 +1,6 @@
 
-const json = (data, status = 200) =>
-  Response.json(data, { status });
+const json = (data, status = 200, headers = {}) =>
+  Response.json(data, { status, headers });
 
 const encoder = new TextEncoder();
 
@@ -476,6 +476,42 @@ export default {
           });
         }
 
+        // YOUTUBE KEYWORD SUGGESTIONS (server-side proxy)
+        if (url.pathname === "/api/keywords" && request.method === "GET") {
+          const user = await getUser(request, env);
+          if (!user) return json({ error: "Not logged in" }, 401);
+
+          const query = (url.searchParams.get("q") || "").trim();
+          if (!query || query.length > 100) {
+            return json({ error: "Enter a keyword between 1 and 100 characters." }, 400);
+          }
+
+          const suggestionsUrl = new URL("https://suggestqueries.google.com/complete/search");
+          suggestionsUrl.searchParams.set("client", "firefox");
+          suggestionsUrl.searchParams.set("ds", "yt");
+          suggestionsUrl.searchParams.set("q", query);
+
+          const suggestionsResponse = await fetch(suggestionsUrl.toString(), {
+            headers: { "Accept": "application/json" }
+          });
+
+          if (!suggestionsResponse.ok) {
+            console.error("YouTube suggestions service returned:", suggestionsResponse.status);
+            return json({ error: "Suggestions service is temporarily unavailable." }, 502);
+          }
+
+          const suggestionsData = await suggestionsResponse.json();
+          const keywords = Array.isArray(suggestionsData?.[1])
+            ? suggestionsData[1]
+                .filter(item => typeof item === "string")
+                .slice(0, 20)
+            : [];
+
+          return json({ keywords }, 200, {
+            "Cache-Control": "private, max-age=300"
+          });
+        }
+
         if (request.method !== "POST") {
           return json({ error: "Method not allowed" }, 405);
         }
@@ -513,7 +549,6 @@ export default {
               }, 409);
             }
 
-            // Remove an old unverified account so signup can be retried.
             await env.DB.prepare(
               "DELETE FROM users WHERE id = ?"
             ).bind(existing.id).run();
