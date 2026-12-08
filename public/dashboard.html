@@ -4,278 +4,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CreatorPulse — Dashboard</title>
+<title>CreatorPulse | Creator Workspace</title>
 <style>
-:root {
+:root{
   --blue:#2563eb;
-  --blue-dark:#1d4ed8;
-  --cyan:#0ea5e9;
-  --bg:#f4f7fc;
-  --white:#ffffff;
-  --text:#172033;
-  --muted:#718096;
-  --border:#e5eaf2;
+  --blue2:#4f8cff;
+  --navy:#142b52;
+  --bg:#f5f8ff;
+  --white:#fff;
+  --text:#172b4d;
+  --muted:#8290a8;
+  --border:#e7edf7;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--text);
 }
 button,input{font:inherit}
-.app{min-height:100vh;display:flex}
-.sidebar{
-  width:245px;background:#fff;border-right:1px solid var(--border);
-  padding:27px 18px;position:fixed;inset:0 auto 0 0;
-  display:flex;flex-direction:column;z-index:5;
+button{cursor:pointer}
+.top-header{
+  height:76px;background:white;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4%;gap:20px;position:sticky;top:0;z-index:10;
 }
-.logo{font-size:23px;font-weight:850;color:var(--blue);padding:4px 10px 35px}
-.logo span{color:#172033}
-.nav-label{font-size:11px;color:#9aa5b5;font-weight:800;
-  letter-spacing:1.5px;padding:0 12px 12px}
-.nav-link{
-  display:flex;align-items:center;gap:12px;padding:12px;
-  border-radius:10px;color:#65738a;text-decoration:none;
-  font-size:14px;font-weight:650;margin-bottom:5px;
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand-icon{
+  width:39px;height:39px;border-radius:12px;
+  background:linear-gradient(135deg,#2563eb,#52b7ff);
+  color:white;display:grid;place-items:center;font-weight:900;font-size:19px;
+  box-shadow:0 5px 14px #2563eb35;
 }
-.nav-link:hover,.nav-link.active{background:#edf4ff;color:var(--blue)}
-.nav-icon{width:23px;text-align:center;font-size:17px}
-.sidebar-bottom{margin-top:auto}
-.free-note{background:#eff6ff;padding:15px;border-radius:13px;
-  color:#2454a5;font-size:12px;line-height:1.6;margin-bottom:15px}
+.brand-name{font-size:22px;font-weight:850;letter-spacing:-.8px}
+.brand-name span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:13px}
+.search-box{position:relative;width:min(320px,35vw)}
+.search-box span{position:absolute;left:13px;top:11px;color:#8b9ab1}
+.search-box input{
+  width:100%;padding:11px 13px 11px 37px;border:1px solid var(--border);
+  border-radius:11px;background:#f9fbff;outline:none;font-size:13px;
+}
+.search-box input:focus{border-color:var(--blue)}
+.user{
+  display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;
+  white-space:nowrap;
+}
+.avatar{
+  width:36px;height:36px;border-radius:50%;background:#e3edff;
+  color:var(--blue);display:grid;place-items:center;font-weight:900;
+}
 .logout{
-  width:100%;padding:12px;background:#fff;border:1px solid #f0dada;
-  color:#dc4b4b;border-radius:10px;font-weight:700;cursor:pointer;
+  padding:10px 14px;border:1px solid #f2d9dc;background:#fff7f7;
+  color:#dc4b55;border-radius:10px;font-size:12px;font-weight:750;
 }
-.logout:hover{background:#fff1f1}
-.main{margin-left:245px;width:calc(100% - 245px);padding:25px 32px 55px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:32px}
-.search-wrap{position:relative;max-width:540px;width:100%}
-.search-wrap span{position:absolute;left:15px;top:12px;color:#8794a8}
-.search{
-  width:100%;padding:13px 15px 13px 43px;border:1px solid var(--border);
-  border-radius:11px;background:white;outline:none;color:var(--text);
+.logout:hover{background:#ffe9eb}
+.nav-area{
+  background:white;border-bottom:1px solid var(--border);
+  padding:0 4%;position:sticky;top:76px;z-index:9;
 }
-.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
-.account{display:flex;align-items:center;gap:11px}
-.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;
-  background:#dbeafe;color:#1d4ed8;font-weight:800}
-.account-email{font-size:13px;font-weight:700;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.nav-caption{
+  padding:12px 0 7px;color:#a0abc0;font-size:10px;
+  letter-spacing:1.7px;font-weight:850;
+}
+.nav-scroll{
+  display:flex;align-items:center;gap:5px;overflow-x:auto;
+  white-space:nowrap;scrollbar-width:thin;
+  scrollbar-color:#c7d8f6 transparent;padding-bottom:9px;
+}
+.nav-item{
+  flex:0 0 auto;border:0;background:transparent;color:#65758f;
+  padding:11px 13px;border-radius:9px;font-size:12px;font-weight:700;
+  transition:.2s;
+}
+.nav-item:hover{background:#eff5ff;color:var(--blue)}
+.nav-item.active{background:#eaf2ff;color:var(--blue)}
+.nav-item.home{background:#f1f6ff;color:#2456b5}
+.nav-item.home.active{background:var(--blue);color:white}
+.page{max-width:1500px;margin:auto;padding:30px 4% 50px}
 .welcome{
-  background:linear-gradient(115deg,#1d4ed8,#3985f6);
-  color:white;border-radius:19px;padding:32px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:20px;overflow:hidden;position:relative;
+  position:relative;overflow:hidden;border-radius:22px;
+  padding:36px 38px;color:white;
+  background:linear-gradient(115deg,#1746b7,#347df1 65%,#55a7ff);
+  box-shadow:0 14px 35px #2563eb24;
 }
-.welcome h1{font-size:29px;margin-bottom:10px}
-.welcome p{color:#e4edff;font-size:14px;line-height:1.7}
-.welcome-tag{background:#ffffff22;border:1px solid #ffffff55;
-  padding:10px 15px;border-radius:30px;font-size:12px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:23px 0 35px}
-.stat{background:#fff;border:1px solid var(--border);padding:19px;border-radius:14px}
-.stat small{color:var(--muted);font-size:12px}
-.stat h2{font-size:25px;margin-top:8px;color:#1e3a66}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-.section-head h2{font-size:19px}
-.section-head p{font-size:12px;color:var(--muted);margin-top:5px}
-.scroll-hint{font-size:12px;color:var(--blue);font-weight:700;white-space:nowrap}
-.tools-row{
-  display:flex;gap:14px;overflow-x:auto;padding:5px 3px 18px;
-  scroll-snap-type:x mandatory;scrollbar-width:thin;
-  scrollbar-color:#b7cdf5 #eaf0f9;
+.welcome:before,.welcome:after{
+  content:"";position:absolute;border:1px solid #ffffff25;
+  border-radius:50%;pointer-events:none;
 }
-.tool-card{
-  flex:0 0 190px;min-height:165px;background:white;
-  border:1px solid var(--border);border-radius:15px;padding:17px;
-  scroll-snap-align:start;transition:.2s;
+.welcome:before{width:300px;height:300px;right:-75px;top:-165px}
+.welcome:after{width:210px;height:210px;right:55px;bottom:-160px}
+.welcome-content{position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;padding:7px 11px;border-radius:20px;
+  background:#ffffff20;border:1px solid #ffffff35;
+  font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:17px;
 }
-.tool-card:hover{transform:translateY(-4px);border-color:#9bbcf9;
-  box-shadow:0 9px 25px #1e40af12}
-.tool-icon{width:39px;height:39px;border-radius:11px;
-  display:grid;place-items:center;background:#edf4ff;
-  font-size:20px;margin-bottom:13px}
-.tool-card h3{font-size:14px;margin-bottom:7px}
-.tool-card p{font-size:11px;color:var(--muted);line-height:1.5;min-height:32px}
-.coming{display:inline-block;margin-top:12px;background:#f0f4fa;
-  color:#728096;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}
-.category{margin-top:30px}
-.category h2{font-size:18px;margin-bottom:5px}
-.category-desc{font-size:12px;color:var(--muted);margin-bottom:12px}
-.footer{margin-top:35px;border-top:1px solid var(--border);padding-top:20px;
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  color:#8793a5;font-size:12px}
-.footer button{border:0;background:none;color:var(--blue);cursor:pointer;font-weight:700}
-.modal-bg{display:none;position:fixed;inset:0;background:#14213b88;
-  z-index:20;align-items:center;justify-content:center;padding:20px}
-.modal{background:white;border-radius:17px;padding:25px;max-width:510px;width:100%;
-  max-height:80vh;overflow:auto}
-.modal h2{margin-bottom:14px}
-.modal p{font-size:13px;color:#627087;line-height:1.8;margin-bottom:12px}
-.close{float:right;border:0;background:#edf2fa;border-radius:8px;
-  padding:7px 11px;cursor:pointer}
-@media(max-width:800px){
- .sidebar{width:70px;padding:20px 9px}
- .logo{font-size:0;padding:8px 5px 30px}
- .logo:after{content:"CP";font-size:20px}
- .nav-label,.nav-link span:not(.nav-icon),.free-note{display:none}
- .nav-link{justify-content:center;padding:13px 5px}
- .logout{font-size:0;padding:12px 5px}
- .logout:after{content:"↪";font-size:18px}
- .main{margin-left:70px;width:calc(100% - 70px);padding:20px 16px}
+.welcome h1{font-size:32px;letter-spacing:-1px;margin-bottom:10px}
+.welcome p{font-size:14px;line-height:1.8;color:#e7efff}
+.welcome-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-top:22px;flex-wrap:wrap;
 }
-@media(max-width:520px){
- .topbar{align-items:flex-start;flex-direction:column}
- .search-wrap{max-width:none}
- .welcome{padding:24px;align-items:flex-start;flex-direction:column}
- .welcome h1{font-size:23px}
- .stats{gap:8px}
- .stat{padding:12px}
- .stat h2{font-size:19px}
+.welcome-tag{
+  border:1px solid #ffffff55;background:#ffffff18;
+  border-radius:30px;padding:10px 15px;font-size:12px;font-weight:750;
+}
+.welcome-small{font-size:11px;color:#e2edff}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 30px;
+}
+.stat{
+  background:white;border:1px solid var(--border);border-radius:15px;
+  padding:19px;display:flex;align-items:center;gap:14px;
+}
+.stat-icon{
+  width:43px;height:43px;border-radius:12px;background:#edf4ff;
+  display:grid;place-items:center;font-size:20px;
+}
+.stat small{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+.stat strong{font-size:20px;color:var(--navy)}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:15px;
+}
+.section-title h2{font-size:19px;letter-spacing:-.4px}
+.section-title p{font-size:12px;color:var(--muted);margin-top:5px}
+.status{font-size:11px;color:#2873dc;font-weight:750}
+.feature-panel{
+  background:white;border:1px solid var(--border);border-radius:17px;
+  padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+.feature{
+  display:flex;gap:13px;padding:13px;border-radius:12px;
+  background:#f8faff;
+}
+.feature-icon{
+  width:39px;height:39px;flex-shrink:0;border-radius:11px;
+  background:#eaf2ff;display:grid;place-items:center;font-size:18px;
+}
+.feature h3{font-size:13px;margin-bottom:5px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.6}
+.tool-view{
+  display:none;background:white;border:1px solid var(--border);
+  border-radius:19px;padding:32px;min-height:290px;
+  box-shadow:0 8px 25px #17376b08;
+}
+.tool-view.show{display:block}
+.tool-symbol{
+  width:60px;height:60px;border-radius:17px;
+  display:grid;place-items:center;background:#edf4ff;font-size:28px;
+  margin-bottom:20px;
+}
+.tool-view h2{font-size:25px;margin-bottom:9px}
+.tool-view p{color:var(--muted);font-size:13px;line-height:1.8}
+.soon{
+  display:inline-block;margin-top:20px;background:#eef4ff;
+  color:#2563eb;padding:9px 14px;border-radius:20px;
+  font-size:11px;font-weight:800;
+}
+.footer{
+  margin-top:32px;border-top:1px solid var(--border);
+  padding-top:20px;display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;color:#8795aa;font-size:11px;
+}
+.footer button{border:0;background:none;color:var(--blue);font-weight:750}
+.modal-bg{
+  display:none;position:fixed;inset:0;background:#10213c88;z-index:30;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal{
+  background:white;border-radius:17px;padding:25px;max-width:520px;
+  width:100%;max-height:80vh;overflow:auto;
+}
+.modal h2{margin-bottom:15px}
+.modal p{font-size:13px;line-height:1.8;color:#66758e;margin-bottom:12px}
+.close{
+  float:right;border:0;border-radius:8px;padding:8px 11px;background:#edf3fc;
+}
+.empty{padding:20px;color:var(--muted);font-size:13px;display:none}
+@media(max-width:700px){
+ .top-header{padding:12px 4%;height:auto;flex-wrap:wrap}
+ .brand-name{font-size:19px}
+ .header-right{width:100%;justify-content:space-between}
+ .search-box{width:100%;max-width:none}
+ .nav-area{top:0;padding:0 4%}
+ .page{padding-top:20px}
+ .welcome{padding:27px 23px}
+ .welcome h1{font-size:25px}
+ .stats{gap:9px}
+ .stat{padding:12px;gap:8px}
+ .stat-icon{width:34px;height:34px;font-size:16px}
+ .stat strong{font-size:17px}
  .stat small{font-size:10px}
- .account-email{max-width:220px}
+ .feature-panel{grid-template-columns:1fr;padding:13px}
+ .user{font-size:10px}
+}
+@media(max-width:400px){
+ .user{max-width:130px;overflow:hidden}
+ .logout{padding:9px}
+ .stats{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="logo">Creator<span>Pulse</span></div>
-  <div class="nav-label">WORKSPACE</div>
-  <a class="nav-link active" href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
-  <a class="nav-link" href="#analytics" data-jump="analytics"><span class="nav-icon">▥</span><span>Analytics</span></a>
-  <a class="nav-link" href="#seo" data-jump="seo"><span class="nav-icon">⌕</span><span>SEO Tools</span></a>
-  <a class="nav-link" href="#content" data-jump="content"><span class="nav-icon">✎</span><span>Content Tools</span></a>
-  <a class="nav-link" href="#research" data-jump="research"><span class="nav-icon">◎</span><span>Research</span></a>
-  <div class="sidebar-bottom">
-    <div class="free-note"><b>CreatorPulse Free</b><br>All tools are free to use. More features coming soon!</div>
-    <button class="logout" id="logoutBtn">↪ &nbsp; Logout</button>
-  </div>
-</aside>
 
-<main class="main">
-  <header class="topbar">
-    <div class="search-wrap">
+<header class="top-header">
+  <div class="brand">
+    <div class="brand-icon">C</div>
+    <div class="brand-name">Creator<span>Pulse</span></div>
+  </div>
+  <div class="header-right">
+    <div class="search-box">
       <span>⌕</span>
-      <input class="search" id="toolSearch" type="search" placeholder="Search your 20 creator tools...">
+      <input id="search" type="search" placeholder="Search creator tools...">
     </div>
-    <div class="account">
+    <div class="user">
       <div class="avatar" id="avatar">C</div>
-      <div class="account-email" id="userEmail">Loading account...</div>
+      <span id="userEmail">Loading...</span>
     </div>
-  </header>
+    <button class="logout" id="logout">↗ Logout</button>
+  </div>
+</header>
 
-  <section class="welcome">
-    <div>
-      <h1>Welcome to CreatorPulse 👋</h1>
-      <p>Your creator workspace to analyze, optimize and grow.<br>Everything you need, all in one place.</p>
+<nav class="nav-area">
+  <div class="nav-caption">CREATOR WORKSPACE &nbsp; / &nbsp; EXPLORE TOOLS</div>
+  <div class="nav-scroll" id="navigation">
+    <button class="nav-item home active" data-home="true">⌂ Dashboard</button>
+  </div>
+</nav>
+
+<main class="page">
+  <section id="dashboardView">
+    <div class="welcome">
+      <div class="welcome-content">
+        <div class="eyebrow">✦ YOUR CREATOR WORKSPACE</div>
+        <h1>Make Your Channel Grow.</h1>
+        <p>Discover insights, improve your content and build a stronger YouTube channel with CreatorPulse.</p>
+        <div class="welcome-bottom">
+          <div class="welcome-small">Your ideas. Your analytics. Your growth.</div>
+          <div class="welcome-tag">✦ 100% Free Workspace</div>
+        </div>
+      </div>
     </div>
-    <div class="welcome-tag">✦ Free Forever</div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-icon">🧰</div>
+        <div><small>Creator tools</small><strong>20 Tools</strong></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">⚡</div>
+        <div><small>Workspace status</small><strong>Active</strong></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">💎</div>
+        <div><small>Access plan</small><strong>Free Forever</strong></div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <div><h2>Welcome to your workspace</h2><p>Everything you need to explore your creator journey.</p></div>
+      <span class="status">● All systems ready</span>
+    </div>
+
+    <div class="feature-panel">
+      <div class="feature"><div class="feature-icon">📊</div><div><h3>Understand your channel</h3><p>Explore analytics and discover opportunities to improve your content.</p></div></div>
+      <div class="feature"><div class="feature-icon">🔎</div><div><h3>Improve your SEO</h3><p>Find keywords, create titles and improve video discoverability.</p></div></div>
+      <div class="feature"><div class="feature-icon">💡</div><div><h3>Create better content</h3><p>Discover ideas and plan your next videos.</p></div></div>
+      <div class="feature"><div class="feature-icon">🌍</div><div><h3>Research your niche</h3><p>Explore competitors, trends and audience insights.</p></div></div>
+    </div>
   </section>
 
-  <section class="stats">
-    <div class="stat"><small>Available tools</small><h2>20</h2></div>
-    <div class="stat"><small>Workspace</small><h2>Active</h2></div>
-    <div class="stat"><small>Your plan</small><h2>Free</h2></div>
+  <section class="tool-view" id="toolView">
+    <div class="tool-symbol" id="toolIcon">📊</div>
+    <h2 id="toolTitle">Tool Name</h2>
+    <p id="toolDescription">Explore this CreatorPulse tool.</p>
+    <span class="soon">✦ COMING SOON</span>
   </section>
 
-  <div class="section-head">
-    <div><h2>All Creator Tools</h2><p>Explore all 20 tools in one horizontal row.</p></div>
-    <div class="scroll-hint">← Scroll sideways →</div>
-  </div>
-
-  <div class="tools-row" id="allTools">
-    <article class="tool-card" data-category="analytics"><div class="tool-icon">📊</div><h3>Channel Analyzer</h3><p>Understand channel performance.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="analytics"><div class="tool-icon">📈</div><h3>Video Analytics</h3><p>Explore video performance.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="analytics"><div class="tool-icon">👥</div><h3>Subscriber Tracker</h3><p>Track subscriber growth.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="analytics"><div class="tool-icon">⚡</div><h3>Engagement Checker</h3><p>Review audience engagement.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="analytics"><div class="tool-icon">⏱️</div><h3>Watch Time Calculator</h3><p>Calculate watch-time progress.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="seo"><div class="tool-icon">🔎</div><h3>Keyword Explorer</h3><p>Discover video keywords.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="seo"><div class="tool-icon">🏷️</div><h3>Tag Generator</h3><p>Generate relevant tags.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="seo"><div class="tool-icon">📝</div><h3>Title Generator</h3><p>Find ideas for video titles.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="seo"><div class="tool-icon">📋</div><h3>Description Generator</h3><p>Create video descriptions.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="seo"><div class="tool-icon">🎯</div><h3>SEO Score Checker</h3><p>Review video SEO quality.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="content"><div class="tool-icon">💡</div><h3>Video Ideas</h3><p>Discover content inspiration.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="content"><div class="tool-icon">📜</div><h3>Script Writer</h3><p>Plan your video scripts.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="content"><div class="tool-icon">🖼️</div><h3>Thumbnail Analyzer</h3><p>Review thumbnail design.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="content"><div class="tool-icon">📅</div><h3>Content Planner</h3><p>Organize publishing ideas.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="content"><div class="tool-icon">#️⃣</div><h3>Hashtag Generator</h3><p>Find relevant hashtags.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="research"><div class="tool-icon">🔬</div><h3>Competitor Research</h3><p>Study other creator channels.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="research"><div class="tool-icon">🌍</div><h3>Trending Topics</h3><p>Explore trending subjects.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="research"><div class="tool-icon">🏆</div><h3>Niche Finder</h3><p>Explore content niches.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="research"><div class="tool-icon">📺</div><h3>Channel Comparison</h3><p>Compare creator channels.</p><span class="coming">COMING SOON</span></article>
-    <article class="tool-card" data-category="research"><div class="tool-icon">🌟</div><h3>Audience Insights</h3><p>Understand your audience.</p><span class="coming">COMING SOON</span></article>
-  </div>
+  <div class="empty" id="empty">No matching tools found.</div>
 
   <footer class="footer">
-    <span>© 2026 CreatorPulse · Analyze. Optimize. Grow.</span>
-    <button id="privacyBtn">Privacy Policy</button>
+    <span>© 2026 CreatorPulse. Analyze. Optimize. Grow.</span>
+    <button id="privacy">Privacy Policy</button>
   </footer>
 </main>
-</div>
 
 <div class="modal-bg" id="privacyModal">
   <div class="modal">
     <button class="close" id="closePrivacy">✕</button>
     <h2>Privacy Policy</h2>
     <p><b>Welcome to CreatorPulse.</b> We respect your privacy and aim to protect your account information.</p>
-    <p><b>Account information:</b> When you register, we store information such as your email address and account authentication data to provide login services.</p>
-    <p><b>Security:</b> We use security measures designed to protect your account and stored information.</p>
-    <p><b>Cookies:</b> We use an authentication cookie to keep you signed in.</p>
-    <p><b>Contact:</b> For privacy questions, contact the CreatorPulse support team.</p>
-    <p>Last updated: December 2026</p>
+    <p><b>Account information:</b> We store information such as your email address and authentication data to provide account services.</p>
+    <p><b>Security:</b> We use security measures designed to protect stored account information.</p>
+    <p><b>Cookies:</b> An authentication cookie helps keep you signed in.</p>
+    <p><b>Contact:</b> Contact the CreatorPulse support team for privacy questions.</p>
+    <p>Last updated: December 2026.</p>
   </div>
 </div>
 
 <script>
-async function loadAccount(){
-  try{
-    const response=await fetch('/api/me',{credentials:'same-origin'});
-    if(!response.ok) throw new Error('Not logged in');
-    const data=await response.json();
-    const user=data.user||data;
-    const email=user.email;
-    if(!email) throw new Error('Account not found');
-    document.getElementById('userEmail').textContent=email;
-    document.getElementById('avatar').textContent=email.charAt(0).toUpperCase();
-  }catch(error){
-    window.location.href='/login.html';
+const tools=[
+ {name:"Channel Analyzer",icon:"📊",desc:"Understand your channel performance and discover growth opportunities."},
+ {name:"Video Analytics",icon:"📈",desc:"Explore video performance and understand your content."},
+ {name:"Subscriber Tracker",icon:"👥",desc:"Keep track of subscriber growth and channel progress."},
+ {name:"Engagement Checker",icon:"⚡",desc:"Explore likes, comments and audience engagement."},
+ {name:"Watch Time Calculator",icon:"⏱️",desc:"Calculate watch time and monitor your progress."},
+ {name:"Keyword Explorer",icon:"🔎",desc:"Discover keywords for your YouTube videos."},
+ {name:"Tag Generator",icon:"🏷️",desc:"Generate relevant tags for your videos."},
+ {name:"Title Generator",icon:"✍️",desc:"Find creative and engaging video title ideas."},
+ {name:"Description Generator",icon:"📝",desc:"Create useful descriptions for your videos."},
+ {name:"SEO Score Checker",icon:"🎯",desc:"Review the SEO quality of your video."},
+ {name:"Video Ideas",icon:"💡",desc:"Discover fresh ideas for your next video."},
+ {name:"Script Writer",icon:"📜",desc:"Plan and organize your video scripts."},
+ {name:"Thumbnail Analyzer",icon:"🖼️",desc:"Review your thumbnail design and presentation."},
+ {name:"Content Planner",icon:"📅",desc:"Organize your upcoming content ideas."},
+ {name:"Hashtag Generator",icon:"#️⃣",desc:"Find useful hashtags for your content."},
+ {name:"Competitor Research",icon:"🔬",desc:"Research other creator channels in your niche."},
+ {name:"Trending Topics",icon:"🌍",desc:"Explore trending subjects and content opportunities."},
+ {name:"Niche Finder",icon:"🏆",desc:"Explore content niches and potential audiences."},
+ {name:"Channel Comparison",icon:"📺",desc:"Compare channel performance and content."},
+ {name:"Audience Insights",icon:"🌟",desc:"Learn more about your potential audience."}
+];
+
+const nav=document.getElementById("navigation");
+const dashboard=document.getElementById("dashboardView");
+const toolView=document.getElementById("toolView");
+const search=document.getElementById("search");
+const empty=document.getElementById("empty");
+let selected="dashboard";
+
+function selectTool(name){
+ selected=name;
+ const isHome=name==="dashboard";
+ dashboard.style.display=isHome?"block":"none";
+ toolView.classList.toggle("show",!isHome);
+ empty.style.display="none";
+ document.querySelectorAll(".nav-item").forEach(btn=>{
+  btn.classList.toggle("active",
+   btn.dataset.home==="true"?isHome:btn.dataset.tool===name);
+ });
+ if(!isHome){
+  const tool=tools.find(t=>t.name===name);
+  if(tool){
+   document.getElementById("toolIcon").textContent=tool.icon;
+   document.getElementById("toolTitle").textContent=tool.name;
+   document.getElementById("toolDescription").textContent=tool.desc;
   }
+ }
 }
-document.getElementById('logoutBtn').addEventListener('click',async()=>{
-  const btn=document.getElementById('logoutBtn');
-  btn.disabled=true;
-  btn.textContent='Logging out...';
-  try{
-    await fetch('/api/logout',{method:'POST',credentials:'same-origin'});
-  }finally{
-    window.location.href='/login.html';
-  }
+
+function buildNavigation(){
+ tools.forEach(tool=>{
+  const btn=document.createElement("button");
+  btn.className="nav-item";
+  btn.dataset.tool=tool.name;
+  btn.textContent=tool.icon+" "+tool.name;
+  btn.addEventListener("click",()=>selectTool(tool.name));
+  nav.appendChild(btn);
+ });
+}
+buildNavigation();
+
+search.addEventListener("input",()=>{
+ const q=search.value.toLowerCase().trim();
+ let found=0;
+ document.querySelectorAll(".nav-item").forEach(btn=>{
+  const match=btn.textContent.toLowerCase().includes(q);
+  btn.style.display=match?"":"none";
+  if(match)found++;
+ });
+ empty.style.display=found===0?"block":"none";
+ if(q){
+  dashboard.style.display="none";
+  toolView.classList.remove("show");
+ }else{
+  selectTool("dashboard");
+ }
 });
-document.getElementById('toolSearch').addEventListener('input',function(){
-  const query=this.value.toLowerCase().trim();
-  document.querySelectorAll('.tool-card').forEach(card=>{
-    card.style.display=card.textContent.toLowerCase().includes(query)?'':'none';
-  });
+
+async function loadAccount(){
+ try{
+  const response=await fetch("/api/me",{credentials:"same-origin"});
+  if(!response.ok)throw new Error("Not logged in");
+  const data=await response.json();
+  const user=data.user||data;
+  if(!user.email)throw new Error("Account missing");
+  document.getElementById("userEmail").textContent=user.email;
+  document.getElementById("avatar").textContent=user.email[0].toUpperCase();
+ }catch(e){
+  window.location.href="/login.html";
+ }
+}
+
+document.getElementById("logout").addEventListener("click",async()=>{
+ const btn=document.getElementById("logout");
+ btn.disabled=true;
+ btn.textContent="Logging out...";
+ try{
+  await fetch("/api/logout",{method:"POST",credentials:"same-origin"});
+ }finally{
+  window.location.href="/login.html";
+ }
 });
-document.querySelectorAll('[data-jump]').forEach(link=>{
-  link.addEventListener('click',()=>{
-    const category=link.dataset.jump;
-    document.querySelectorAll('.tool-card').forEach(card=>{
-      card.style.display=card.dataset.category===category?'':'none';
-    });
-    document.querySelector('.section-head h2').textContent=link.textContent.trim();
-    document.getElementById('toolSearch').value='';
-  });
+
+const modal=document.getElementById("privacyModal");
+document.getElementById("privacy").onclick=()=>modal.style.display="flex";
+document.getElementById("closePrivacy").onclick=()=>modal.style.display="none";
+modal.addEventListener("click",e=>{
+ if(e.target===modal)modal.style.display="none";
 });
-document.querySelector('.nav-link[href="dashboard.html"]').addEventListener('click',()=>{
-  document.querySelectorAll('.tool-card').forEach(card=>card.style.display='');
-  document.querySelector('.section-head h2').textContent='All Creator Tools';
-  document.getElementById('toolSearch').value='';
-});
-const modal=document.getElementById('privacyModal');
-document.getElementById('privacyBtn').onclick=()=>modal.style.display='flex';
-document.getElementById('closePrivacy').onclick=()=>modal.style.display='none';
-modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
 loadAccount();
 </script>
 </body>
