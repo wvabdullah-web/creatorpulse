@@ -522,6 +522,7 @@ export default {
           }
 
           const body = await request.json();
+
           if (!Array.isArray(body.messages)) {
             return json({ error: "Chat messages are required." }, 400);
           }
@@ -558,30 +559,59 @@ When useful, explain that suggestions are estimates and need checking.
 Keep answers friendly, professional and easy to understand.
 `;
 
-          const result = await env.AI.run(
-            "@cf/google/gemma-4-26b-a4b-it",
-            {
-              messages: [
-                { role: "system", content: systemPrompt },
-                ...messages
-              ],
-              max_tokens: 450
+          try {
+            const result = await env.AI.run(
+              "@cf/google/gemma-4-26b-a4b-it",
+              {
+                messages: [
+                  { role: "system", content: systemPrompt },
+                  ...messages
+                ],
+                max_tokens: 450,
+                chat_template_kwargs: {
+                  enable_thinking: false
+                }
+              }
+            );
+
+            const answer =
+              (typeof result?.choices?.[0]?.message?.content === "string"
+                ? result.choices[0].message.content
+                : null) ||
+              (typeof result?.response === "string"
+                ? result.response
+                : null);
+
+            if (!answer || !answer.trim()) {
+              console.error(
+                "Workers AI returned no text. Response keys:",
+                result && typeof result === "object"
+                  ? Object.keys(result)
+                  : typeof result
+              );
+
+              return json({
+                error: "AI returned an empty reply. Please try again."
+              }, 502);
             }
-          );
 
-          const answer = result?.response;
+            return json({
+              status: "ok",
+              reply: answer.trim()
+            }, 200, {
+              "Cache-Control": "no-store"
+            });
 
-          if (!answer || typeof answer !== "string") {
-            console.error("Workers AI returned an unexpected response.");
-            return json({ error: "AI could not generate a reply. Please try again." }, 502);
+          } catch (aiError) {
+            console.error(
+              "CreatorPulse Workers AI error:",
+              aiError?.message || String(aiError)
+            );
+
+            return json({
+              error: "AI service failed to generate a reply. Please try again later."
+            }, 502);
           }
-
-          return json({
-            status: "ok",
-            reply: answer
-          }, 200, {
-            "Cache-Control": "no-store"
-          });
         }
 
         if (request.method !== "POST") {
