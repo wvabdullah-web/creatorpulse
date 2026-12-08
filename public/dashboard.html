@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,71 +14,147 @@
 body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input{font:inherit}
 button{cursor:pointer}
-.top{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:20px;position:sticky;top:0;z-index:10}
+.top{
+ height:72px;background:white;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;gap:20px;position:sticky;top:0;z-index:10
+}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
-.brand-icon{width:38px;height:38px;border-radius:11px;background:var(--blue);color:white;display:grid;place-items:center;font-size:19px;font-weight:900}
+.brand-icon{
+ width:38px;height:38px;border-radius:11px;background:var(--blue);
+ color:white;display:grid;place-items:center;font-size:19px;font-weight:900
+}
 .brand-name{font-size:21px;font-weight:850;letter-spacing:-.7px}
 .brand-name span{color:var(--blue)}
 .right{display:flex;align-items:center;gap:13px}
 .search-wrap{position:relative;width:300px}
 .search-wrap span{position:absolute;left:13px;top:10px;color:#8998ae}
-.search{width:100%;height:40px;border:1px solid var(--border);background:#f9fbff;border-radius:9px;padding:0 12px 0 36px;outline:none;font-size:12px}
+.search{
+ width:100%;height:40px;border:1px solid var(--border);
+ background:#f9fbff;border-radius:9px;padding:0 12px 0 36px;
+ outline:none;font-size:12px
+}
 .search:focus{border-color:var(--blue)}
 .user{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
-.avatar{width:35px;height:35px;border-radius:50%;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:850}
-.logout{border:1px solid #f1dfe0;background:white;color:#d64d55;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:750}
+.avatar{
+ width:35px;height:35px;border-radius:50%;background:var(--blue2);
+ color:var(--blue);display:grid;place-items:center;font-weight:850
+}
+.logout{
+ border:1px solid #f1dfe0;background:white;color:#d64d55;
+ border-radius:8px;padding:9px 13px;font-size:12px;font-weight:750
+}
 .logout:hover{background:#fff4f4}
-.nav-shell{background:white;border-bottom:1px solid var(--border);padding:0 5%;position:sticky;top:72px;z-index:9}
-.nav{display:flex;gap:7px;align-items:center;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.nav-shell{
+ background:white;border-bottom:1px solid var(--border);
+ padding:0 5%;position:sticky;top:72px;z-index:9
+}
+.nav{
+ display:flex;gap:7px;align-items:center;overflow-x:auto;
+ padding:12px 0;scrollbar-width:none
+}
 .nav::-webkit-scrollbar{display:none}
-.nav button{flex:0 0 auto;border:0;background:transparent;color:#65758d;padding:10px 15px;border-radius:8px;font-size:12px;font-weight:750}
+.nav button{
+ flex:0 0 auto;border:0;background:transparent;color:#65758d;
+ padding:10px 15px;border-radius:8px;font-size:12px;font-weight:750
+}
 .nav button:hover{background:#f2f6ff;color:var(--blue)}
 .nav button.active{background:var(--blue2);color:var(--blue)}
 main{max-width:1450px;margin:auto;padding:29px 5% 55px}
-.welcome{background:white;border:1px solid var(--border);border-radius:16px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.welcome{
+ background:white;border:1px solid var(--border);border-radius:16px;
+ padding:28px 30px;display:flex;justify-content:space-between;
+ align-items:center;gap:20px
+}
 .kicker{font-size:10px;color:var(--blue);font-weight:850;letter-spacing:1.4px;margin-bottom:10px}
 .welcome h1{font-size:27px;letter-spacing:-.8px;color:var(--navy);margin-bottom:8px}
 .welcome p{font-size:13px;color:var(--muted);line-height:1.7}
-.welcome-mark{width:58px;height:58px;border-radius:15px;background:#edf3ff;display:grid;place-items:center;font-size:27px;flex-shrink:0}
+.welcome-mark{
+ width:58px;height:58px;border-radius:15px;background:#edf3ff;
+ display:grid;place-items:center;font-size:27px;flex-shrink:0
+}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 30px}
-.stat{background:white;border:1px solid var(--border);border-radius:12px;padding:17px 19px}
+.stat{
+ background:white;border:1px solid var(--border);border-radius:12px;
+ padding:17px 19px
+}
 .stat-label{font-size:11px;color:var(--muted)}
 .stat-value{font-size:21px;font-weight:850;color:var(--navy);margin-top:7px}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:16px}
+.section-head{
+ display:flex;align-items:flex-end;justify-content:space-between;
+ gap:15px;margin-bottom:16px
+}
 .section-head h2{font-size:19px;color:var(--navy)}
 .section-head p{font-size:12px;color:var(--muted);margin-top:5px}
 .count{font-size:11px;color:var(--muted);white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.tool{min-width:0;text-align:left;background:white;border:1px solid var(--border);border-radius:13px;padding:18px;transition:border-color .18s,transform .18s,box-shadow .18s;color:var(--text);min-height:160px}
-.tool:hover{border-color:#a9c2f6;transform:translateY(-2px);box-shadow:0 8px 22px #1c3e7510}
-.tool-icon{width:39px;height:39px;border-radius:10px;background:#eff4ff;display:grid;place-items:center;font-size:19px;margin-bottom:13px}
+.grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px
+}
+.tool{
+ min-width:0;text-align:left;background:white;border:1px solid var(--border);
+ border-radius:13px;padding:18px;transition:border-color .18s,transform .18s,box-shadow .18s;
+ color:var(--text);min-height:160px
+}
+.tool:hover{
+ border-color:#a9c2f6;transform:translateY(-2px);
+ box-shadow:0 8px 22px #1c3e7510
+}
+.tool-icon{
+ width:39px;height:39px;border-radius:10px;background:#eff4ff;
+ display:grid;place-items:center;font-size:19px;margin-bottom:13px
+}
 .tool h3{font-size:13px;font-weight:800;margin-bottom:7px}
 .tool p{font-size:11px;color:var(--muted);line-height:1.55;min-height:33px}
-.tool-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tool-bottom{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-top:12px
+}
 .tool-tag{font-size:9px;color:#6480ae;background:#f1f5fc;padding:5px 8px;border-radius:5px;font-weight:800}
 .tool-arrow{color:#9aabc3;font-size:15px}
-.empty{display:none;background:white;border:1px solid var(--border);border-radius:13px;padding:35px;text-align:center;color:var(--muted);font-size:13px}
-.detail{display:none;background:white;border:1px solid var(--border);border-radius:15px;padding:30px;min-height:300px}
+.empty{
+ display:none;background:white;border:1px solid var(--border);
+ border-radius:13px;padding:35px;text-align:center;color:var(--muted);font-size:13px
+}
+.detail{
+ display:none;background:white;border:1px solid var(--border);
+ border-radius:15px;padding:30px;min-height:300px
+}
 .detail.show{display:block}
-.detail-icon{width:54px;height:54px;border-radius:13px;background:#edf3ff;display:grid;place-items:center;font-size:25px;margin:22px 0 16px}
+.detail-icon{
+ width:54px;height:54px;border-radius:13px;background:#edf3ff;
+ display:grid;place-items:center;font-size:25px;margin:22px 0 16px
+}
 .detail h2{font-size:25px;margin-bottom:9px}
 .detail p{font-size:13px;color:var(--muted);line-height:1.7}
-.back{border:1px solid var(--border);background:white;border-radius:8px;padding:9px 13px;color:var(--blue);font-weight:750;font-size:12px}
-.coming{display:inline-block;margin-top:20px;padding:8px 12px;background:#eff4ff;color:var(--blue);font-size:10px;font-weight:850;border-radius:20px}
-.footer{border-top:1px solid var(--border);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.back{
+ border:1px solid var(--border);background:white;border-radius:8px;
+ padding:9px 13px;color:var(--blue);font-weight:750;font-size:12px
+}
+.coming{
+ display:inline-block;margin-top:20px;padding:8px 12px;
+ background:#eff4ff;color:var(--blue);font-size:10px;font-weight:850;border-radius:20px
+}
+.footer{
+ border-top:1px solid var(--border);margin-top:34px;padding-top:18px;
+ display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ color:var(--muted);font-size:11px
+}
 .footer button{border:0;background:none;color:var(--blue);font-weight:750}
-.modal-bg{display:none;position:fixed;inset:0;background:#10213c80;z-index:30;align-items:center;justify-content:center;padding:18px}
+.modal-bg{
+ display:none;position:fixed;inset:0;background:#10213c80;
+ z-index:30;align-items:center;justify-content:center;padding:18px
+}
 .modal{background:white;border-radius:15px;padding:25px;max-width:500px;width:100%;max-height:80vh;overflow:auto}
 .modal h2{margin-bottom:15px}
 .modal p{font-size:12px;line-height:1.8;color:#66758e;margin-bottom:12px}
 .close{float:right;border:0;background:#edf3fc;padding:7px 10px;border-radius:7px}
+
 .keyword-workspace{margin-top:24px;max-width:900px}
 .keyword-search-row{display:flex;gap:10px;margin:20px 0 12px}
 .keyword-input{flex:1;min-width:0;height:46px;border:1px solid var(--border);border-radius:9px;padding:0 14px;outline:none;background:#fbfcff;color:var(--text)}
 .keyword-input:focus{border-color:var(--blue)}
 .primary-btn,.copy-btn,.youtube-btn{border:0;border-radius:9px;padding:0 17px;min-height:42px;font-weight:750;font-size:12px}
-.primary-btn{background:var(--blue);color:white}
-.primary-btn:disabled{opacity:.6;cursor:wait}
+.primary-btn{background:var(--blue);color:white}.primary-btn:disabled{opacity:.6;cursor:wait}
 .keyword-note{font-size:11px;color:var(--muted);line-height:1.6}
 .keyword-status{margin:15px 0;padding:12px 14px;background:#f5f8ff;border:1px solid var(--border);border-radius:9px;font-size:12px;color:#52627a;display:none}
 .keyword-results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
@@ -90,9 +165,10 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 .keyword-list li span{flex:1}
 .keyword-copy{border:0;background:#eaf1ff;color:var(--blue);border-radius:6px;padding:6px 8px;font-size:10px;font-weight:800;flex-shrink:0}
 .keyword-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.copy-btn{background:#eaf1ff;color:var(--blue)}
-.youtube-btn{display:inline-flex;align-items:center;text-decoration:none;background:#fff0f0;color:#c33}
+.copy-btn{background:#eaf1ff;color:var(--blue)}.youtube-btn{display:inline-flex;align-items:center;text-decoration:none;background:#fff0f0;color:#c33}
+.keyword-empty{font-size:12px;color:var(--muted);line-height:1.6}
 @media(max-width:700px){.keyword-search-row{flex-direction:column}.keyword-search-row .primary-btn{min-height:44px}.keyword-results{grid-template-columns:1fr}}
+
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){
  .top{height:auto;min-height:68px;padding:12px 4%;flex-wrap:wrap}
@@ -109,10 +185,15 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
  .stat-value{font-size:17px}
  .stat-label{font-size:10px}
 }
-@media(max-width:390px){.grid{grid-template-columns:1fr}.user{font-size:10px}.logout{padding:8px}}
+@media(max-width:390px){
+ .grid{grid-template-columns:1fr}
+ .user{font-size:10px}
+ .logout{padding:8px}
+}
 </style>
 </head>
 <body>
+
 <header class="top">
  <a class="brand" href="/dashboard.html" id="brandHome">
   <div class="brand-icon">C</div>
@@ -130,6 +211,7 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
   <button class="logout" id="logout">Logout ↗</button>
  </div>
 </header>
+
 <div class="nav-shell">
  <nav class="nav" id="nav">
   <button class="active" data-category="all">Dashboard</button>
@@ -139,6 +221,7 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
   <button data-category="research">Research</button>
  </nav>
 </div>
+
 <main>
  <section id="homeView">
   <div class="welcome">
@@ -149,11 +232,13 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
    </div>
    <div class="welcome-mark">✦</div>
   </div>
+
   <div class="stats">
    <div class="stat"><div class="stat-label">Creator tools</div><div class="stat-value">20 Tools</div></div>
    <div class="stat"><div class="stat-label">Workspace status</div><div class="stat-value">Active</div></div>
    <div class="stat"><div class="stat-label">Access</div><div class="stat-value">Free Forever</div></div>
   </div>
+
   <div class="section-head">
    <div><h2 id="sectionTitle">Explore your tools</h2><p id="sectionDescription">Choose a tool to explore its workspace.</p></div>
    <span class="count" id="count">20 tools</span>
@@ -161,34 +246,37 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
   <div class="grid" id="toolGrid"></div>
   <div class="empty" id="empty">No tools match your search. Try another keyword.</div>
  </section>
+
  <section class="detail" id="detailView">
   <button class="back" id="backButton">← Back to Dashboard</button>
   <div class="detail-icon" id="detailIcon">📊</div>
   <h2 id="detailTitle"></h2>
   <p id="detailDescription"></p>
   <div id="keywordWorkspace" class="keyword-workspace" style="display:none">
-   <div class="keyword-search-row">
-    <input id="keywordInput" class="keyword-input" type="search" maxlength="100" placeholder="e.g. gaming, cooking, study tips" autocomplete="off">
-    <button id="keywordSearchButton" class="primary-btn" type="button">Find Keywords</button>
-   </div>
-   <p class="keyword-note">Suggestions are based on YouTube search autocomplete. They are ideas, not official search-volume or competition measurements.</p>
-   <div id="keywordStatus" class="keyword-status" role="status" aria-live="polite"></div>
-   <div id="keywordResults" class="keyword-results" style="display:none">
-    <div class="keyword-panel"><h3>Related keyword suggestions</h3><ul id="relatedKeywords" class="keyword-list"></ul></div>
-    <div class="keyword-panel"><h3>Long-tail keyword ideas</h3><ul id="longTailKeywords" class="keyword-list"></ul></div>
-   </div>
-   <div class="keyword-actions" id="keywordActions" style="display:none">
-    <button class="copy-btn" id="copyKeywords" type="button">Copy all keywords</button>
-    <a class="youtube-btn" id="youtubeSearchLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Search on YouTube ↗</a>
-   </div>
+    <div class="keyword-search-row">
+     <input id="keywordInput" class="keyword-input" type="search" maxlength="100" placeholder="e.g. gaming, cooking, study tips" autocomplete="off">
+     <button id="keywordSearchButton" class="primary-btn" type="button">Find Keywords</button>
+    </div>
+    <p class="keyword-note">Suggestions are based on YouTube search autocomplete. They are ideas, not official search-volume or competition measurements.</p>
+    <div id="keywordStatus" class="keyword-status" role="status" aria-live="polite"></div>
+    <div id="keywordResults" class="keyword-results" style="display:none">
+     <div class="keyword-panel"><h3>Related keyword suggestions</h3><ul id="relatedKeywords" class="keyword-list"></ul></div>
+     <div class="keyword-panel"><h3>Long-tail keyword ideas</h3><ul id="longTailKeywords" class="keyword-list"></ul></div>
+    </div>
+    <div class="keyword-actions" id="keywordActions" style="display:none">
+     <button class="copy-btn" id="copyKeywords" type="button">Copy all keywords</button>
+     <a class="youtube-btn" id="youtubeSearchLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Search on YouTube ↗</a>
+    </div>
   </div>
   <span class="coming" id="comingSoon">COMING SOON</span>
  </section>
+
  <footer class="footer">
   <span>© 2026 CreatorPulse · Analyze. Optimize. Grow.</span>
   <button id="privacyButton">Privacy Policy</button>
  </footer>
 </main>
+
 <div class="modal-bg" id="privacyModal">
  <div class="modal">
   <button class="close" id="closePrivacy">✕</button>
@@ -200,6 +288,7 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
   <p>Last updated: December 2026.</p>
  </div>
 </div>
+
 <script>
 const tools=[
  ["Channel Analyzer","📊","analytics","Understand channel performance and discover growth opportunities."],
@@ -223,135 +312,273 @@ const tools=[
  ["Channel Comparison","📺","research","Compare creator channel information."],
  ["Audience Insights","🌟","research","Understand your audience better."]
 ];
+
 const grid=document.getElementById("toolGrid");
 const search=document.getElementById("search");
 const home=document.getElementById("homeView");
 const detail=document.getElementById("detailView");
 let activeCategory="all";
+
 function renderTools(){
  const query=search.value.trim().toLowerCase();
- const filtered=tools.filter(t=>(activeCategory==="all"||t[2]===activeCategory)&&(t[0].toLowerCase().includes(query)||t[3].toLowerCase().includes(query)));
+ const filtered=tools.filter(t=>
+  (activeCategory==="all"||t[2]===activeCategory)&&
+  (t[0].toLowerCase().includes(query)||t[3].toLowerCase().includes(query))
+ );
  grid.innerHTML="";
  filtered.forEach(t=>{
   const card=document.createElement("button");
-  card.className="tool";card.type="button";
-  card.innerHTML=`<div class="tool-icon">${t[1]}</div><h3>${t[0]}</h3><p>${t[3]}</p><div class="tool-bottom"><span class="tool-tag">${t[0]==="Keyword Explorer"?"READY TO USE":"COMING SOON"}</span><span class="tool-arrow">↗</span></div>`;
+  card.className="tool";
+  card.type="button";
+  card.innerHTML=`
+   <div class="tool-icon">${t[1]}</div>
+   <h3>${t[0]}</h3>
+   <p>${t[3]}</p>
+   <div class="tool-bottom"><span class="tool-tag">COMING SOON</span><span class="tool-arrow">↗</span></div>
+  `;
   card.addEventListener("click",()=>openTool(t));
   grid.appendChild(card);
  });
  document.getElementById("count").textContent=filtered.length+" tools";
  document.getElementById("empty").style.display=filtered.length?"none":"block";
- document.getElementById("sectionTitle").textContent=activeCategory==="all"?"Explore your tools":document.querySelector(`[data-category="${activeCategory}"]`).textContent;
- document.getElementById("sectionDescription").textContent=query?"Search results for your tools.":"Choose a tool to explore its workspace.";
+ document.getElementById("sectionTitle").textContent=
+  activeCategory==="all"?"Explore your tools":
+  document.querySelector(`[data-category="${activeCategory}"]`).textContent;
+ document.getElementById("sectionDescription").textContent=
+  query?"Search results for your tools.":"Choose a tool to explore its workspace.";
 }
+
 function openTool(t){
- home.style.display="none";detail.classList.add("show");
- document.getElementById("detailIcon").textContent=t[1];
- document.getElementById("detailTitle").textContent=t[0];
- document.getElementById("detailDescription").textContent=t[3];
- const isKeywordTool=t[0]==="Keyword Explorer";
- document.getElementById("keywordWorkspace").style.display=isKeywordTool?"block":"none";
- document.getElementById("comingSoon").style.display=isKeywordTool?"none":"inline-block";
- if(isKeywordTool){
-  document.getElementById("keywordInput").value="";
-  document.getElementById("keywordStatus").style.display="none";
-  document.getElementById("keywordResults").style.display="none";
-  document.getElementById("keywordActions").style.display="none";
-  document.getElementById("keywordInput").focus();
- }
+  home.style.display="none";
+  detail.classList.add("show");
+  document.getElementById("detailIcon").textContent=t[1];
+  document.getElementById("detailTitle").textContent=t[0];
+  document.getElementById("detailDescription").textContent=t[3];
+  const isKeywordTool=t[0]==="Keyword Explorer";
+  document.getElementById("keywordWorkspace").style.display=isKeywordTool?"block":"none";
+  document.getElementById("comingSoon").style.display=isKeywordTool?"none":"inline-block";
+  if(isKeywordTool){
+    document.getElementById("keywordInput").value="";
+    document.getElementById("keywordStatus").style.display="none";
+    document.getElementById("keywordResults").style.display="none";
+    document.getElementById("keywordActions").style.display="none";
+    document.getElementById("keywordInput").focus();
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+ detail.classList.remove("show");
+ home.style.display="block";
+ activeCategory="all";
+ search.value="";
+ document.querySelectorAll("[data-category]").forEach(b=>
+  b.classList.toggle("active",b.dataset.category==="all")
+ );
+ renderTools();
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function goHome(){
- detail.classList.remove("show");home.style.display="block";
- activeCategory="all";search.value="";
- document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category==="all"));
- renderTools();window.scrollTo({top:0,behavior:"smooth"});
-}
+
 document.getElementById("backButton").addEventListener("click",goHome);
-document.getElementById("brandHome").addEventListener("click",e=>{e.preventDefault();goHome();});
+document.getElementById("brandHome").addEventListener("click",e=>{
+ e.preventDefault();
+ goHome();
+});
+
 document.querySelectorAll("[data-category]").forEach(button=>{
  button.addEventListener("click",()=>{
-  activeCategory=button.dataset.category;detail.classList.remove("show");home.style.display="block";search.value="";
-  document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b===button));
+  activeCategory=button.dataset.category;
+  detail.classList.remove("show");
+  home.style.display="block";
+  search.value="";
+  document.querySelectorAll("[data-category]").forEach(b=>
+   b.classList.toggle("active",b===button)
+  );
   renderTools();
  });
 });
-search.addEventListener("input",()=>{detail.classList.remove("show");home.style.display="block";renderTools();});
+
+search.addEventListener("input",()=>{
+ detail.classList.remove("show");
+ home.style.display="block";
+ renderTools();
+});
+
 async function loadAccount(){
  try{
   const r=await fetch("/api/me",{credentials:"same-origin"});
   if(!r.ok)throw new Error("Login required");
-  const data=await r.json();const user=data.user||data;
+  const data=await r.json();
+  const user=data.user||data;
   if(!user.email)throw new Error("No account");
   document.getElementById("userEmail").textContent=user.email;
   document.getElementById("avatar").textContent=user.email[0].toUpperCase();
- }catch(e){window.location.href="/login.html";}
+ }catch(e){
+  window.location.href="/login.html";
+ }
 }
+
 document.getElementById("logout").addEventListener("click",async()=>{
- const b=document.getElementById("logout");b.disabled=true;b.textContent="Logging out...";
- try{await fetch("/api/logout",{method:"POST",credentials:"same-origin"});}
- finally{window.location.href="/login.html";}
+ const b=document.getElementById("logout");
+ b.disabled=true;b.textContent="Logging out...";
+ try{
+  await fetch("/api/logout",{method:"POST",credentials:"same-origin"});
+ }finally{
+  window.location.href="/login.html";
+ }
 });
+
 const modal=document.getElementById("privacyModal");
 document.getElementById("privacyButton").onclick=()=>modal.style.display="flex";
 document.getElementById("closePrivacy").onclick=()=>modal.style.display="none";
-modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none";});
+modal.addEventListener("click",e=>{
+ if(e.target===modal)modal.style.display="none";
+});
 
-// Keyword Explorer - YouTube autocomplete, no API key required.
+// Keyword Explorer: uses the CreatorPulse Worker API.
 const keywordInput=document.getElementById("keywordInput");
 const keywordButton=document.getElementById("keywordSearchButton");
 const keywordStatus=document.getElementById("keywordStatus");
 let lastKeywordList=[];
-function showKeywordStatus(message){keywordStatus.textContent=message;keywordStatus.style.display="block";}
+
+function showKeywordStatus(message){
+ keywordStatus.textContent=message;
+ keywordStatus.style.display="block";
+}
+
 function addKeywordRow(list,keyword){
  const li=document.createElement("li");
- const label=document.createElement("span");label.textContent=keyword;
- const copy=document.createElement("button");copy.type="button";copy.className="keyword-copy";copy.textContent="Copy";
+ const label=document.createElement("span");
+ label.textContent=keyword;
+ const copy=document.createElement("button");
+ copy.type="button";
+ copy.className="keyword-copy";
+ copy.textContent="Copy";
+
  copy.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(keyword);copy.textContent="Copied";}
-  catch(e){showKeywordStatus("Copy unavailable. Please select and copy the keyword manually.");}
+  try{
+   await navigator.clipboard.writeText(keyword);
+   copy.textContent="Copied";
+   setTimeout(()=>copy.textContent="Copy",1200);
+  }catch(e){
+   showKeywordStatus("Copy is not available in this browser. You can select the keyword and copy it manually.");
+  }
  });
- li.append(label,copy);list.appendChild(li);
+
+ li.append(label,copy);
+ list.appendChild(li);
 }
+
 async function findKeywords(){
  const seed=keywordInput.value.trim();
- if(!seed){showKeywordStatus("Please enter a YouTube keyword first.");keywordInput.focus();return;}
- keywordButton.disabled=true;keywordButton.textContent="Searching...";
+
+ if(!seed){
+  showKeywordStatus("Please enter a YouTube keyword first.");
+  keywordInput.focus();
+  return;
+ }
+
+ keywordButton.disabled=true;
+ keywordButton.textContent="Searching...";
  showKeywordStatus("Finding YouTube autocomplete suggestions...");
  document.getElementById("keywordResults").style.display="none";
  document.getElementById("keywordActions").style.display="none";
+
  try{
-  const url="https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q="+encodeURIComponent(seed);
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Suggestions could not be loaded.");
-  const data=await response.json();
-  const suggestions=Array.isArray(data[1])?data[1].filter(x=>typeof x==="string"):[];
+  const response=await fetch("/api/keywords?q="+encodeURIComponent(seed),{
+   method:"GET",
+   credentials:"same-origin",
+   headers:{"Accept":"application/json"}
+  });
+
+  let data={};
+  try{
+   data=await response.json();
+  }catch(parseError){}
+
+  if(response.status===401){
+   throw new Error("Your session has expired. Please log in again.");
+  }
+
+  if(!response.ok){
+   throw new Error(data.error||"Keyword suggestions could not be loaded. Please try again.");
+  }
+
+  const suggestions=Array.isArray(data.keywords)
+   ?data.keywords.filter(x=>typeof x==="string")
+   :[];
+
   const related=[...new Set(suggestions)].slice(0,10);
-  const longTailSeeds=[seed+" for beginners",seed+" tips","how to "+seed,seed+" ideas",seed+" tutorial","best "+seed,seed+" step by step",seed+" mistakes"];
-  const longTail=[...new Set([...longTailSeeds,...related.filter(x=>x.trim().split(/\s+/).length>=3)])].filter(x=>x.toLowerCase()!==seed.toLowerCase()).slice(0,10);
+
+  const longTailSeeds=[
+   seed+" for beginners",
+   seed+" tips",
+   "how to "+seed,
+   seed+" ideas",
+   seed+" tutorial",
+   "best "+seed,
+   seed+" step by step",
+   seed+" mistakes"
+  ];
+
+  const longTail=[...new Set([
+   ...longTailSeeds,
+   ...related.filter(x=>x.trim().split(/\s+/).length>=3)
+  ])]
+  .filter(x=>x.toLowerCase()!==seed.toLowerCase())
+  .slice(0,10);
+
   const relatedList=document.getElementById("relatedKeywords");
   const longList=document.getElementById("longTailKeywords");
-  relatedList.replaceChildren();longList.replaceChildren();
+
+  relatedList.replaceChildren();
+  longList.replaceChildren();
+
   related.forEach(k=>addKeywordRow(relatedList,k));
   longTail.forEach(k=>addKeywordRow(longList,k));
+
   lastKeywordList=[...new Set([...related,...longTail])];
+
   document.getElementById("keywordResults").style.display="grid";
   document.getElementById("keywordActions").style.display="flex";
-  document.getElementById("youtubeSearchLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(seed);
-  showKeywordStatus(related.length?`Found ${related.length} YouTube autocomplete suggestions. Long-tail ideas are generated from your keyword.`:"No autocomplete suggestions were returned. Try a broader keyword.");
+
+  document.getElementById("youtubeSearchLink").href=
+   "https://www.youtube.com/results?search_query="+encodeURIComponent(seed);
+
+  showKeywordStatus(
+   related.length
+    ?`Found ${related.length} YouTube autocomplete suggestions. Long-tail ideas are generated from your keyword.`
+    :"No autocomplete suggestions were returned. Try a broader keyword."
+  );
+
  }catch(error){
-  showKeywordStatus("Suggestions could not be loaded right now. Please try again. Your browser may be blocking the suggestions service.");
- }finally{keywordButton.disabled=false;keywordButton.textContent="Find Keywords";}
+  showKeywordStatus(error.message||"Keyword suggestions could not be loaded. Please try again.");
+ }finally{
+  keywordButton.disabled=false;
+  keywordButton.textContent="Find Keywords";
+ }
 }
+
 keywordButton.addEventListener("click",findKeywords);
-keywordInput.addEventListener("keydown",e=>{if(e.key==="Enter")findKeywords();});
+
+keywordInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter")findKeywords();
+});
+
 document.getElementById("copyKeywords").addEventListener("click",async()=>{
  if(!lastKeywordList.length)return;
+
  try{
   await navigator.clipboard.writeText(lastKeywordList.join("\n"));
   document.getElementById("copyKeywords").textContent="Copied!";
- }catch(e){showKeywordStatus("Clipboard access is unavailable. Use the individual Copy buttons instead.");}
+  setTimeout(()=>{
+   document.getElementById("copyKeywords").textContent="Copy all keywords";
+  },1400);
+ }catch(e){
+  showKeywordStatus("Clipboard access is unavailable. Use the individual Copy buttons instead.");
+ }
 });
+
 renderTools();
 loadAccount();
 </script>
