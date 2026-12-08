@@ -229,6 +229,11 @@ const toolRegistry={
   mode:"descriptions",button:"Generate Description",
   placeholder:"e.g. Minecraft survival, easy recipes",
   note:"Creates a customizable description draft using your topic. Check all details and links before publishing."
+ },
+ "SEO Score Checker":{
+  mode:"seo",button:"Check SEO Score",
+  placeholder:"Enter your main target keyword...",
+  note:"Checks your title, description, tags and keyword consistency. This is an estimated checklist score, not an official YouTube ranking score."
  }
 };
 
@@ -301,6 +306,31 @@ function openTool(t){
    title.placeholder="Enter your video title (optional)";
    title.maxLength=150;
    $("extraFields").append(label,title);
+  }
+
+  if(config.mode==="seo"){
+   const fields=[
+    ["seoTitle","Video Title","Enter your video title",150],
+    ["seoDescription","Video Description","Paste your video description",5000],
+    ["seoTags","Video Tags","Enter tags separated by commas",1000]
+   ];
+   fields.forEach((item,index)=>{
+    const label=document.createElement("p");
+    label.className="note";
+    label.style.margin="14px 0 7px";
+    label.textContent=item[1];
+    const field=index===1?document.createElement("textarea"):document.createElement("input");
+    field.id=item[0];
+    field.className="field";
+    field.placeholder=item[2];
+    field.maxLength=item[3];
+    if(index===1)field.rows=5;
+    $("extraFields").append(label,field);
+   });
+   $("mainInput").placeholder="Enter your main target keyword...";
+   $("firstTitle").textContent="SEO Score Breakdown";
+   $("secondTitle").textContent="Recommendations";
+   $("copyAll").textContent="Copy SEO Report";
   }
   $("mainInput").focus();
  }
@@ -404,6 +434,55 @@ function generateDescription(topic,title){
  ];
 }
 
+function analyzeVideoSEO(keyword,title,description,tagsText){
+ const key=keyword.trim().toLowerCase();
+ const t=title.trim();
+ const d=description.trim();
+ const tags=unique(tagsText.split(","));
+ let ts=0,ds=0,gs=0,ks=0;
+ const tips=[];
+
+ if(t.length>=40&&t.length<=70)ts+=10;
+ else tips.push("Aim for a clear, descriptive title around 40–70 characters.");
+ if(t.toLowerCase().includes(key))ts+=12;
+ else tips.push("Include your main keyword naturally in the title.");
+ if(t.length>=20&&t.length<=100)ts+=8;
+ else tips.push("Make the title specific and easy to understand.");
+
+ if(d.length>=200&&d.length<=1000)ds+=12;
+ else tips.push("Add a useful description. A checklist target is 200–1,000 characters.");
+ if(d.toLowerCase().slice(0,200).includes(key))ds+=12;
+ else tips.push("Mention your main keyword naturally near the beginning of the description.");
+ const occurrences=d.toLowerCase().split(key).length-1;
+ if(occurrences>=2&&occurrences<=5)ds+=6;
+ else tips.push("Use the keyword naturally; avoid unnecessary repetition.");
+ if(d.includes("https://")||d.includes("http://"))ds+=5;
+ else tips.push("Add relevant links if they help viewers.");
+
+ if(tags.length>=5&&tags.length<=15)gs+=10;
+ else tips.push("Use a focused set of relevant tags; 5–15 is a practical checklist range.");
+ if(tags.some(x=>x.toLowerCase()===key))gs+=10;
+ else tips.push("Add your main keyword as a tag if it accurately describes the video.");
+ if(tags.some(x=>x.toLowerCase().includes(key)))gs+=5;
+ else tips.push("Include a few closely related tags where relevant.");
+
+ const combined=(t+" "+d+" "+tags.join(" ")).toLowerCase();
+ if(combined.includes(key))ks+=5;
+ if(t.toLowerCase().includes(key)&&d.toLowerCase().includes(key))ks+=5;
+ if(ks<10)tips.push("Keep the title, description and tags focused on the same video topic.");
+
+ const total=ts+ds+gs+ks;
+ const scores=[
+  "OVERALL SEO CHECKLIST SCORE: "+total+"/100",
+  "Title: "+ts+"/30",
+  "Description: "+ds+"/35",
+  "Tags: "+gs+"/25",
+  "Keyword consistency: "+ks+"/10"
+ ];
+ if(!tips.length)tips.push("Good checklist coverage. Make sure every detail accurately matches your video.");
+ return {scores,tips:unique(tips)};
+}
+
 async function runTool(){
  const config=toolRegistry[activeToolName];
  if(!config)return;
@@ -443,6 +522,16 @@ async function runTool(){
   }else if(config.mode==="descriptions"){
    const title=$("videoTitle")?.value.trim()||"";
    [first,second]=generateDescription(topic,title);
+  }else if(config.mode==="seo"){
+   const title=$("seoTitle").value;
+   const description=$("seoDescription").value;
+   const tags=$("seoTags").value;
+   if(!title.trim())throw new Error("Enter your video title.");
+   if(!description.trim())throw new Error("Enter your video description.");
+   if(!tags.trim())throw new Error("Enter your video tags.");
+   const report=analyzeVideoSEO(topic,title,description,tags);
+   first=report.scores;
+   second=report.tips;
   }
 
   first.forEach(v=>addResult($("firstList"),v));
@@ -454,7 +543,8 @@ async function runTool(){
   if(config.mode==="keywords")showStatus(first.length?`Found ${first.length} autocomplete suggestions. Long-tail ideas are generated locally.`:"No autocomplete suggestions returned. Try a broader keyword.");
   else if(config.mode==="tags")showStatus(`Created ${lastOutputList.length} tag suggestions. These are ideas, not official tag-volume or ranking data.`);
   else if(config.mode==="titles")showStatus(`Created ${lastOutputList.length} title ideas. Choose one and customize it for your video.`);
-  else showStatus("Your description draft is ready. Customize it to match your actual video before publishing.");
+  else if(config.mode==="descriptions")showStatus("Your description draft is ready. Customize it to match your actual video before publishing.");
+  else showStatus("SEO checklist complete. This score is an estimate based on the text you entered, not an official YouTube score.");
  }catch(error){
   showStatus(error.message||"Something went wrong. Please try again.");
  }finally{
@@ -473,7 +563,7 @@ $("copyAll").addEventListener("click",async()=>{
   await navigator.clipboard.writeText(value);
   $("copyAll").textContent="Copied!";
   setTimeout(()=>{
-   $("copyAll").textContent=config.mode==="tags"?"Copy All Tags":config.mode==="titles"?"Copy All Titles":config.mode==="descriptions"?"Copy Description":"Copy All Keywords";
+   $("copyAll").textContent=config.mode==="tags"?"Copy All Tags":config.mode==="titles"?"Copy All Titles":config.mode==="descriptions"?"Copy Description":config.mode==="seo"?"Copy SEO Report":"Copy All Keywords";
   },1400);
  }catch(e){showStatus("Clipboard access unavailable. Use the individual Copy buttons.")}
 });
