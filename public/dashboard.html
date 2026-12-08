@@ -78,6 +78,21 @@ textarea.field{min-height:115px;resize:vertical;margin-top:10px}
 .result-list li span{flex:1;white-space:pre-wrap}
 .row-copy{border:0;background:#eaf1ff;color:var(--blue);border-radius:6px;padding:6px 8px;font-size:10px;font-weight:800;flex-shrink:0}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+
+/* AI COPILOT */
+#aiChat{display:none;margin-top:20px}
+.chat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.chat-top p{font-size:12px;color:var(--muted);margin-top:4px}
+.chat-clear{border:1px solid var(--border);background:#fff;color:var(--blue);border-radius:8px;padding:9px 12px;font-size:11px;font-weight:750}
+.chat-box{height:390px;overflow-y:auto;border:1px solid var(--border);border-radius:13px;padding:17px;background:#fbfcff;display:flex;flex-direction:column;gap:12px}
+.chat-message{max-width:85%;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message.user{align-self:flex-end;background:var(--blue);color:white;border-bottom-right-radius:3px}
+.chat-message.assistant{align-self:flex-start;background:white;border:1px solid var(--border);color:var(--text);border-bottom-left-radius:3px}
+.chat-compose{display:flex;gap:10px;margin-top:12px}
+.chat-compose textarea{flex:1;min-width:0;min-height:48px;max-height:120px;resize:vertical}
+.chat-compose button{min-width:95px}
+.chat-hints{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chat-hints button{border:1px solid #dfe8f8;background:#f5f8ff;color:#4166a8;border-radius:20px;padding:8px 11px;font-size:11px}
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){
  .top{height:auto;min-height:68px;padding:12px 4%;flex-wrap:wrap}
@@ -91,6 +106,11 @@ textarea.field{min-height:115px;resize:vertical;margin-top:10px}
  .stat-value{font-size:17px}.stat-label{font-size:10px}
  .input-row{flex-direction:column}.input-row .primary-btn{min-height:44px}
  .results{grid-template-columns:1fr}
+ .detail{padding:19px}
+ .chat-box{height:360px}
+ .chat-message{max-width:94%}
+ .chat-compose{flex-direction:column}
+ .chat-compose button{min-height:44px}
 }
 @media(max-width:390px){.grid{grid-template-columns:1fr}.user{font-size:10px}}
 </style>
@@ -127,14 +147,14 @@ textarea.field{min-height:115px;resize:vertical;margin-top:10px}
  </div>
 
  <div class="stats">
-  <div class="stat"><div class="stat-label">Creator tools</div><div class="stat-value">20 Tools</div></div>
+  <div class="stat"><div class="stat-label">Creator tools</div><div class="stat-value">21 Tools</div></div>
   <div class="stat"><div class="stat-label">Workspace status</div><div class="stat-value">Active</div></div>
   <div class="stat"><div class="stat-label">Access</div><div class="stat-value">Free Forever</div></div>
  </div>
 
  <div class="section-head">
   <div><h2 id="sectionTitle">Explore your tools</h2><p id="sectionDescription">Choose a tool to explore its workspace.</p></div>
-  <span class="count" id="count">20 tools</span>
+  <span class="count" id="count">21 tools</span>
  </div>
  <div class="grid" id="toolGrid"></div>
  <div class="empty" id="empty">No tools match your search. Try another keyword.</div>
@@ -147,20 +167,43 @@ textarea.field{min-height:115px;resize:vertical;margin-top:10px}
  <p id="detailDescription"></p>
 
  <div id="workspace" class="workspace" style="display:none">
-  <div id="extraFields"></div>
-  <div class="input-row">
-   <input id="mainInput" class="field" type="search" maxlength="100" placeholder="Enter your keyword...">
-   <button id="runButton" class="primary-btn" type="button">Generate</button>
+  <div id="standardWorkspace">
+   <div id="extraFields"></div>
+   <div class="input-row">
+    <input id="mainInput" class="field" type="search" maxlength="100" placeholder="Enter your keyword...">
+    <button id="runButton" class="primary-btn" type="button">Generate</button>
+   </div>
+   <p class="note" id="toolNote"></p>
+   <div id="status" class="status" role="status" aria-live="polite"></div>
+   <div id="results" class="results" style="display:none">
+    <div class="panel"><h3 id="firstTitle">Results</h3><ul id="firstList" class="result-list"></ul></div>
+    <div class="panel"><h3 id="secondTitle">More ideas</h3><ul id="secondList" class="result-list"></ul></div>
+   </div>
+   <div class="actions" id="actions" style="display:none">
+    <button class="copy-btn" id="copyAll" type="button">Copy All</button>
+    <a class="youtube-btn" id="youtubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Search on YouTube ↗</a>
+   </div>
   </div>
-  <p class="note" id="toolNote"></p>
-  <div id="status" class="status" role="status" aria-live="polite"></div>
-  <div id="results" class="results" style="display:none">
-   <div class="panel"><h3 id="firstTitle">Results</h3><ul id="firstList" class="result-list"></ul></div>
-   <div class="panel"><h3 id="secondTitle">More ideas</h3><ul id="secondList" class="result-list"></ul></div>
-  </div>
-  <div class="actions" id="actions" style="display:none">
-   <button class="copy-btn" id="copyAll" type="button">Copy All</button>
-   <a class="youtube-btn" id="youtubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Search on YouTube ↗</a>
+
+  <div id="aiChat">
+   <div class="chat-top">
+    <div><b>CreatorPulse AI Assistant</b><p>Ask for video ideas, titles, scripts and creator tips.</p></div>
+    <button class="chat-clear" id="clearChat" type="button">＋ New Chat</button>
+   </div>
+   <div class="chat-box" id="chatMessages" aria-live="polite">
+    <div class="chat-message assistant">Hi! I'm CreatorPulse AI. I can help you brainstorm video ideas, improve titles, write scripts and plan content. What are you working on?</div>
+   </div>
+   <div class="chat-compose">
+    <textarea id="chatInput" class="field" maxlength="1500" rows="2" placeholder="Ask CreatorPulse AI anything about your content..."></textarea>
+    <button id="sendChat" class="primary-btn" type="button">Send ↗</button>
+   </div>
+   <div class="chat-hints">
+    <button type="button" data-prompt="Give me 10 YouTube video ideas for my niche.">Video ideas</button>
+    <button type="button" data-prompt="Help me improve this YouTube video title: ">Improve a title</button>
+    <button type="button" data-prompt="Create a YouTube video script about: ">Write a script</button>
+    <button type="button" data-prompt="Give me practical tips to grow my YouTube channel.">Growth tips</button>
+   </div>
+   <p class="note" style="margin-top:12px">AI responses can make mistakes. Review suggestions before publishing. The assistant does not automatically access your YouTube account or private channel analytics.</p>
   </div>
  </div>
  <span class="coming" id="comingSoon">COMING SOON</span>
@@ -186,6 +229,7 @@ textarea.field{min-height:115px;resize:vertical;margin-top:10px}
 
 <script>
 const tools=[
+ ["AI Copilot","✦","content","Your AI assistant for video ideas, scripts, titles and creator strategy."],
  ["Channel Analyzer","📊","analytics","Understand channel performance and discover growth opportunities."],
  ["Video Analytics","📈","analytics","Explore video performance and content insights."],
  ["Subscriber Tracker","👥","analytics","Track subscriber growth and channel progress."],
@@ -210,6 +254,11 @@ const tools=[
 
 /* CENTRAL TOOL ENGINE */
 const toolRegistry={
+ "AI Copilot":{
+  mode:"ai",button:"Send",
+  placeholder:"Ask CreatorPulse AI anything...",
+  note:"AI assistant powered by Cloudflare Workers AI."
+ },
  "Keyword Explorer":{
   mode:"keywords",button:"Find Keywords",
   placeholder:"e.g. gaming, cooking, study tips",
@@ -239,6 +288,8 @@ const toolRegistry={
 
 const $=id=>document.getElementById(id);
 let activeCategory="all",activeToolName="",lastOutputList=[];
+let chatHistory=[];
+let chatBusy=false;
 
 function renderTools(){
  const query=$("search").value.trim().toLowerCase();
@@ -289,7 +340,11 @@ function openTool(t){
  $("secondList").replaceChildren();
  lastOutputList=[];
 
- if(config){
+ const isAI=config&&config.mode==="ai";
+ $("aiChat").style.display=isAI?"block":"none";
+ $("standardWorkspace").style.display=isAI?"none":"block";
+
+ if(config&&!isAI){
   $("mainInput").value="";
   $("mainInput").placeholder=config.placeholder;
   $("runButton").textContent=config.button;
@@ -394,6 +449,75 @@ function addResult(list,value){
  li.append(label,copy);list.appendChild(li);
 }
 
+/* AI COPILOT CHAT */
+function addChatMessage(role,content){
+ const message=document.createElement("div");
+ message.className="chat-message "+role;
+ message.textContent=content;
+ $("chatMessages").appendChild(message);
+ $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+ return message;
+}
+
+async function sendChatMessage(){
+ if(chatBusy)return;
+ const text=$("chatInput").value.trim();
+ if(!text)return;
+
+ $("chatInput").value="";
+ addChatMessage("user",text);
+ chatHistory.push({role:"user",content:text});
+ chatHistory=chatHistory.slice(-8);
+
+ chatBusy=true;
+ $("sendChat").disabled=true;
+ $("sendChat").textContent="Thinking...";
+ const waiting=addChatMessage("assistant","Thinking...");
+
+ try{
+  const response=await fetch("/api/ai-chat",{
+   method:"POST",
+   credentials:"same-origin",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({messages:chatHistory})
+  });
+  let data={};
+  try{data=await response.json()}catch(e){}
+  if(response.status===401)throw new Error("Your session has expired. Please log in again.");
+  if(!response.ok)throw new Error(data.error||"AI could not respond right now. Please try again.");
+  if(!data.reply||typeof data.reply!=="string")throw new Error("The AI returned an empty response. Please try again.");
+
+  waiting.textContent=data.reply;
+  chatHistory.push({role:"assistant",content:data.reply});
+  chatHistory=chatHistory.slice(-8);
+ }catch(error){
+  waiting.textContent="Sorry, I couldn't complete that request. "+(error.message||"Please try again.");
+ }finally{
+  chatBusy=false;
+  $("sendChat").disabled=false;
+  $("sendChat").textContent="Send ↗";
+  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+ }
+}
+
+$("sendChat").addEventListener("click",sendChatMessage);
+$("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChatMessage()}
+});
+$("clearChat").addEventListener("click",()=>{
+ if(chatBusy)return;
+ chatHistory=[];
+ $("chatMessages").replaceChildren();
+ addChatMessage("assistant","New chat started! What would you like help with today?");
+ $("chatInput").focus();
+});
+document.querySelectorAll("[data-prompt]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  $("chatInput").value=button.dataset.prompt;
+  $("chatInput").focus();
+ });
+});
+
 /* TOOL PROCESSING */
 function generateTitles(topic){
  const patterns=[
@@ -485,7 +609,7 @@ function analyzeVideoSEO(keyword,title,description,tagsText){
 
 async function runTool(){
  const config=toolRegistry[activeToolName];
- if(!config)return;
+ if(!config||config.mode==="ai")return;
  const topic=$("mainInput").value.trim();
  if(!topic){showStatus("Please enter a topic or keyword first.");$("mainInput").focus();return}
  $("runButton").disabled=true;$("runButton").textContent="Working...";
