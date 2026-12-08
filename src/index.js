@@ -240,7 +240,7 @@ export default {
 
         if (!record) {
           return new Response(
-            "This verification link is invalid or has expired. Please sign up again or request a new link.",
+            "This verification link is invalid or has expired. Please try again.",
             { status: 400 }
           );
         }
@@ -476,7 +476,7 @@ export default {
           });
         }
 
-        // YOUTUBE KEYWORD SUGGESTIONS (server-side proxy)
+        // YOUTUBE KEYWORD SUGGESTIONS
         if (url.pathname === "/api/keywords" && request.method === "GET") {
           const user = await getUser(request, env);
           if (!user) return json({ error: "Not logged in" }, 401);
@@ -509,6 +509,78 @@ export default {
 
           return json({ keywords }, 200, {
             "Cache-Control": "private, max-age=300"
+          });
+        }
+
+        // CREATORPULSE AI COPILOT
+        if (url.pathname === "/api/ai-chat" && request.method === "POST") {
+          const user = await getUser(request, env);
+          if (!user) return json({ error: "Please log in first." }, 401);
+
+          if (!env.AI) {
+            return json({ error: "AI service is not connected yet." }, 503);
+          }
+
+          const body = await request.json();
+          if (!Array.isArray(body.messages)) {
+            return json({ error: "Chat messages are required." }, 400);
+          }
+
+          const messages = body.messages
+            .filter(message =>
+              message &&
+              ["user", "assistant"].includes(message.role) &&
+              typeof message.content === "string"
+            )
+            .slice(-8)
+            .map(message => ({
+              role: message.role,
+              content: message.content.trim().slice(0, 1500)
+            }))
+            .filter(message => message.content.length > 0);
+
+          if (
+            messages.length === 0 ||
+            messages[messages.length - 1].role !== "user"
+          ) {
+            return json({ error: "Please enter a message." }, 400);
+          }
+
+          const systemPrompt = `
+You are CreatorPulse AI Copilot, a helpful assistant for YouTube creators.
+Help users with channel growth, video ideas, keyword research, titles,
+descriptions, scripts, thumbnails, audience engagement and content strategy.
+Give clear, practical and honest advice.
+Do not claim to have accessed a YouTube channel or analytics unless the user
+has actually provided that information.
+Do not invent channel statistics, keyword volumes, rankings or trends.
+When useful, explain that suggestions are estimates and need checking.
+Keep answers friendly, professional and easy to understand.
+`;
+
+          const result = await env.AI.run(
+            "@cf/google/gemma-4-26b-a4b-it",
+            {
+              messages: [
+                { role: "system", content: systemPrompt },
+                ...messages
+              ],
+              max_tokens: 450
+            }
+          );
+
+          const answer = result?.response;
+
+          if (!answer || typeof answer !== "string") {
+            console.error("Workers AI returned an unexpected response.");
+            return json({ error: "AI could not generate a reply. Please try again." }, 502);
+          }
+
+          return json({
+            status: "ok",
+            reply: answer
+          }, 200, {
+            "Cache-Control": "no-store"
           });
         }
 
