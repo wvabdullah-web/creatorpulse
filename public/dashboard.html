@@ -129,6 +129,11 @@ label{display:block;font-size:10px;color:#b4c5dc;margin:14px 0 7px;font-weight:7
 .assistant-content p code{background:#142b43;padding:3px 6px;border-radius:5px}
 .assistant-content hr{border:0;border-top:1px solid #293b56;margin:18px 0}
 .chat-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.chat-answer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:10px;border-top:1px solid #243852}
+.chat-answer-actions button{background:#14243a;border:1px solid #2b4568;color:#a9d1ff;border-radius:7px;padding:7px 11px;font-size:10px;font-weight:700}
+.chat-answer-actions button:hover{background:#1c3657;border-color:#4388ff}
+.chat-answer-actions button:disabled{opacity:.5;cursor:wait}
+
 .chat-actions button{background:#14243a;border:1px solid #2b4568;color:#a9d1ff;border-radius:7px;padding:7px 10px;font-size:10px}
 .chat-actions button:hover{background:#1c3657}
 .chat-compose-wrap{padding:16px 20px 18px;background:#101b2d;border-top:1px solid #263a57}
@@ -296,9 +301,7 @@ label{display:block;font-size:10px;color:#b4c5dc;margin:14px 0 7px;font-weight:7
   <div class="canvas-wrap"><canvas id="thumbCanvas" width="1280" height="720"></canvas></div>
  </div>
  <div class="notice">This tool creates a graphic thumbnail design using text and shapes. It does not generate AI photographs or custom subject images.</div>
-</section>
-
-<section class="page" id="page-copilot">
+</section><section class="page" id="page-copilot">
  <div class="page-heading">
   <div><div class="eyebrow">YOUR AI WORKSPACE</div><h1>CreatorPulse AI Copilot</h1><p>Your creator assistant — clear answers, organized ideas and practical next steps.</p></div>
  </div>
@@ -609,6 +612,33 @@ function addChat(role,text,loading=false){
  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
  return wrapper;
 }
+
+/* NEW: COPY AND REGENERATE RESPONSE BUTTONS */
+function addAnswerActions(wrapper,raw,prompt){
+ const actions=document.createElement("div");
+ actions.className="chat-answer-actions";
+ const copy=document.createElement("button");
+ copy.type="button";copy.textContent="▢ Copy response";
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(raw);copy.textContent="✓ Copied"}
+  catch(e){copy.textContent="Select text to copy"}
+ };
+ const regenerate=document.createElement("button");
+ regenerate.type="button";regenerate.textContent="↻ Regenerate";
+ regenerate.onclick=()=>{
+  if(chatBusy)return;
+  const previousUser=wrapper.previousElementSibling;
+  if(previousUser?.classList.contains("user"))previousUser.remove();
+  wrapper.remove();
+  if(chatHistory[chatHistory.length-1]?.role==="assistant")chatHistory.pop();
+  if(chatHistory[chatHistory.length-1]?.role==="user")chatHistory.pop();
+  $("chatInput").value=prompt;
+  sendChat();
+ };
+ actions.append(copy,regenerate);
+ wrapper.answerTarget.parentElement.appendChild(actions);
+}
+
 function showChatWelcome(){
  const w=document.createElement("div");w.className="chat-welcome";w.id="chatWelcome";
  w.innerHTML='<div class="chat-welcome-icon">✦</div><h2>What are we creating today?</h2><p>Ask anything about YouTube growth, content ideas, scripts, SEO or thumbnails. I will organize your answer into <strong>clear steps and highlighted points</strong>.</p>';
@@ -635,6 +665,7 @@ async function sendChat(){
   if(!data.reply)throw new Error("AI returned an empty answer.");
   renderFormattedAnswer(waiting.answerTarget,data.reply);
   chatHistory.push({role:"assistant",content:data.reply});chatHistory=chatHistory.slice(-8);
+  addAnswerActions(waiting,data.reply,message);
  }catch(e){
   renderFormattedAnswer(waiting.answerTarget,"**I couldn't complete that request.**\n\n"+e.message);
  }finally{
