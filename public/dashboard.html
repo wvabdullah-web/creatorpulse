@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CreatorPulse | Dashboard</title>
+
 <style>
 :root{
  --blue:#2864e8;--blue2:#eaf1ff;--navy:#172b4d;
@@ -14,6 +16,7 @@
 body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input{font:inherit}
 button{cursor:pointer}
+
 .top{
  height:72px;background:white;border-bottom:1px solid var(--border);
  display:flex;align-items:center;justify-content:space-between;
@@ -45,6 +48,7 @@ button{cursor:pointer}
  border-radius:8px;padding:9px 13px;font-size:12px;font-weight:750
 }
 .logout:hover{background:#fff4f4}
+
 .nav-shell{
  background:white;border-bottom:1px solid var(--border);
  padding:0 5%;position:sticky;top:72px;z-index:9
@@ -60,6 +64,7 @@ button{cursor:pointer}
 }
 .nav button:hover{background:#f2f6ff;color:var(--blue)}
 .nav button.active{background:var(--blue2);color:var(--blue)}
+
 main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 .welcome{
  background:white;border:1px solid var(--border);border-radius:16px;
@@ -87,9 +92,8 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 .section-head h2{font-size:19px;color:var(--navy)}
 .section-head p{font-size:12px;color:var(--muted);margin-top:5px}
 .count{font-size:11px;color:var(--muted);white-space:nowrap}
-.grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px
-}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tool{
  min-width:0;text-align:left;background:white;border:1px solid var(--border);
  border-radius:13px;padding:18px;transition:border-color .18s,transform .18s,box-shadow .18s;
@@ -106,11 +110,12 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 .tool h3{font-size:13px;font-weight:800;margin-bottom:7px}
 .tool p{font-size:11px;color:var(--muted);line-height:1.55;min-height:33px}
 .tool-bottom{
- display:flex;justify-content:space-between;align-items:center;
- margin-top:12px
+ display:flex;justify-content:space-between;align-items:center;margin-top:12px
 }
 .tool-tag{font-size:9px;color:#6480ae;background:#f1f5fc;padding:5px 8px;border-radius:5px;font-weight:800}
+.tool-tag.working{background:#e9f8f1;color:#16845e}
 .tool-arrow{color:#9aabc3;font-size:15px}
+
 .empty{
  display:none;background:white;border:1px solid var(--border);
  border-radius:13px;padding:35px;text-align:center;color:var(--muted);font-size:13px
@@ -140,6 +145,7 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
  color:var(--muted);font-size:11px
 }
 .footer button{border:0;background:none;color:var(--blue);font-weight:750}
+
 .modal-bg{
  display:none;position:fixed;inset:0;background:#10213c80;
  z-index:30;align-items:center;justify-content:center;padding:18px
@@ -151,23 +157,44 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 
 .keyword-workspace{margin-top:24px;max-width:900px}
 .keyword-search-row{display:flex;gap:10px;margin:20px 0 12px}
-.keyword-input{flex:1;min-width:0;height:46px;border:1px solid var(--border);border-radius:9px;padding:0 14px;outline:none;background:#fbfcff;color:var(--text)}
+.keyword-input{
+ flex:1;min-width:0;height:46px;border:1px solid var(--border);
+ border-radius:9px;padding:0 14px;outline:none;background:#fbfcff;color:var(--text)
+}
 .keyword-input:focus{border-color:var(--blue)}
-.primary-btn,.copy-btn,.youtube-btn{border:0;border-radius:9px;padding:0 17px;min-height:42px;font-weight:750;font-size:12px}
-.primary-btn{background:var(--blue);color:white}.primary-btn:disabled{opacity:.6;cursor:wait}
+.primary-btn,.copy-btn,.youtube-btn{
+ border:0;border-radius:9px;padding:0 17px;min-height:42px;
+ font-weight:750;font-size:12px
+}
+.primary-btn{background:var(--blue);color:white}
+.primary-btn:disabled{opacity:.6;cursor:wait}
 .keyword-note{font-size:11px;color:var(--muted);line-height:1.6}
-.keyword-status{margin:15px 0;padding:12px 14px;background:#f5f8ff;border:1px solid var(--border);border-radius:9px;font-size:12px;color:#52627a;display:none}
+.keyword-status{
+ margin:15px 0;padding:12px 14px;background:#f5f8ff;
+ border:1px solid var(--border);border-radius:9px;font-size:12px;
+ color:#52627a;display:none
+}
 .keyword-results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .keyword-panel{border:1px solid var(--border);border-radius:12px;padding:17px;min-width:0}
 .keyword-panel h3{font-size:13px;color:var(--navy);margin-bottom:12px}
 .keyword-list{list-style:none;display:grid;gap:7px}
-.keyword-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;background:#f8faff;border:1px solid #edf1f8;border-radius:7px;font-size:12px;overflow-wrap:anywhere}
+.keyword-list li{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+ padding:9px 10px;background:#f8faff;border:1px solid #edf1f8;
+ border-radius:7px;font-size:12px;overflow-wrap:anywhere
+}
 .keyword-list li span{flex:1}
-.keyword-copy{border:0;background:#eaf1ff;color:var(--blue);border-radius:6px;padding:6px 8px;font-size:10px;font-weight:800;flex-shrink:0}
+.keyword-copy{
+ border:0;background:#eaf1ff;color:var(--blue);
+ border-radius:6px;padding:6px 8px;font-size:10px;font-weight:800;flex-shrink:0
+}
 .keyword-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.copy-btn{background:#eaf1ff;color:var(--blue)}.youtube-btn{display:inline-flex;align-items:center;text-decoration:none;background:#fff0f0;color:#c33}
+.copy-btn{background:#eaf1ff;color:var(--blue)}
+.youtube-btn{
+ display:inline-flex;align-items:center;text-decoration:none;
+ background:#fff0f0;color:#c33
+}
 .keyword-empty{font-size:12px;color:var(--muted);line-height:1.6}
-@media(max-width:700px){.keyword-search-row{flex-direction:column}.keyword-search-row .primary-btn{min-height:44px}.keyword-results{grid-template-columns:1fr}}
 
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){
@@ -184,6 +211,9 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
  .stat{padding:12px}
  .stat-value{font-size:17px}
  .stat-label{font-size:10px}
+ .keyword-search-row{flex-direction:column}
+ .keyword-search-row .primary-btn{min-height:44px}
+ .keyword-results{grid-template-columns:1fr}
 }
 @media(max-width:390px){
  .grid{grid-template-columns:1fr}
@@ -192,6 +222,7 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 }
 </style>
 </head>
+
 <body>
 
 <header class="top">
@@ -199,15 +230,18 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
   <div class="brand-icon">C</div>
   <div class="brand-name">Creator<span>Pulse</span></div>
  </a>
+
  <div class="right">
   <div class="search-wrap">
    <span>⌕</span>
    <input class="search" id="search" type="search" placeholder="Search all creator tools...">
   </div>
+
   <div class="user">
    <div class="avatar" id="avatar">C</div>
    <span id="userEmail">Loading account...</span>
   </div>
+
   <button class="logout" id="logout">Logout ↗</button>
  </div>
 </header>
@@ -224,6 +258,7 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 
 <main>
  <section id="homeView">
+
   <div class="welcome">
    <div>
     <div class="kicker">CREATOR WORKSPACE</div>
@@ -234,40 +269,88 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
   </div>
 
   <div class="stats">
-   <div class="stat"><div class="stat-label">Creator tools</div><div class="stat-value">20 Tools</div></div>
-   <div class="stat"><div class="stat-label">Workspace status</div><div class="stat-value">Active</div></div>
-   <div class="stat"><div class="stat-label">Access</div><div class="stat-value">Free Forever</div></div>
+   <div class="stat">
+    <div class="stat-label">Creator tools</div>
+    <div class="stat-value">20 Tools</div>
+   </div>
+   <div class="stat">
+    <div class="stat-label">Workspace status</div>
+    <div class="stat-value">Active</div>
+   </div>
+   <div class="stat">
+    <div class="stat-label">Access</div>
+    <div class="stat-value">Free Forever</div>
+   </div>
   </div>
 
   <div class="section-head">
-   <div><h2 id="sectionTitle">Explore your tools</h2><p id="sectionDescription">Choose a tool to explore its workspace.</p></div>
+   <div>
+    <h2 id="sectionTitle">Explore your tools</h2>
+    <p id="sectionDescription">Choose a tool to explore its workspace.</p>
+   </div>
    <span class="count" id="count">20 tools</span>
   </div>
+
   <div class="grid" id="toolGrid"></div>
   <div class="empty" id="empty">No tools match your search. Try another keyword.</div>
  </section>
 
  <section class="detail" id="detailView">
   <button class="back" id="backButton">← Back to Dashboard</button>
+
   <div class="detail-icon" id="detailIcon">📊</div>
   <h2 id="detailTitle"></h2>
   <p id="detailDescription"></p>
+
   <div id="keywordWorkspace" class="keyword-workspace" style="display:none">
-    <div class="keyword-search-row">
-     <input id="keywordInput" class="keyword-input" type="search" maxlength="100" placeholder="e.g. gaming, cooking, study tips" autocomplete="off">
-     <button id="keywordSearchButton" class="primary-btn" type="button">Find Keywords</button>
+
+   <div class="keyword-search-row">
+    <input
+     id="keywordInput"
+     class="keyword-input"
+     type="search"
+     maxlength="100"
+     placeholder="e.g. gaming, cooking, study tips"
+     autocomplete="off"
+    >
+    <button id="keywordSearchButton" class="primary-btn" type="button">
+     Find Keywords
+    </button>
+   </div>
+
+   <p class="keyword-note" id="toolNote">
+    Suggestions are based on YouTube search autocomplete. They are ideas, not official search-volume or competition measurements.
+   </p>
+
+   <div id="keywordStatus" class="keyword-status" role="status" aria-live="polite"></div>
+
+   <div id="keywordResults" class="keyword-results" style="display:none">
+    <div class="keyword-panel">
+     <h3 id="firstPanelTitle">Related keyword suggestions</h3>
+     <ul id="relatedKeywords" class="keyword-list"></ul>
     </div>
-    <p class="keyword-note">Suggestions are based on YouTube search autocomplete. They are ideas, not official search-volume or competition measurements.</p>
-    <div id="keywordStatus" class="keyword-status" role="status" aria-live="polite"></div>
-    <div id="keywordResults" class="keyword-results" style="display:none">
-     <div class="keyword-panel"><h3>Related keyword suggestions</h3><ul id="relatedKeywords" class="keyword-list"></ul></div>
-     <div class="keyword-panel"><h3>Long-tail keyword ideas</h3><ul id="longTailKeywords" class="keyword-list"></ul></div>
+
+    <div class="keyword-panel">
+     <h3 id="secondPanelTitle">Long-tail keyword ideas</h3>
+     <ul id="longTailKeywords" class="keyword-list"></ul>
     </div>
-    <div class="keyword-actions" id="keywordActions" style="display:none">
-     <button class="copy-btn" id="copyKeywords" type="button">Copy all keywords</button>
-     <a class="youtube-btn" id="youtubeSearchLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Search on YouTube ↗</a>
-    </div>
+   </div>
+
+   <div class="keyword-actions" id="keywordActions" style="display:none">
+    <button class="copy-btn" id="copyKeywords" type="button">
+     Copy all keywords
+    </button>
+
+    <a
+     class="youtube-btn"
+     id="youtubeSearchLink"
+     href="https://www.youtube.com/"
+     target="_blank"
+     rel="noopener noreferrer"
+    >Search on YouTube ↗</a>
+   </div>
   </div>
+
   <span class="coming" id="comingSoon">COMING SOON</span>
  </section>
 
@@ -290,7 +373,11 @@ main{max-width:1450px;margin:auto;padding:29px 5% 55px}
 </div>
 
 <script>
-const tools=[
+/* =========================================
+   CREATORPULSE TOOL REGISTRY
+========================================= */
+
+const tools = [
  ["Channel Analyzer","📊","analytics","Understand channel performance and discover growth opportunities."],
  ["Video Analytics","📈","analytics","Explore video performance and content insights."],
  ["Subscriber Tracker","👥","analytics","Track subscriber growth and channel progress."],
@@ -313,274 +400,494 @@ const tools=[
  ["Audience Insights","🌟","research","Understand your audience better."]
 ];
 
-const grid=document.getElementById("toolGrid");
-const search=document.getElementById("search");
-const home=document.getElementById("homeView");
-const detail=document.getElementById("detailView");
-let activeCategory="all";
+/*
+  Working tools are registered here.
+  Both tools use the existing /api/keywords endpoint.
+*/
+
+const toolRegistry = {
+ "Keyword Explorer": {
+  endpoint: "/api/keywords",
+  buttonText: "Find Keywords",
+  placeholder: "e.g. gaming, cooking, study tips",
+  note: "Suggestions are based on YouTube search autocomplete. Long-tail ideas are generated from your keyword. These are not official search-volume or competition measurements.",
+  firstTitle: "Related keyword suggestions",
+  secondTitle: "Long-tail keyword ideas",
+  copyText: "Copy all keywords",
+  mode: "keywords"
+ },
+
+ "Tag Generator": {
+  endpoint: "/api/keywords",
+  buttonText: "Generate Tags",
+  placeholder: "e.g. Minecraft survival, easy recipes",
+  note: "Tags are suggestions based on YouTube autocomplete and related phrases. They are not official tag-volume or ranking measurements.",
+  firstTitle: "Suggested YouTube tags",
+  secondTitle: "Additional tag ideas",
+  copyText: "Copy all tags",
+  mode: "tags"
+ }
+};
+
+const grid = document.getElementById("toolGrid");
+const search = document.getElementById("search");
+const home = document.getElementById("homeView");
+const detail = document.getElementById("detailView");
+
+let activeCategory = "all";
+let activeToolName = "";
+let lastOutputList = [];
+
+const keywordInput = document.getElementById("keywordInput");
+const keywordButton = document.getElementById("keywordSearchButton");
+const keywordStatus = document.getElementById("keywordStatus");
+
+/* =========================================
+   DASHBOARD TOOL CARDS
+========================================= */
 
 function renderTools(){
- const query=search.value.trim().toLowerCase();
- const filtered=tools.filter(t=>
-  (activeCategory==="all"||t[2]===activeCategory)&&
-  (t[0].toLowerCase().includes(query)||t[3].toLowerCase().includes(query))
+ const query = search.value.trim().toLowerCase();
+
+ const filtered = tools.filter(t =>
+  (activeCategory === "all" || t[2] === activeCategory) &&
+  (t[0].toLowerCase().includes(query) || t[3].toLowerCase().includes(query))
  );
- grid.innerHTML="";
- filtered.forEach(t=>{
-  const card=document.createElement("button");
-  card.className="tool";
-  card.type="button";
-  card.innerHTML=`
+
+ grid.innerHTML = "";
+
+ filtered.forEach(t => {
+  const card = document.createElement("button");
+  card.className = "tool";
+  card.type = "button";
+
+  const isWorking = Boolean(toolRegistry[t[0]]);
+  const tagClass = isWorking ? "tool-tag working" : "tool-tag";
+  const tagText = isWorking ? "WORKING" : "COMING SOON";
+
+  card.innerHTML = `
    <div class="tool-icon">${t[1]}</div>
    <h3>${t[0]}</h3>
    <p>${t[3]}</p>
-   <div class="tool-bottom"><span class="tool-tag">COMING SOON</span><span class="tool-arrow">↗</span></div>
+   <div class="tool-bottom">
+    <span class="${tagClass}">${tagText}</span>
+    <span class="tool-arrow">↗</span>
+   </div>
   `;
-  card.addEventListener("click",()=>openTool(t));
+
+  card.addEventListener("click", () => openTool(t));
   grid.appendChild(card);
  });
- document.getElementById("count").textContent=filtered.length+" tools";
- document.getElementById("empty").style.display=filtered.length?"none":"block";
- document.getElementById("sectionTitle").textContent=
-  activeCategory==="all"?"Explore your tools":
-  document.querySelector(`[data-category="${activeCategory}"]`).textContent;
- document.getElementById("sectionDescription").textContent=
-  query?"Search results for your tools.":"Choose a tool to explore its workspace.";
+
+ document.getElementById("count").textContent = filtered.length + " tools";
+ document.getElementById("empty").style.display = filtered.length ? "none" : "block";
+
+ document.getElementById("sectionTitle").textContent =
+  activeCategory === "all"
+   ? "Explore your tools"
+   : document.querySelector(`[data-category="${activeCategory}"]`).textContent;
+
+ document.getElementById("sectionDescription").textContent =
+  query
+   ? "Search results for your tools."
+   : "Choose a tool to explore its workspace.";
 }
 
+/* =========================================
+   SHARED TOOL WORKSPACE
+========================================= */
+
 function openTool(t){
-  home.style.display="none";
-  detail.classList.add("show");
-  document.getElementById("detailIcon").textContent=t[1];
-  document.getElementById("detailTitle").textContent=t[0];
-  document.getElementById("detailDescription").textContent=t[3];
-  const isKeywordTool=t[0]==="Keyword Explorer";
-  document.getElementById("keywordWorkspace").style.display=isKeywordTool?"block":"none";
-  document.getElementById("comingSoon").style.display=isKeywordTool?"none":"inline-block";
-  if(isKeywordTool){
-    document.getElementById("keywordInput").value="";
-    document.getElementById("keywordStatus").style.display="none";
-    document.getElementById("keywordResults").style.display="none";
-    document.getElementById("keywordActions").style.display="none";
-    document.getElementById("keywordInput").focus();
-  }
-  window.scrollTo({top:0,behavior:"smooth"});
+ home.style.display = "none";
+ detail.classList.add("show");
+
+ document.getElementById("detailIcon").textContent = t[1];
+ document.getElementById("detailTitle").textContent = t[0];
+ document.getElementById("detailDescription").textContent = t[3];
+
+ activeToolName = t[0];
+
+ const config = toolRegistry[activeToolName];
+ const workspace = document.getElementById("keywordWorkspace");
+ const comingSoon = document.getElementById("comingSoon");
+
+ workspace.style.display = config ? "block" : "none";
+ comingSoon.style.display = config ? "none" : "inline-block";
+
+ if(config){
+  keywordInput.value = "";
+  keywordInput.placeholder = config.placeholder;
+  keywordButton.textContent = config.buttonText;
+
+  document.getElementById("toolNote").textContent = config.note;
+  document.getElementById("firstPanelTitle").textContent = config.firstTitle;
+  document.getElementById("secondPanelTitle").textContent = config.secondTitle;
+  document.getElementById("copyKeywords").textContent = config.copyText;
+
+  keywordStatus.style.display = "none";
+  document.getElementById("keywordResults").style.display = "none";
+  document.getElementById("keywordActions").style.display = "none";
+
+  document.getElementById("relatedKeywords").replaceChildren();
+  document.getElementById("longTailKeywords").replaceChildren();
+
+  lastOutputList = [];
+
+  keywordInput.focus();
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
+/* =========================================
+   NAVIGATION
+========================================= */
 
 function goHome(){
  detail.classList.remove("show");
- home.style.display="block";
- activeCategory="all";
- search.value="";
- document.querySelectorAll("[data-category]").forEach(b=>
-  b.classList.toggle("active",b.dataset.category==="all")
- );
+ home.style.display = "block";
+
+ activeCategory = "all";
+ search.value = "";
+
+ document.querySelectorAll("[data-category]").forEach(b => {
+  b.classList.toggle("active", b.dataset.category === "all");
+ });
+
  renderTools();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.getElementById("backButton").addEventListener("click",goHome);
-document.getElementById("brandHome").addEventListener("click",e=>{
+document.getElementById("backButton").addEventListener("click", goHome);
+
+document.getElementById("brandHome").addEventListener("click", e => {
  e.preventDefault();
  goHome();
 });
 
-document.querySelectorAll("[data-category]").forEach(button=>{
- button.addEventListener("click",()=>{
-  activeCategory=button.dataset.category;
+document.querySelectorAll("[data-category]").forEach(button => {
+ button.addEventListener("click", () => {
+  activeCategory = button.dataset.category;
+
   detail.classList.remove("show");
-  home.style.display="block";
-  search.value="";
-  document.querySelectorAll("[data-category]").forEach(b=>
-   b.classList.toggle("active",b===button)
-  );
+  home.style.display = "block";
+  search.value = "";
+
+  document.querySelectorAll("[data-category]").forEach(b => {
+   b.classList.toggle("active", b === button);
+  });
+
   renderTools();
  });
 });
 
-search.addEventListener("input",()=>{
+search.addEventListener("input", () => {
  detail.classList.remove("show");
- home.style.display="block";
+ home.style.display = "block";
  renderTools();
 });
 
+/* =========================================
+   ACCOUNT AND LOGOUT
+========================================= */
+
 async function loadAccount(){
  try{
-  const r=await fetch("/api/me",{credentials:"same-origin"});
-  if(!r.ok)throw new Error("Login required");
-  const data=await r.json();
-  const user=data.user||data;
-  if(!user.email)throw new Error("No account");
-  document.getElementById("userEmail").textContent=user.email;
-  document.getElementById("avatar").textContent=user.email[0].toUpperCase();
- }catch(e){
-  window.location.href="/login.html";
+  const response = await fetch("/api/me", {
+   credentials:"same-origin"
+  });
+
+  if(!response.ok) throw new Error("Login required");
+
+  const data = await response.json();
+  const user = data.user || data;
+
+  if(!user.email) throw new Error("No account");
+
+  document.getElementById("userEmail").textContent = user.email;
+  document.getElementById("avatar").textContent = user.email[0].toUpperCase();
+
+ }catch(error){
+  window.location.href = "/login.html";
  }
 }
 
-document.getElementById("logout").addEventListener("click",async()=>{
- const b=document.getElementById("logout");
- b.disabled=true;b.textContent="Logging out...";
+document.getElementById("logout").addEventListener("click", async () => {
+ const button = document.getElementById("logout");
+
+ button.disabled = true;
+ button.textContent = "Logging out...";
+
  try{
-  await fetch("/api/logout",{method:"POST",credentials:"same-origin"});
+  await fetch("/api/logout", {
+   method:"POST",
+   credentials:"same-origin"
+  });
  }finally{
-  window.location.href="/login.html";
+  window.location.href = "/login.html";
  }
 });
 
-const modal=document.getElementById("privacyModal");
-document.getElementById("privacyButton").onclick=()=>modal.style.display="flex";
-document.getElementById("closePrivacy").onclick=()=>modal.style.display="none";
-modal.addEventListener("click",e=>{
- if(e.target===modal)modal.style.display="none";
+/* =========================================
+   PRIVACY POLICY
+========================================= */
+
+const modal = document.getElementById("privacyModal");
+
+document.getElementById("privacyButton").onclick = () => {
+ modal.style.display = "flex";
+};
+
+document.getElementById("closePrivacy").onclick = () => {
+ modal.style.display = "none";
+};
+
+modal.addEventListener("click", e => {
+ if(e.target === modal) modal.style.display = "none";
 });
 
-// Keyword Explorer: uses the CreatorPulse Worker API.
-const keywordInput=document.getElementById("keywordInput");
-const keywordButton=document.getElementById("keywordSearchButton");
-const keywordStatus=document.getElementById("keywordStatus");
-let lastKeywordList=[];
+/* =========================================
+   SHARED RESULTS FUNCTIONS
+========================================= */
 
 function showKeywordStatus(message){
- keywordStatus.textContent=message;
- keywordStatus.style.display="block";
+ keywordStatus.textContent = message;
+ keywordStatus.style.display = "block";
 }
 
-function addKeywordRow(list,keyword){
- const li=document.createElement("li");
- const label=document.createElement("span");
- label.textContent=keyword;
- const copy=document.createElement("button");
- copy.type="button";
- copy.className="keyword-copy";
- copy.textContent="Copy";
+function addKeywordRow(list, value){
+ const li = document.createElement("li");
+ const label = document.createElement("span");
+ const copy = document.createElement("button");
 
- copy.addEventListener("click",async()=>{
+ label.textContent = value;
+
+ copy.type = "button";
+ copy.className = "keyword-copy";
+ copy.textContent = "Copy";
+
+ copy.addEventListener("click", async () => {
   try{
-   await navigator.clipboard.writeText(keyword);
-   copy.textContent="Copied";
-   setTimeout(()=>copy.textContent="Copy",1200);
-  }catch(e){
-   showKeywordStatus("Copy is not available in this browser. You can select the keyword and copy it manually.");
+   await navigator.clipboard.writeText(value);
+   copy.textContent = "Copied";
+
+   setTimeout(() => {
+    copy.textContent = "Copy";
+   }, 1200);
+
+  }catch(error){
+   showKeywordStatus("Copy is not available in this browser. You can select the text and copy it manually.");
   }
  });
 
- li.append(label,copy);
+ li.append(label, copy);
  list.appendChild(li);
 }
 
-async function findKeywords(){
- const seed=keywordInput.value.trim();
+function uniqueCleanList(items){
+ return [...new Set(
+  items
+   .filter(x => typeof x === "string")
+   .map(x => x.trim())
+   .filter(Boolean)
+ )];
+}
+
+/* =========================================
+   KEYWORD EXPLORER + TAG GENERATOR ENGINE
+========================================= */
+
+async function runActiveTool(){
+ const seed = keywordInput.value.trim();
+ const config = toolRegistry[activeToolName];
+
+ if(!config) return;
 
  if(!seed){
-  showKeywordStatus("Please enter a YouTube keyword first.");
+  showKeywordStatus("Please enter a keyword first.");
   keywordInput.focus();
   return;
  }
 
- keywordButton.disabled=true;
- keywordButton.textContent="Searching...";
- showKeywordStatus("Finding YouTube autocomplete suggestions...");
- document.getElementById("keywordResults").style.display="none";
- document.getElementById("keywordActions").style.display="none";
+ keywordButton.disabled = true;
+ keywordButton.textContent = "Working...";
+
+ showKeywordStatus("Getting YouTube autocomplete suggestions...");
+
+ document.getElementById("keywordResults").style.display = "none";
+ document.getElementById("keywordActions").style.display = "none";
 
  try{
-  const response=await fetch("/api/keywords?q="+encodeURIComponent(seed),{
-   method:"GET",
-   credentials:"same-origin",
-   headers:{"Accept":"application/json"}
-  });
+  const response = await fetch(
+   config.endpoint + "?q=" + encodeURIComponent(seed),
+   {
+    method:"GET",
+    credentials:"same-origin",
+    headers:{"Accept":"application/json"}
+   }
+  );
 
-  let data={};
+  let data = {};
+
   try{
-   data=await response.json();
+   data = await response.json();
   }catch(parseError){}
 
-  if(response.status===401){
+  if(response.status === 401){
    throw new Error("Your session has expired. Please log in again.");
   }
 
   if(!response.ok){
-   throw new Error(data.error||"Keyword suggestions could not be loaded. Please try again.");
+   throw new Error(
+    data.error || "Suggestions could not be loaded. Please try again."
+   );
   }
 
-  const suggestions=Array.isArray(data.keywords)
-   ?data.keywords.filter(x=>typeof x==="string")
-   :[];
+  const apiSuggestions = Array.isArray(data.keywords)
+   ? data.keywords
+   : [];
 
-  const related=[...new Set(suggestions)].slice(0,10);
+  const related = uniqueCleanList(apiSuggestions).slice(0,10);
 
-  const longTailSeeds=[
-   seed+" for beginners",
-   seed+" tips",
-   "how to "+seed,
-   seed+" ideas",
-   seed+" tutorial",
-   "best "+seed,
-   seed+" step by step",
-   seed+" mistakes"
-  ];
+  let firstResults = [];
+  let secondResults = [];
 
-  const longTail=[...new Set([
-   ...longTailSeeds,
-   ...related.filter(x=>x.trim().split(/\s+/).length>=3)
-  ])]
-  .filter(x=>x.toLowerCase()!==seed.toLowerCase())
-  .slice(0,10);
+  if(config.mode === "keywords"){
 
-  const relatedList=document.getElementById("relatedKeywords");
-  const longList=document.getElementById("longTailKeywords");
+   firstResults = related;
 
-  relatedList.replaceChildren();
-  longList.replaceChildren();
+   const longTailSeeds = [
+    seed + " for beginners",
+    seed + " tips",
+    "how to " + seed,
+    seed + " ideas",
+    seed + " tutorial",
+    "best " + seed,
+    seed + " step by step",
+    seed + " mistakes"
+   ];
 
-  related.forEach(k=>addKeywordRow(relatedList,k));
-  longTail.forEach(k=>addKeywordRow(longList,k));
+   secondResults = uniqueCleanList([
+    ...longTailSeeds,
+    ...related.filter(x => x.trim().split(/\s+/).length >= 3)
+   ])
+   .filter(x => x.toLowerCase() !== seed.toLowerCase())
+   .slice(0,10);
 
-  lastKeywordList=[...new Set([...related,...longTail])];
+  }else if(config.mode === "tags"){
 
-  document.getElementById("keywordResults").style.display="grid";
-  document.getElementById("keywordActions").style.display="flex";
+   /*
+    Tag Generator:
+    Uses autocomplete phrases and creates
+    additional related tag ideas locally.
+   */
 
-  document.getElementById("youtubeSearchLink").href=
-   "https://www.youtube.com/results?search_query="+encodeURIComponent(seed);
+   const tagIdeas = [
+    seed,
+    ...related,
+    seed + " tutorial",
+    seed + " tips",
+    seed + " guide",
+    "best " + seed,
+    seed + " for beginners",
+    "how to " + seed
+   ];
 
-  showKeywordStatus(
-   related.length
-    ?`Found ${related.length} YouTube autocomplete suggestions. Long-tail ideas are generated from your keyword.`
-    :"No autocomplete suggestions were returned. Try a broader keyword."
-  );
+   const allTags = uniqueCleanList(tagIdeas)
+    .filter(x => x.toLowerCase() !== "")
+    .slice(0,20);
+
+   firstResults = allTags.slice(0,10);
+   secondResults = allTags.slice(10,20);
+  }
+
+  const firstList = document.getElementById("relatedKeywords");
+  const secondList = document.getElementById("longTailKeywords");
+
+  firstList.replaceChildren();
+  secondList.replaceChildren();
+
+  firstResults.forEach(value => addKeywordRow(firstList, value));
+  secondResults.forEach(value => addKeywordRow(secondList, value));
+
+  lastOutputList = uniqueCleanList([
+   ...firstResults,
+   ...secondResults
+  ]);
+
+  document.getElementById("keywordResults").style.display = "grid";
+  document.getElementById("keywordActions").style.display = "flex";
+
+  document.getElementById("youtubeSearchLink").href =
+   "https://www.youtube.com/results?search_query=" +
+   encodeURIComponent(seed);
+
+  if(config.mode === "keywords"){
+   showKeywordStatus(
+    related.length
+     ? `Found ${related.length} YouTube autocomplete suggestions. Long-tail ideas are generated from your keyword.`
+     : "No autocomplete suggestions were returned. Try a broader keyword."
+   );
+  }else{
+   showKeywordStatus(
+    `Generated ${lastOutputList.length} tag suggestions. These are ideas, not official tag-volume or ranking data.`
+   );
+  }
 
  }catch(error){
-  showKeywordStatus(error.message||"Keyword suggestions could not be loaded. Please try again.");
+  showKeywordStatus(
+   error.message || "Suggestions could not be loaded. Please try again."
+  );
+
  }finally{
-  keywordButton.disabled=false;
-  keywordButton.textContent="Find Keywords";
+  keywordButton.disabled = false;
+  keywordButton.textContent = config.buttonText;
  }
 }
 
-keywordButton.addEventListener("click",findKeywords);
+keywordButton.addEventListener("click", runActiveTool);
 
-keywordInput.addEventListener("keydown",e=>{
- if(e.key==="Enter")findKeywords();
+keywordInput.addEventListener("keydown", e => {
+ if(e.key === "Enter") runActiveTool();
 });
 
-document.getElementById("copyKeywords").addEventListener("click",async()=>{
- if(!lastKeywordList.length)return;
+/* =========================================
+   COPY ALL RESULTS
+========================================= */
+
+document.getElementById("copyKeywords").addEventListener("click", async () => {
+ if(!lastOutputList.length) return;
+
+ const config = toolRegistry[activeToolName];
+ const button = document.getElementById("copyKeywords");
+
+ const copyValue = config && config.mode === "tags"
+  ? lastOutputList.join(", ")
+  : lastOutputList.join("\n");
 
  try{
-  await navigator.clipboard.writeText(lastKeywordList.join("\n"));
-  document.getElementById("copyKeywords").textContent="Copied!";
-  setTimeout(()=>{
-   document.getElementById("copyKeywords").textContent="Copy all keywords";
-  },1400);
- }catch(e){
-  showKeywordStatus("Clipboard access is unavailable. Use the individual Copy buttons instead.");
+  await navigator.clipboard.writeText(copyValue);
+
+  button.textContent = "Copied!";
+
+  setTimeout(() => {
+   button.textContent = config.copyText;
+  }, 1400);
+
+ }catch(error){
+  showKeywordStatus(
+   "Clipboard access is unavailable. Use the individual Copy buttons instead."
+  );
  }
 });
 
+/* =========================================
+   START DASHBOARD
+========================================= */
+
 renderTools();
 loadAccount();
+
 </script>
 </body>
 </html>
