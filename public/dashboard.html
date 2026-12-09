@@ -1,595 +1,645 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CreatorPulse | Creator Studio</title>
+<title>CreatorPulse | Creator Dashboard</title>
 <style>
 :root{
- --bg:#070c18;--sidebar:#0a1222;--panel:#101c30;--panel2:#15243b;
- --border:#263a58;--text:#edf5ff;--muted:#91a5c2;
- --blue:#4388ff;--cyan:#23c5e8;--green:#35d49a;--red:#ff7185;
+ --bg:#060b16;
+ --sidebar:#091326;
+ --panel:#0e1b30;
+ --panel2:#12243d;
+ --border:#233b59;
+ --text:#f1f6ff;
+ --muted:#91a6c3;
+ --blue:#397dff;
+ --cyan:#22c9e8;
+ --green:#35d49a;
+ --red:#ff7185;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Inter,Segoe UI,Arial,sans-serif;
+ background:radial-gradient(ellipse at 70% -10%,#12345b55,transparent 40%),var(--bg);
+ color:var(--text);
+ min-height:100vh;
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:var(--sidebar);border-right:1px solid var(--border);padding:22px 15px;display:flex;flex-direction:column;z-index:20;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:11px;padding:0 9px 28px}
-.brand-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:23px;font-weight:900;box-shadow:0 5px 25px #238bff40}
-.brand-name{font-size:20px;font-weight:850;letter-spacing:-.7px}
-.brand-name span{color:var(--cyan)}
-.nav-label{font-size:9px;letter-spacing:1.6px;color:#7187a7;font-weight:850;padding:15px 11px 9px}
-.nav{display:grid;gap:5px}
-.nav button{border:1px solid transparent;background:none;color:#a9bad2;text-align:left;display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;font-size:12px;font-weight:650;transition:.2s}
-.nav button:hover{background:#ffffff0b;color:white}
-.nav button.active{background:linear-gradient(100deg,#1b3b68,#17304e);border-color:#3265a0;color:white}
-.nav-icon{width:20px;text-align:center;font-size:16px;color:#82c9ff}
-.sidebar-bottom{margin-top:auto}
-.credit-mini{background:linear-gradient(140deg,#132c4d,#10253d);border:1px solid #294b75;border-radius:12px;padding:14px;margin:20px 2px}
-.credit-mini small{font-size:9px;color:#a7bddb;letter-spacing:1px}
-.credit-mini strong{display:block;font-size:22px;margin:9px 0}
-.credit-mini p{font-size:10px;color:#9cb1ce;line-height:1.7}
-.sidebar-footer{border-top:1px solid var(--border);padding:15px 10px 0;color:#7185a3;font-size:10px;line-height:1.8}
-.main{margin-left:255px;min-height:100vh}
-.topbar{height:74px;background:#0b1526;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 30px;position:sticky;top:0;z-index:10}
-.top-left{display:flex;align-items:center;gap:13px}
-.menu-toggle{display:none;background:none;border:0;color:white;font-size:22px}
-.page-context strong{display:block;font-size:14px;margin-bottom:4px}
-.page-context span{font-size:10px;color:var(--muted)}
-.top-actions{display:flex;align-items:center;gap:12px}
-.search-box input{width:220px;background:#111e32;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:white;font-size:11px;outline:none}
-.search-box input:focus,.field:focus{border-color:var(--blue)}
-.credit-pill{background:#152a49;border:1px solid #294b78;color:#8fc4ff;border-radius:8px;padding:10px 12px;font-size:10px;font-weight:800}
-.user-area{display:flex;align-items:center;gap:9px}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#203d68;color:#a8d1ff;font-weight:800}
-.user-email{font-size:10px;color:#aebed3;max-width:145px;overflow:hidden;text-overflow:ellipsis}
-.content{max-width:1500px;margin:auto;padding:30px 32px 55px}
-.page{display:none}.page.active{display:block}
-.page-heading{display:flex;justify-content:space-between;gap:15px;margin-bottom:24px}
-.eyebrow{font-size:9px;letter-spacing:1.7px;color:var(--cyan);font-weight:850;margin-bottom:9px}
-.page-heading h1{font-size:26px;letter-spacing:-.7px}
-.page-heading p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:7px}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 13px}
-.section-title h2{font-size:14px}.section-title p{font-size:10px;color:var(--muted);margin-top:5px}
-.panel{background:linear-gradient(145deg,#111f35,#0e192b);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0}
-.panel h3{font-size:13px;margin-bottom:7px}.panel p{font-size:10px;color:var(--muted);line-height:1.8}
-.welcome{background:linear-gradient(110deg,#13294a,#16436a 65%,#126078);border:1px solid #28517b;border-radius:15px;padding:26px;margin-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.welcome small{font-size:9px;color:#8edcff;font-weight:850;letter-spacing:1.5px}
-.welcome h2{font-size:22px;margin:10px 0}.welcome p{font-size:11px;color:#c2d8ef;line-height:1.8}
-.primary-btn{background:linear-gradient(110deg,var(--blue),#2767d8);color:white;border:0;border-radius:8px;padding:12px 17px;font-size:10px;font-weight:800}
-.primary-btn:hover{filter:brightness(1.12)}.primary-btn:disabled{opacity:.55;cursor:wait}
-.secondary-btn{background:#192942;color:#b9d8ff;border:1px solid #304866;border-radius:8px;padding:10px 13px;font-size:10px;font-weight:750}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px}
-.kpi small{font-size:10px;color:var(--muted)}.kpi strong{display:block;font-size:23px;margin:12px 0 5px}.kpi span{font-size:9px;color:#748ba9}
-.quick-grid,.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.quick-card,.tool-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px;text-align:left;color:var(--text);transition:.2s;min-width:0}
-.quick-card:hover,.tool-card:hover{border-color:#3975bd;transform:translateY(-2px);background:#14233a}
-.tool-icon{width:37px;height:37px;border-radius:10px;background:#1c3559;color:#8cc5ff;display:grid;place-items:center;font-size:17px;margin-bottom:13px}
-.tool-card strong,.quick-card strong{display:block;font-size:12px;margin-bottom:7px}
-.tool-card p,.quick-card span{font-size:10px;color:var(--muted);line-height:1.7}
-.tool-status{display:block;margin-top:13px;color:var(--green);font-size:8px;font-weight:850;letter-spacing:.8px}
-.tool-status.soon{color:#d8b879}
-.notice{margin-top:14px;padding:12px 14px;background:#14243c;border:1px solid #2b4568;border-radius:9px;color:#a9c4e5;font-size:10px;line-height:1.8}
-.field{width:100%;background:#0b1424;border:1px solid #2b3b55;color:#edf4ff;border-radius:8px;padding:12px;font-size:11px;outline:none}
-.field::placeholder{color:#71839e}
-textarea.field{min-height:120px;resize:vertical;line-height:1.7}
-label{display:block;font-size:10px;color:#b4c5dc;margin:14px 0 7px;font-weight:700}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tool-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.status{display:none;margin-top:13px;border:1px solid #294a70;background:#142743;color:#b8d7ff;padding:11px;border-radius:8px;font-size:10px;line-height:1.7;white-space:pre-wrap}
-.output{display:none;margin-top:17px;background:#0c1627;border:1px solid var(--border);border-radius:10px;padding:16px}
-.output h3{font-size:12px;margin-bottom:10px}
-.output-text{font-size:11px;line-height:1.9;color:#d3e0f2;white-space:pre-wrap;overflow-wrap:anywhere}
-.score-card{display:flex;align-items:center;gap:18px;padding:17px;background:#132641;border:1px solid #2a4c75;border-radius:12px;margin:12px 0}
-.score-number{font-size:34px;font-weight:900;color:#8bd7ff;min-width:80px}
-.score-label{font-size:11px;font-weight:800}.score-note{font-size:9px;color:#9db3d0;margin-top:5px;line-height:1.7}
-.result-item{padding:13px;margin:9px 0;background:#132239;border:1px solid #2b4566;border-radius:9px}
-.result-item strong{display:block;font-size:11px;margin-bottom:6px}
-.result-item p{font-size:10px;color:#a9bed9;line-height:1.7}
-.result-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.pill{padding:5px 8px;border-radius:20px;font-size:9px;background:#193b5c;color:#a9dcff;border:1px solid #315d86}
-.canvas-wrap{background:#080d19;border:1px dashed #344866;border-radius:10px;padding:12px;display:flex;justify-content:center;align-items:center;min-height:220px;margin-top:15px}
-#thumbCanvas{width:100%;max-width:640px;height:auto;aspect-ratio:16/9;border-radius:5px;background:#14233a}
-.copilot-shell{background:#0b1423;border:1px solid #263a57;border-radius:16px;overflow:hidden}
-.copilot-top{padding:17px 20px;border-bottom:1px solid #263a57;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101d31}
-.copilot-brand{display:flex;align-items:center;gap:12px}
-.copilot-logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#4388ff,#23c5e8);font-size:20px}
-.copilot-brand strong{display:block;font-size:13px}.copilot-brand span{display:block;font-size:10px;color:#91a3bd;margin-top:4px}
-.copilot-live{font-size:9px;color:#52dfa9;background:#12362f;border:1px solid #21624f;padding:7px 10px;border-radius:20px}
-.chat-box{height:500px;overflow-y:auto;background:#0a1220;padding:22px;display:flex;flex-direction:column;gap:20px}
-.chat-welcome{text-align:center;max-width:650px;margin:35px auto}
-.chat-welcome-icon{width:58px;height:58px;margin:0 auto 17px;border-radius:18px;background:linear-gradient(135deg,#1e4c88,#087b99);display:grid;place-items:center;font-size:27px}
-.chat-welcome h2{font-size:23px;margin-bottom:9px}.chat-welcome p{font-size:12px;color:#91a3bd;line-height:1.8}
-.chat-message{max-width:90%;font-size:13px;line-height:1.85;overflow-wrap:anywhere}
-.chat-message.user{align-self:flex-end;background:#1d4e91;border:1px solid #326cb5;color:white;padding:13px 17px;border-radius:16px 16px 4px 16px;white-space:pre-wrap}
-.chat-message.assistant{align-self:stretch;max-width:100%;padding:5px 0;color:#dce7f7;white-space:pre-wrap}
-.chat-compose-wrap{padding:16px 20px;background:#101b2d;border-top:1px solid #263a57}
-.chat-compose{display:flex;align-items:flex-end;gap:10px}
-.chat-compose textarea{min-height:45px;flex:1;resize:vertical}
-.chat-hints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
-.chat-hints button{background:#14243a;color:#b8d6f7;border:1px solid #2b4568;border-radius:9px;padding:12px 10px;text-align:left;font-size:10px}
-.chat-hints strong{display:block;color:#fff;font-size:11px;margin-bottom:3px}
-.footer{border-top:1px solid var(--border);margin-top:35px;padding-top:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#7286a3;font-size:9px}
-.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:18px}
-.modal{background:#111d30;border:1px solid var(--border);border-radius:13px;padding:23px;max-width:480px;width:100%}
-.modal h2{font-size:17px;margin-bottom:13px}.modal p{font-size:10px;color:var(--muted);line-height:1.9;margin-bottom:10px}
-@media(max-width:1050px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.quick-grid,.tool-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){
- .sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}
- .main{margin-left:0}.menu-toggle{display:block}.topbar{padding:12px 15px;height:auto;min-height:68px}
- .search-box{display:none}.user-email{display:none}.content{padding:20px 15px 40px}
- .welcome{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:22px}
- .chat-hints{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:255px;
+ background:linear-gradient(180deg,#0b172b,#080f1e);
+ border-right:1px solid var(--border);
+ padding:24px 16px;
+ position:fixed;
+ inset:0 auto 0 0;
+ overflow-y:auto;
+ z-index:20;
+ transition:.25s;
 }
-@media(max-width:430px){.kpi-grid,.quick-grid,.tool-grid{grid-template-columns:1fr}.chat-hints{grid-template-columns:1fr 1fr}}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 30px}
+.brand-icon{
+ width:42px;height:42px;border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ color:white;font-weight:900;font-size:22px;
+ box-shadow:0 8px 25px #1689df55;
+}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:-.5px}
+.brand-name span{color:var(--cyan)}
+.nav-label{
+ color:#7189a9;font-size:10px;font-weight:800;
+ letter-spacing:1.5px;padding:15px 12px 9px;
+}
+.nav button{
+ display:flex;align-items:center;gap:12px;
+ width:100%;padding:12px;border-radius:10px;
+ border:1px solid transparent;background:transparent;
+ color:#a9bad1;text-align:left;margin:3px 0;
+ font-size:13px;transition:.2s;
+}
+.nav button:hover,.nav button.active{
+ color:white;background:linear-gradient(100deg,#173b68,#12334b);
+ border-color:#28577e;
+}
+.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{
+ margin-top:28px;padding:15px;border-radius:13px;
+ background:#10223a;border:1px solid var(--border);
+}
+.sidebar-bottom strong{font-size:12px}
+.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.6}
+.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
+.topbar{
+ height:76px;padding:0 32px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ background:#081426dd;backdrop-filter:blur(15px);
+ position:sticky;top:0;z-index:10;
+}
+.top-left{display:flex;align-items:center;gap:14px}
+.top-title{font-size:17px;font-weight:750}
+.top-right{display:flex;align-items:center;gap:13px}
+.search{
+ width:220px;background:#0c1b30;border:1px solid var(--border);
+ padding:10px 13px;border-radius:9px;color:white;outline:none;
+}
+.user{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.avatar{
+ width:34px;height:34px;border-radius:50%;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ display:grid;place-items:center;color:white;font-weight:800;
+}
+.content{padding:30px;max-width:1500px;margin:auto}
+.page{display:none;animation:fade .25s}
+.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}
+.heading h1{font-size:26px;letter-spacing:-.8px;margin:0 0 7px}
+.heading p{color:var(--muted);font-size:13px;margin:0}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:9px}
+.welcome{
+ padding:28px;border-radius:18px;
+ background:radial-gradient(circle at 85% 20%,#167a9560,transparent 35%),
+ linear-gradient(110deg,#102746,#123a5c 65%,#10445a);
+ border:1px solid #285c7c;margin-bottom:25px;
+ display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.welcome h1{font-size:27px;margin:0 0 9px}
+.welcome p{color:#c1d5e9;font-size:13px;line-height:1.6;margin:0;max-width:580px}
+.welcome-mark{font-size:58px;opacity:.85}
+.btn{
+ border:0;border-radius:9px;padding:11px 16px;
+ font-size:12px;font-weight:750;transition:.2s;
+}
+.btn-primary{color:white;background:linear-gradient(110deg,#397dff,#087fae)}
+.btn-primary:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn-secondary{color:#d9eaff;background:#172d49;border:1px solid #315273}
+.btn-danger{color:#ffdce1;background:#401d2b;border:1px solid #713448}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:25px}
+.stat,.panel,.tool-card,.quick-card{
+ background:linear-gradient(145deg,#11223a,#0c192b);
+ border:1px solid var(--border);border-radius:14px;
+}
+.stat{padding:19px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.stat-label{color:var(--muted);font-size:11px}
+.stat-value{font-size:25px;font-weight:800;margin:13px 0 5px}
+.stat-note{font-size:10px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
+.section-head h2{font-size:16px;margin:0}
+.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick-card{padding:19px;text-align:left;color:var(--text);transition:.2s}
+.quick-card:hover,.tool-card:hover{border-color:#3b8de2;transform:translateY(-3px)}
+.tool-icon{
+ width:39px;height:39px;border-radius:11px;
+ background:linear-gradient(140deg,#1a3b67,#124b62);
+ border:1px solid #2c5b83;color:#9ceaff;
+ display:grid;place-items:center;font-size:19px;margin-bottom:13px;
+}
+.quick-card strong{display:block;font-size:13px;margin-bottom:7px}
+.quick-card span{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+.panel{padding:21px;margin-bottom:18px}
+.panel h2{font-size:15px;margin:0 0 8px}
+.panel p{font-size:12px;color:var(--muted);line-height:1.6}
+.notice{
+ padding:13px 15px;border:1px solid #294c70;
+ border-radius:10px;background:#10233a;color:#b8cee5;
+ font-size:11px;line-height:1.6;margin:15px 0;
+}
+.status{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+.status.error{color:#ff9aaa}
+.status.success{color:#65e5b1}
+.field-label{display:block;font-size:11px;color:#b6c8df;margin:15px 0 7px}
+.field{
+ width:100%;padding:12px 13px;border-radius:9px;
+ border:1px solid #29415f;background:#091426;
+ color:white;outline:none;font-size:12px;
+}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #397dff22}
+textarea.field{min-height:120px;resize:vertical;line-height:1.6}
+.output{
+ display:none;margin-top:18px;padding:17px;
+ border-radius:11px;background:#091729;border:1px solid #294361;
+ font-size:12px;line-height:1.8;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool-card{
+ padding:19px;text-align:left;color:var(--text);
+ transition:.2s;min-height:155px;
+}
+.tool-card strong{display:block;font-size:13px;margin-bottom:7px}
+.tool-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.tool-card .tool-icon{margin-bottom:12px}
+.two-col{grid-template-columns:1.2fr .8fr}
+.chat{
+ height:330px;overflow-y:auto;padding:14px;
+ border:1px solid var(--border);border-radius:12px;
+ background:#081525;margin:15px 0;
+}
+.message{
+ padding:12px 14px;border-radius:11px;margin:9px 0;
+ max-width:90%;font-size:12px;line-height:1.7;white-space:pre-wrap;
+}
+.message.user{margin-left:auto;background:#173c69}
+.message.ai{background:#14263d;border:1px solid #29415e}
+.chat-row{display:flex;gap:8px}
+.chat-row input{flex:1;min-width:0}
+.analytics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.connection{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.connection-state{font-size:12px;color:var(--muted)}
+.empty{
+ padding:35px 15px;text-align:center;color:var(--muted);
+ font-size:12px;border:1px dashed #34506f;border-radius:12px;
+}
+.mobile-menu{display:none;background:transparent;border:0;color:white;font-size:22px}
+.footer{padding:25px 0 5px;text-align:center;color:#617895;font-size:10px}
+@media(max-width:1050px){
+ .stats,.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-grid,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .search{width:160px}
+}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);box-shadow:20px 0 60px #0009}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .mobile-menu{display:block}
+ .topbar{padding:0 15px;height:65px}
+ .top-right .search{display:none}
+ .content{padding:20px 15px}
+ .welcome{padding:21px}
+ .welcome-mark{display:none}
+ .heading h1{font-size:22px}
+ .stats,.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-grid,.tool-grid,.two-col{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+ .stats,.analytics-grid{grid-template-columns:1fr}
+ .user span{display:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-icon">C</div><div class="brand-name">Creator<span>Pulse</span></div></div>
- <div class="nav-label">MAIN WORKSPACE</div>
- <nav class="nav">
-  <button class="active" data-page="overview">▦ Dashboard Overview</button>
-  <button data-page="performance">◩ Channel Analytics</button>
-  <button data-page="content">▤ Content Intelligence</button>
-  <button data-page="tools">✦ Creator Tools</button>
-  <button data-page="script">▣ Script Generator</button>
-  <button data-page="thumbnail">▧ Thumbnail Generator</button>
-  <button data-page="copilot">◈ AI Copilot</button>
- </nav>
- <div class="nav-label">ACCOUNT</div>
- <nav class="nav">
-  <button data-page="credits">◉ Credits & Usage</button>
-  <button id="privacyButton">♧ Privacy Policy</button>
-  <button id="logout">↗ Logout</button>
- </nav>
+ <div class="brand">
+  <div class="brand-icon">C</div>
+  <div class="brand-name">Creator<span>Pulse</span></div>
+ </div>
+ <div class="nav">
+  <div class="nav-label">WORKSPACE</div>
+  <button class="active" data-page="overview"><span class="nav-icon">⌂</span>Dashboard</button>
+  <button data-page="analytics"><span class="nav-icon">▥</span>Channel Analytics</button>
+  <button data-page="content"><span class="nav-icon">▤</span>Content Intelligence</button>
+  <div class="nav-label">CREATE</div>
+  <button data-page="tools"><span class="nav-icon">✧</span>Creator Tools</button>
+  <button data-page="studio"><span class="nav-icon">✦</span>AI Creator Studio</button>
+  <button data-page="copilot"><span class="nav-icon">◈</span>AI Copilot</button>
+  <div class="nav-label">ACCOUNT</div>
+  <button data-page="settings"><span class="nav-icon">⚙</span>Account Settings</button>
+ </div>
  <div class="sidebar-bottom">
-  <div class="credit-mini"><small>CREATOR WORKSPACE</small><strong>All Tools Free</strong><p>Creator tools are available without Pro or Premium plans.</p></div>
-  <div class="sidebar-footer">CreatorPulse<br>Analyze. Optimize. Grow.</div>
+  <strong>CreatorPulse</strong>
+  <p>All creator tools are free. Connect your YouTube channel to view private analytics.</p>
+  <button class="btn btn-secondary" id="logout" style="width:100%">Sign out</button>
  </div>
 </aside>
 
-<div class="main">
+<main class="main">
 <header class="topbar">
  <div class="top-left">
-  <button class="menu-toggle" id="menuToggle">☰</button>
-  <div class="page-context"><strong id="topTitle">Dashboard Overview</strong><span>Creator intelligence workspace</span></div>
+  <button class="mobile-menu" id="menuToggle">☰</button>
+  <div class="top-title" id="topTitle">Dashboard Overview</div>
  </div>
- <div class="top-actions">
-  <div class="search-box"><input id="globalSearch" placeholder="Search creator tools..."></div>
-  <div class="user-area"><div class="avatar" id="avatar">C</div><span class="user-email" id="userEmail">Loading account...</span></div>
+ <div class="top-right">
+  <input class="search" id="globalSearch" placeholder="Search creator tools...">
+  <div class="user"><div class="avatar" id="avatar">C</div><span id="userEmail">Loading account...</span></div>
  </div>
 </header>
 
-<main class="content">
+<div class="content">
+
 <section class="page active" id="page-overview">
  <div class="welcome">
-  <div><small>CREATOR INTELLIGENCE PLATFORM</small><h2>Your Creator Studio, All in One Place.</h2><p>Research keywords, optimize videos, create scripts and understand your channel.</p></div>
-  <button class="primary-btn" data-page="copilot">Launch AI Copilot ↗</button>
+  <div>
+   <div class="eyebrow">YOUR CREATOR WORKSPACE</div>
+   <h1>Welcome to CreatorPulse</h1>
+   <p>Your creator journey, all in one place. Research ideas, improve your content and understand your channel performance.</p>
+   <button class="btn btn-primary" style="margin-top:18px" onclick="showPage('tools')">Explore Creator Tools →</button>
+  </div>
+  <div class="welcome-mark">✧</div>
  </div>
- <div class="page-heading"><div><div class="eyebrow">WORKSPACE OVERVIEW</div><h1>Dashboard Overview</h1><p>Your creator tools and workflow at a glance.</p></div></div>
- <div class="kpi-grid">
-  <div class="kpi"><small>Creator Tools</small><strong>8</strong><span>Available workspaces</span></div>
-  <div class="kpi"><small>AI Assistant</small><strong>Active</strong><span>AI endpoint connected</span></div>
-  <div class="kpi"><small>SEO Workspace</small><strong>Ready</strong><span>Title and description checks</span></div>
-  <div class="kpi"><small>Channel Analytics</small><strong id="overviewChannelState">Not connected</strong><span>Private channel insights</span></div>
+ <div class="grid stats">
+  <div class="stat"><div class="stat-label">Channel Views</div><div class="stat-value" id="overviewViews">—</div><div class="stat-note">Connect YouTube to load data</div></div>
+  <div class="stat"><div class="stat-label">Subscribers Gained</div><div class="stat-value" id="overviewSubs">—</div><div class="stat-note">Real channel analytics</div></div>
+  <div class="stat"><div class="stat-label">Watch Time</div><div class="stat-value" id="overviewWatch">—</div><div class="stat-note">Minutes in reporting period</div></div>
+  <div class="stat"><div class="stat-label">Channel Connection</div><div class="stat-value" id="overviewConnection" style="font-size:19px">Checking...</div><div class="stat-note">YouTube authorization status</div></div>
  </div>
- <div class="section-title"><div><h2>Creator Workspace</h2><p>Open a tool and start creating.</p></div></div>
- <div class="quick-grid">
-  <button class="quick-card" data-page="performance"><div class="tool-icon">◩</div><strong>Channel Analytics</strong><span>Connect your YouTube channel.</span></button>
-  <button class="quick-card" data-tool="Keyword Explorer"><div class="tool-icon">⌕</div><strong>Keyword Explorer</strong><span>Find keyword suggestions and demand signals.</span></button>
-  <button class="quick-card" data-tool="SEO Score Checker"><div class="tool-icon">◎</div><strong>SEO Score Checker</strong><span>Check title, description and tags.</span></button>
+ <div class="section-head"><div><h2>Creator Workspace</h2><p>Jump into your daily creator workflow.</p></div></div>
+ <div class="grid quick-grid">
+  <button class="quick-card" onclick="showPage('analytics')"><div class="tool-icon">▥</div><strong>Channel Analytics</strong><span>View your connected YouTube channel performance.</span></button>
+  <button class="quick-card" onclick="showPage('tools')"><div class="tool-icon">⌕</div><strong>Keyword Explorer</strong><span>Discover YouTube autocomplete suggestions.</span></button>
+  <button class="quick-card" onclick="showPage('copilot')"><div class="tool-icon">✦</div><strong>AI Copilot</strong><span>Get creator strategy and content ideas.</span></button>
  </div>
- <div class="section-title"><div><h2>Popular Creator Tools</h2><p>Jump into your daily workflow.</p></div></div>
- <div class="quick-grid">
-  <button class="quick-card" data-tool="Title Generator"><div class="tool-icon">✎</div><strong>Title Generator</strong><span>Generate and compare SEO title ideas.</span></button>
-  <button class="quick-card" data-tool="Description Generator"><div class="tool-icon">▤</div><strong>Description Generator</strong><span>Create a searchable video description.</span></button>
-  <button class="quick-card" data-page="copilot"><div class="tool-icon">✦</div><strong>AI Copilot</strong><span>Get creator strategy and ideas.</span></button>
+ <div class="section-head"><div><h2>Popular Creator Tools</h2><p>Start creating with AI-powered tools.</p></div></div>
+ <div class="grid quick-grid">
+  <button class="quick-card" onclick="openTool('Title Generator')"><div class="tool-icon">✎</div><strong>Title Generator</strong><span>Generate engaging video title ideas.</span></button>
+  <button class="quick-card" onclick="openTool('Description Generator')"><div class="tool-icon">▤</div><strong>Description Generator</strong><span>Create searchable video descriptions.</span></button>
+  <button class="quick-card" onclick="showPage('studio')"><div class="tool-icon">✧</div><strong>AI Creator Studio</strong><span>Hooks, outlines, hashtags and video ideas.</span></button>
  </div>
- <div class="notice">CreatorPulse only displays real channel statistics after YouTube authorization. Keyword demand is an estimate, not official search volume.</div>
+ <div class="notice">CreatorPulse does not invent channel statistics. YouTube private analytics appear after successful authorization.</div>
 </section>
 
-<section class="page" id="page-performance">
- <div class="page-heading"><div><div class="eyebrow">CHANNEL INTELLIGENCE</div><h1>Channel Analytics</h1><p>Connect your YouTube channel to view private analytics.</p></div></div>
- <div class="panel" id="youtubeConnectPanel">
-  <h3 id="youtubeConnectionTitle">Connect your YouTube channel</h3>
-  <p id="youtubeConnectionText">Authorize CreatorPulse to read your channel information and analytics. You can disconnect at any time.</p>
-  <div class="tool-actions"><button class="primary-btn" id="connectYoutube">Connect YouTube ↗</button><button class="secondary-btn" id="refreshYoutube">Refresh Status</button></div>
-  <div class="status" id="youtubeStatus" role="status"></div>
+<section class="page" id="page-analytics">
+ <div class="heading"><div><div class="eyebrow">CHANNEL PERFORMANCE</div><h1>Channel Analytics</h1><p>Understand your YouTube channel using available analytics.</p></div><button class="btn btn-secondary" id="refreshYoutube">↻ Refresh</button></div>
+ <div class="panel">
+  <div class="connection">
+   <div><h2 id="youtubeConnectionTitle">Checking YouTube connection...</h2><div class="connection-state" id="youtubeConnectionText">Please wait while we check your authorization.</div></div>
+   <button class="btn btn-primary" id="connectYoutube" style="display:none">Connect YouTube</button>
+  </div>
+  <div class="status" id="youtubeStatus"></div>
  </div>
  <div id="youtubeAnalytics" style="display:none">
-  <div class="section-title"><div><h2 id="youtubeChannelTitle">Your Channel</h2><p>Data returned by YouTube Analytics API.</p></div><button class="secondary-btn" id="disconnectYoutube">Disconnect</button></div>
-  <div class="kpi-grid">
-   <div class="kpi"><small>Views</small><strong id="ytViews">—</strong><span>Selected reporting period</span></div>
-   <div class="kpi"><small>Subscribers Gained</small><strong id="ytGained">—</strong><span>During reporting period</span></div>
-   <div class="kpi"><small>Watch Time</small><strong id="ytWatch">—</strong><span>Estimated minutes</span></div>
-   <div class="kpi"><small>Likes</small><strong id="ytLikes">—</strong><span>During reporting period</span></div>
+  <div class="panel"><h2 id="youtubeChannelTitle">Your Channel</h2><p id="youtubePeriod"></p></div>
+  <div class="grid analytics-grid">
+   <div class="stat"><div class="stat-label">Views</div><div class="stat-value" id="ytViews">—</div></div>
+   <div class="stat"><div class="stat-label">Subscribers Gained</div><div class="stat-value" id="ytGained">—</div></div>
+   <div class="stat"><div class="stat-label">Watch Time (Minutes)</div><div class="stat-value" id="ytWatch">—</div></div>
+   <div class="stat"><div class="stat-label">Likes</div><div class="stat-value" id="ytLikes">—</div></div>
   </div>
-  <div class="notice" id="youtubePeriod">Analytics data may have a reporting delay. The displayed period is based on available YouTube reports.</div>
+  <div class="panel" style="margin-top:18px">
+   <h2>Analytics Information</h2>
+   <p>These figures are retrieved from the available YouTube Analytics report. Reporting data may be delayed by YouTube.</p>
+   <button class="btn btn-danger" id="disconnectYoutube">Disconnect YouTube</button>
+  </div>
  </div>
+ <div class="notice">YouTube analytics require channel authorization. If your account is not connected, use Connect YouTube to authorize access.</div>
 </section>
 
 <section class="page" id="page-content">
- <div class="page-heading"><div><div class="eyebrow">CONTENT INTELLIGENCE</div><h1>Content Intelligence</h1><p>Plan and optimize your next upload.</p></div></div>
- <div class="quick-grid">
-  <button class="quick-card" data-tool="Keyword Explorer"><div class="tool-icon">⌕</div><strong>Research Keywords</strong><span>Discover autocomplete ideas.</span></button>
-  <button class="quick-card" data-tool="Title Generator"><div class="tool-icon">✎</div><strong>Optimize Your Title</strong><span>Compare SEO title suggestions.</span></button>
-  <button class="quick-card" data-tool="Description Generator"><div class="tool-icon">▤</div><strong>Write Description</strong><span>Create a useful video description.</span></button>
+ <div class="heading"><div><div class="eyebrow">CONTENT INTELLIGENCE</div><h1>Content Intelligence</h1><p>Plan better videos with creator-focused AI tools.</p></div></div>
+ <div class="grid quick-grid">
+  <button class="quick-card" onclick="openTool('Keyword Explorer')"><div class="tool-icon">⌕</div><strong>Keyword Research</strong><span>Find autocomplete keyword suggestions and relevance signals.</span></button>
+  <button class="quick-card" onclick="openTool('SEO Score Checker')"><div class="tool-icon">◎</div><strong>SEO Score Checker</strong><span>Review your title, description and tags.</span></button>
+  <button class="quick-card" onclick="openTool('Tag Generator')"><div class="tool-icon">#</div><strong>Tag Generator</strong><span>Generate relevant video tags.</span></button>
  </div>
+ <div class="notice">Keyword suggestions are based on available autocomplete data. They are not official monthly search-volume figures or guaranteed ranking predictions.</div>
 </section>
 
 <section class="page" id="page-tools">
- <div class="page-heading"><div><div class="eyebrow">CREATOR WORKSPACE</div><h1>Creator Tools</h1><p>Choose a tool to open its dedicated workspace.</p></div></div>
- <div class="tool-grid" id="toolGrid"></div>
-</section>
-
-<section class="page" id="page-script">
- <div class="page-heading"><div><div class="eyebrow">AI CONTENT STUDIO</div><h1>YouTube Script Generator</h1><p>Turn your video idea into a structured script.</p></div></div>
- <div class="panel">
-  <h3>Script Brief</h3><p>Describe the video you want to create.</p>
-  <label for="scriptTopic">Video Topic</label><input class="field" id="scriptTopic" maxlength="300" placeholder="Example: Beginner video editing tips">
-  <div class="form-grid">
-   <div><label for="scriptAudience">Target Audience</label><input class="field" id="scriptAudience" placeholder="Example: Beginners"></div>
-   <div><label for="scriptLength">Video Length</label><select class="field" id="scriptLength"><option>3–5 minutes</option><option selected>8–10 minutes</option><option>12–15 minutes</option><option>20+ minutes</option></select></div>
-   <div><label for="scriptTone">Video Tone</label><select class="field" id="scriptTone"><option>Friendly and conversational</option><option>Educational and professional</option><option>Energetic and entertaining</option><option>Storytelling</option></select></div>
-   <div><label for="scriptLanguage">Language</label><select class="field" id="scriptLanguage"><option>English</option><option>Urdu</option><option>Roman Urdu</option></select></div>
-  </div>  <div class="tool-actions"><button class="primary-btn" id="generateScript">Generate Full Script ✦</button><button class="secondary-btn" id="clearScript">Clear</button></div>
-  <div class="status" id="scriptStatus"></div>
-  <div class="output" id="scriptOutput"><h3>Your Generated Script</h3><div class="output-text" id="scriptText"></div><div class="tool-actions"><button class="secondary-btn" id="copyScript">Copy Script</button></div></div>
+ <div class="heading"><div><div class="eyebrow">CREATOR TOOLKIT</div><h1>Creator Tools</h1><p>Explore tools to research, plan and improve your videos.</p></div></div>
+ <div class="grid tool-grid" id="toolGrid">
+  <button class="tool-card" onclick="openTool('Keyword Explorer')"><div class="tool-icon">⌕</div><strong>Keyword Explorer</strong><p>Find YouTube autocomplete keyword suggestions.</p></button>
+  <button class="tool-card" onclick="openTool('Title Generator')"><div class="tool-icon">✎</div><strong>Title Generator</strong><p>Create engaging YouTube title ideas.</p></button>
+  <button class="tool-card" onclick="openTool('Tag Generator')"><div class="tool-icon">#</div><strong>Tag Generator</strong><p>Generate relevant video tags.</p></button>
+  <button class="tool-card" onclick="openTool('Description Generator')"><div class="tool-icon">▤</div><strong>Description Generator</strong><p>Write searchable video descriptions.</p></button>
+  <button class="tool-card" onclick="openTool('SEO Score Checker')"><div class="tool-icon">◎</div><strong>SEO Score Checker</strong><p>Review your video SEO elements.</p></button>
+  <button class="tool-card" onclick="openTool('Channel Analyzer')"><div class="tool-icon">▥</div><strong>Channel Analyzer</strong><p>Review your connected channel analytics.</p></button>
+  <button class="tool-card" onclick="openTool('Script Generator')"><div class="tool-icon">▧</div><strong>Script Generator</strong><p>Create a structured YouTube video script.</p></button>
+  <button class="tool-card" onclick="openTool('Video Ideas Generator')"><div class="tool-icon">✧</div><strong>Video Ideas</strong><p>Brainstorm fresh content ideas.</p></button>
  </div>
 </section>
 
-<section class="page" id="page-thumbnail">
- <div class="page-heading"><div><div class="eyebrow">VISUAL CREATION STUDIO</div><h1>YouTube Thumbnail Generator</h1><p>Create and download a 16:9 thumbnail design.</p></div></div>
+<section class="page" id="page-studio">
+ <div class="heading"><div><div class="eyebrow">CREATOR STUDIO</div><h1>AI Creator Studio</h1><p>Your dedicated workspace for creative production.</p></div></div>
  <div class="panel">
-  <h3>Thumbnail Design Settings</h3>
-  <label for="thumbTitle">Main Thumbnail Text</label><input class="field" id="thumbTitle" maxlength="55" placeholder="Example: GROW YOUR CHANNEL">
-  <div class="form-grid">
-   <div><label for="thumbSubtitle">Supporting Text</label><input class="field" id="thumbSubtitle" maxlength="65" placeholder="5 SIMPLE STRATEGIES"></div>
-   <div><label for="thumbChannel">Channel / Brand Name</label><input class="field" id="thumbChannel" maxlength="30" placeholder="CreatorPulse"></div>
-   <div><label for="thumbStyle">Design Style</label><select class="field" id="thumbStyle"><option value="blue">Arctic Blue</option><option value="purple">Electric Purple</option><option value="orange">Bold Orange</option><option value="green">Neon Green</option></select></div>
-   <div><label for="thumbLayout">Text Alignment</label><select class="field" id="thumbLayout"><option value="left">Left aligned</option><option value="center">Centered</option></select></div>
-  </div>
-  <div class="tool-actions"><button class="primary-btn" id="makeThumbnail">Create Thumbnail</button><button class="secondary-btn" id="downloadThumbnail">Download PNG</button></div>
-  <div class="status" id="thumbStatus"></div>
-  <div class="canvas-wrap"><canvas id="thumbCanvas" width="1280" height="720"></canvas></div>
+  <div class="tool-icon">✦</div>
+  <h2>Open AI Creator Studio</h2>
+  <p>Access your dedicated Creator Studio for video ideas, hooks, outlines, hashtags and Shorts concepts.</p>
+  <a href="/creator-studio.html" class="btn btn-primary" style="display:inline-block;text-decoration:none;margin-top:8px">Launch AI Creator Studio →</a>
  </div>
- <div class="notice">This tool creates a graphic thumbnail using text and shapes. It does not generate AI photographs.</div>
 </section>
 
 <section class="page" id="page-copilot">
- <div class="page-heading"><div><div class="eyebrow">YOUR AI WORKSPACE</div><h1>CreatorPulse AI Copilot</h1><p>Your creator assistant for YouTube growth and content planning.</p></div></div>
- <div class="copilot-shell">
-  <div class="copilot-top"><div class="copilot-brand"><div class="copilot-logo">✦</div><div><strong>CreatorPulse Copilot</strong><span>Your AI creator assistant</span></div></div><button class="secondary-btn" id="clearChat">＋ New Chat</button></div>
-  <div class="chat-box" id="chatMessages"><div class="chat-welcome" id="chatWelcome"><div class="chat-welcome-icon">✦</div><h2>What are we creating today?</h2><p>Ask about YouTube growth, content ideas, scripts, SEO or thumbnails.</p></div></div>
-  <div class="chat-compose-wrap">
-   <div class="chat-compose"><textarea class="field" id="chatInput" rows="2" maxlength="1500" placeholder="Message CreatorPulse..."></textarea><button class="primary-btn" id="sendChat">Send ↗</button></div>
-   <div class="chat-hints">
-    <button data-prompt="Give me 10 original YouTube video ideas for a new channel."><strong>✦ Video ideas</strong><span>Find content opportunities</span></button>
-    <button data-prompt="Help me create a professional YouTube video script."><strong>▣ Write a script</strong><span>Build a video script</span></button>
-    <button data-prompt="Give me 10 honest thumbnail text ideas."><strong>▧ Thumbnail ideas</strong><span>Improve messaging</span></button>
-    <button data-prompt="Create a practical YouTube SEO checklist for my next upload."><strong>◎ SEO checklist</strong><span>Optimize your upload</span></button>
-   </div>
-  </div>
- </div>
- <div class="notice">AI answers can contain mistakes. Review information before publishing.</div>
-</section>
-
-<section class="page" id="page-credits">
- <div class="page-heading"><div><div class="eyebrow">ACCOUNT USAGE</div><h1>Credits & Usage</h1><p>CreatorPulse tools are available without paid plans.</p></div></div>
- <div class="panel"><h3>Free Creator Workspace</h3><p>All currently available CreatorPulse tools are accessible without a Pro or Premium subscription. AI services may have free usage limits.</p></div>
-</section>
-
-<section class="page" id="page-tool-detail">
- <div class="page-heading"><div><div class="eyebrow">TOOL WORKSPACE</div><h1 id="detailTitle">Creator Tool</h1><p id="detailDescription"></p></div></div>
+ <div class="heading"><div><div class="eyebrow">YOUR AI ASSISTANT</div><h1>AI Copilot</h1><p>Ask questions about YouTube strategy, content planning and growth.</p></div></div>
  <div class="panel">
-  <label for="mainInput">Topic / Keyword</label><input class="field" id="mainInput" maxlength="150" placeholder="Enter your topic or keyword">
-  <div id="extraFields"></div>
-  <div class="tool-actions"><button class="primary-btn" id="runButton">Generate</button><button class="secondary-btn" id="backTools">Back to Tools</button></div>
-  <div class="status" id="toolStatus"></div>
-  <div class="output" id="toolOutput"><h3 id="toolOutputTitle">Results</h3><div class="output-text" id="toolOutputText"></div><div id="toolOutputCards"></div><div class="tool-actions"><button class="secondary-btn" id="copyToolOutput">Copy Results</button></div></div>
+  <h2>CreatorPulse AI</h2>
+  <p>Ask for content ideas, title feedback, planning help or creator strategy.</p>
+  <div class="chat" id="chatMessages">
+   <div class="message ai">Hello! I'm your CreatorPulse AI Copilot. What would you like help creating today?</div>
+  </div>
+  <div class="chat-row">
+   <input class="field" id="chatInput" placeholder="Ask your creator question...">
+   <button class="btn btn-primary" id="sendChat">Send</button>
+  </div>
+  <div class="status" id="chatStatus"></div>
  </div>
 </section>
 
-<footer class="footer"><span>© 2026 CreatorPulse · Analyze. Optimize. Grow.</span><span>Creator Intelligence Workspace</span></footer>
-</main>
-</div>
-</div>
+<section class="page" id="page-settings">
+ <div class="heading"><div><div class="eyebrow">ACCOUNT</div><h1>Account Settings</h1><p>Review your CreatorPulse account.</p></div></div>
+ <div class="panel">
+  <h2>Signed-in account</h2>
+  <p id="settingsEmail">Loading account information...</p>
+  <button class="btn btn-secondary" id="privacyButton">Privacy Information</button>
+ </div>
+ <div class="panel">
+  <h2>CreatorPulse Free Tools</h2>
+  <p>CreatorPulse tools are available without paid subscriptions or premium plans.</p>
+ </div>
+</section>
 
-<div class="modal-bg" id="privacyModal">
- <div class="modal"><button class="secondary-btn" id="closePrivacy">Close</button><h2>Privacy Policy</h2>
- <p>CreatorPulse stores account information to provide account services.</p>
- <p>AI requests are sent to the configured AI service to generate responses.</p>
- <p>YouTube analytics are accessed only after you authorize a channel connection.</p>
- <p>Last updated: December 2026.</p></div>
+<section class="page" id="page-workspace">
+ <div class="heading"><div><div class="eyebrow">CREATOR WORKSPACE</div><h1 id="workspaceTitle">Tool Workspace</h1><p id="workspaceDescription">Create with CreatorPulse AI.</p></div></div>
+ <div class="panel">
+  <label class="field-label" for="toolTopic">Your topic or video idea</label>
+  <textarea class="field" id="toolTopic" placeholder="Enter your video topic..."></textarea>
+  <div id="extraFields"></div>
+  <button class="btn btn-primary" id="runTool" style="margin-top:15px">Generate with AI →</button>
+  <div class="status" id="toolStatus"></div>
+  <div class="output" id="toolOutput"></div>
+  <button class="btn btn-secondary" id="copyOutput" style="display:none;margin-top:12px">Copy Result</button>
+ </div>
+</section>
+
+<div class="footer">CreatorPulse · Your Creator Workspace · Free Creator Tools</div>
+</div>
+</main>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-let chatHistory=[],chatBusy=false,activeTool="",toolOutput="";
-const tools=[
- {name:"Keyword Explorer",icon:"⌕",desc:"Discover YouTube autocomplete suggestions and demand signals.",working:true},
- {name:"Title Generator",icon:"✎",desc:"Generate and compare SEO title ideas.",working:true},
- {name:"Tag Generator",icon:"◇",desc:"Generate related video tag ideas.",working:true},
- {name:"Description Generator",icon:"▤",desc:"Create a useful YouTube description.",working:true},
- {name:"SEO Score Checker",icon:"◎",desc:"Review title, description and tags.",working:true},
- {name:"Script Generator",icon:"▣",desc:"Generate structured video scripts with AI.",working:true},
- {name:"Thumbnail Generator",icon:"▧",desc:"Design and download a 16:9 thumbnail.",working:true},
- {name:"Channel Analyzer",icon:"◩",desc:"Analyze connected YouTube channel data.",working:true}
-];
-const registry={"Keyword Explorer":"keywords","Tag Generator":"tags","Title Generator":"titles","Description Generator":"descriptions","SEO Score Checker":"seo"};
+let currentTool="";
+let lastOutput="";
+
+const pageNames={
+ overview:"Dashboard Overview",
+ analytics:"Channel Analytics",
+ content:"Content Intelligence",
+ tools:"Creator Tools",
+ studio:"AI Creator Studio",
+ copilot:"AI Copilot",
+ settings:"Account Settings",
+ workspace:"Tool Workspace"
+};
 
 function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $("page-"+name)?.classList.add("active");
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- const labels={overview:"Dashboard Overview",performance:"Channel Analytics",content:"Content Intelligence",tools:"Creator Tools",script:"Script Generator",thumbnail:"Thumbnail Generator",copilot:"AI Copilot",credits:"Credits & Usage","tool-detail":activeTool||"Tool Workspace"};
- $("topTitle").textContent=labels[name]||"CreatorPulse";
+ $("topTitle").textContent=pageNames[name]||"CreatorPulse";
  $("sidebar").classList.remove("open");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-page]").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
 $("menuToggle").onclick=()=>$("sidebar").classList.toggle("open");
+
+function setStatus(id,message,type=""){
+ const el=$(id);
+ el.textContent=message;
+ el.className="status "+type;
+}
+function addMessage(text,type){
+ const el=document.createElement("div");
+ el.className="message "+type;
+ el.textContent=text;
+ $("chatMessages").appendChild(el);
+ $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+}
 
 async function loadAccount(){
  try{
   const r=await fetch("/api/me",{credentials:"same-origin"});
   if(!r.ok)throw new Error("Login required");
-  const data=await r.json(),user=data.user||data;
+  const d=await r.json();
+  const user=d.user||d;
   if(!user.email)throw new Error("Account unavailable");
   $("userEmail").textContent=user.email;
-  $("avatar").textContent=user.email[0].toUpperCase();
- }catch(e){window.location.href="/login.html"}
+  $("settingsEmail").textContent=user.email;
+  $("avatar").textContent=user.email.charAt(0).toUpperCase();
+ }catch(e){
+  window.location.href="/login.html";
+ }
 }
 $("logout").onclick=async()=>{
  $("logout").disabled=true;
- try{await fetch("/api/logout",{method:"POST",credentials:"same-origin"})}
- finally{window.location.href="/login.html"}
-};
-function showStatus(id,msg){$(id).textContent=msg;$(id).style.display="block"}
-function unique(arr){return [...new Set(arr.filter(Boolean).map(x=>String(x).trim()).filter(Boolean))]}
-async function askAI(prompt){
- const r=await fetch("/api/ai-chat",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({messages:[{role:"user",content:prompt.slice(0,1500)}]})});
- const data=await r.json();
- if(r.status===401){window.location.href="/login.html";throw new Error("Please log in again.")}
- if(!r.ok)throw new Error(data.error||"AI service could not respond.");
- if(!data.reply||typeof data.reply!=="string")throw new Error("AI returned an empty response.");
- return data.reply.trim();
-}
-
-/* TOOL DIRECTORY */
-function renderTools(filter=""){
- $("toolGrid").replaceChildren();
- tools.filter(t=>(t.name+" "+t.desc).toLowerCase().includes(filter.toLowerCase())).forEach(t=>{
-  const b=document.createElement("button");b.className="tool-card";
-  const i=document.createElement("div");i.className="tool-icon";i.textContent=t.icon;
-  const n=document.createElement("strong");n.textContent=t.name;
-  const d=document.createElement("p");d.textContent=t.desc;
-  const s=document.createElement("span");s.className="tool-status";s.textContent="AVAILABLE";
-  b.append(i,n,d,s);b.onclick=()=>openTool(t.name);$("toolGrid").appendChild(b);
- });
-}
-renderTools();
-$("globalSearch").addEventListener("input",e=>{showPage("tools");renderTools(e.target.value)});
-
-/* SCRIPT GENERATOR */
-$("generateScript").onclick=async()=>{
- const topic=$("scriptTopic").value.trim();
- if(!topic){showStatus("scriptStatus","Please enter a video topic first.");return}
- const btn=$("generateScript");btn.disabled=true;btn.textContent="Creating Script...";
- showStatus("scriptStatus","CreatorPulse AI is preparing your script...");
- $("scriptOutput").style.display="none";
  try{
-  const prompt=`Create a complete YouTube video script.
-Topic: ${topic}
-Audience: ${$("scriptAudience").value.trim()||"General viewers"}
-Length: ${$("scriptLength").value}
-Tone: ${$("scriptTone").value}
-Language: ${$("scriptLanguage").value}
-Include a title suggestion, opening hook, introduction, main sections, spoken narration, transitions, closing call to action and optional visual suggestions. Make it useful, original and natural. Do not invent facts.`;
-  $("scriptText").textContent=await askAI(prompt);
-  $("scriptOutput").style.display="block";
-  showStatus("scriptStatus","Your script is ready. Review it before recording.");
- }catch(e){showStatus("scriptStatus",e.message)}
- finally{btn.disabled=false;btn.textContent="Generate Full Script ✦"}
+  await fetch("/api/logout",{method:"POST",credentials:"same-origin"});
+ }finally{
+  window.location.href="/login.html";
+ }
 };
-$("clearScript").onclick=()=>{$("scriptTopic").value="";$("scriptAudience").value="";$("scriptOutput").style.display="none";$("scriptStatus").style.display="none"};
-$("copyScript").onclick=async()=>{try{await navigator.clipboard.writeText($("scriptText").textContent);showStatus("scriptStatus","Script copied.")}catch(e){showStatus("scriptStatus","Clipboard unavailable.")}};
 
-/* THUMBNAIL GENERATOR */
-const canvas=$("thumbCanvas"),ctx=canvas.getContext("2d");
-function drawThumbnail(){
- const title=$("thumbTitle").value.trim()||"YOUR VIDEO TITLE",subtitle=$("thumbSubtitle").value.trim(),brand=$("thumbChannel").value.trim(),style=$("thumbStyle").value,align=$("thumbLayout").value;
- const palettes={blue:["#071b3c","#087da8","#31d5f2"],purple:["#210d49","#762bd5","#e5a1ff"],orange:["#401307","#d64b12","#ffc15d"],green:["#092d20","#087d55","#9dfb89"]};
- const p=palettes[style],g=ctx.createLinearGradient(0,0,1280,720);
- g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
- ctx.fillStyle=p[2];ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(1110,120,310,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(70,700,230,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
- ctx.fillStyle="#fff";ctx.fillRect(align==="left"?75:350,145,align==="left"?9:580,8);
- ctx.textAlign=align==="left"?"left":"center";const x=align==="left"?82:640;
- ctx.fillStyle="#fff";ctx.font="900 92px Arial";
- const words=title.toUpperCase().split(/\s+/);let lines=[],line="";
- for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>(align==="left"?980:1050)){if(line)lines.push(line);line=word}else line=test}
- if(line)lines.push(line);lines=lines.slice(0,3);
- const startY=310-(lines.length-1)*55;
- lines.forEach((txt,i)=>{ctx.shadowColor="#00000099";ctx.shadowBlur=18;ctx.fillText(txt,x,startY+i*115)});
- ctx.shadowBlur=0;
- if(subtitle){ctx.fillStyle=p[2];ctx.font="bold 34px Arial";ctx.fillText(subtitle.toUpperCase().slice(0,45),x,startY+lines.length*115+35)}
- if(brand){ctx.fillStyle="#ffffffcc";ctx.font="bold 25px Arial";ctx.fillText(brand.slice(0,30),align==="left"?80:640,665)}
- ctx.textAlign="left";showStatus("thumbStatus","Thumbnail preview created. Download the PNG when ready.");
+async function askAI(prompt){
+ const r=await fetch("/api/ai-chat",{
+  method:"POST",
+  credentials:"same-origin",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({messages:[{role:"user",content:prompt.slice(0,1500)}]})
+ });
+ const d=await r.json();
+ if(r.status===401){
+  window.location.href="/login.html";
+  throw new Error("Please log in again.");
+ }
+ if(!r.ok)throw new Error(d.error||"AI service could not respond.");
+ if(!d.reply||typeof d.reply!=="string")throw new Error("AI returned an empty response.");
+ return d.reply.trim();
 }
-$("makeThumbnail").onclick=drawThumbnail;
-$("downloadThumbnail").onclick=()=>{try{const a=document.createElement("a");a.download="creatorpulse-thumbnail.png";a.href=canvas.toDataURL("image/png");a.click();showStatus("thumbStatus","PNG export started.")}catch(e){showStatus("thumbStatus","Could not export thumbnail.")}};
-drawThumbnail();
 
-/* COPILOT */
-function addChat(role,text){
- const el=document.createElement("div");el.className="chat-message "+role;el.textContent=text;$("chatMessages").appendChild(el);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;return el;
+const toolInfo={
+ "Keyword Explorer":"Find relevant YouTube autocomplete suggestions for your topic.",
+ "Title Generator":"Generate engaging YouTube video title ideas.",
+ "Tag Generator":"Generate relevant tags for your video.",
+ "Description Generator":"Create a searchable YouTube video description.",
+ "SEO Score Checker":"Review your video title, description and tags.",
+ "Channel Analyzer":"Review your connected YouTube channel.",
+ "Script Generator":"Create a structured YouTube video script.",
+ "Video Ideas Generator":"Brainstorm new video ideas for your niche."
+};
+
+function openTool(name){
+ if(name==="Channel Analyzer"){
+  showPage("analytics");
+  return;
+ }
+ currentTool=name;
+ $("workspaceTitle").textContent=name;
+ $("workspaceDescription").textContent=toolInfo[name]||"Create with CreatorPulse AI.";
+ $("toolTopic").value="";
+ $("toolTopic").placeholder=name==="Keyword Explorer"?"Enter your main keyword...":"Enter your video topic...";
+ $("toolStatus").textContent="";
+ $("toolOutput").style.display="none";
+ $("copyOutput").style.display="none";
+ $("extraFields").innerHTML="";
+ if(name==="SEO Score Checker"){
+  $("extraFields").innerHTML=
+   '<label class="field-label">Video title</label><input class="field" id="seoTitle" placeholder="Enter video title">'+
+   '<label class="field-label">Video description</label><textarea class="field" id="seoDescription" placeholder="Enter video description"></textarea>'+
+   '<label class="field-label">Video tags</label><input class="field" id="seoTags" placeholder="Enter comma-separated tags">';
+  $("toolTopic").style.display="none";
+ }else{
+  $("toolTopic").style.display="block";
+ }
+ showPage("workspace");
 }
+
+$("runTool").onclick=async()=>{
+ const name=currentTool;
+ const topic=$("toolTopic").value.trim();
+ if(name!=="SEO Score Checker"&&!topic){
+  setStatus("toolStatus","Please enter a topic first.","error");
+  return;
+ }
+ let prompt="";
+ if(name==="SEO Score Checker"){
+  const title=$("seoTitle")?.value.trim()||"";
+  const description=$("seoDescription")?.value.trim()||"";
+  const tags=$("seoTags")?.value.trim()||"";
+  if(!title&&!description&&!tags){
+   setStatus("toolStatus","Enter at least one SEO field.","error");
+   return;
+  }
+  prompt=`Review this YouTube video's SEO. Give an estimated score out of 100, explain strengths and weaknesses, and suggest improvements. Do not claim the score is an official YouTube ranking.
+Title: ${title}
+Description: ${description}
+Tags: ${tags}`;
+ }else if(name==="Keyword Explorer"){
+  setStatus("toolStatus","Checking YouTube autocomplete suggestions...");
+  try{
+   const r=await fetch("/api/keywords?q="+encodeURIComponent(topic),{credentials:"same-origin"});
+   const d=await r.json();
+   if(!r.ok)throw new Error(d.error||"Keyword suggestions unavailable.");
+   const words=[...new Set((d.keywords||[]).filter(Boolean))];
+   let result="YOUTUBE AUTOCOMPLETE SUGGESTIONS\n\n";
+   result+=words.length?words.map((w,i)=>(i+1)+". "+w).join("\n"):"No suggestions returned. Try a broader keyword.";
+   result+="\n\nNote: Autocomplete suggestions are search-intent clues, not exact monthly search-volume figures.";
+   lastOutput=result;
+   $("toolOutput").textContent=result;
+   $("toolOutput").style.display="block";
+   $("copyOutput").style.display="inline-block";
+   setStatus("toolStatus","Keyword research completed.","success");
+  }catch(e){
+   setStatus("toolStatus",e.message,"error");
+  }
+  return;
+ }else{
+  const instructions={
+   "Title Generator":"Generate 10 original YouTube video titles. Explain briefly why each title may attract the intended audience. Avoid false clickbait.",
+   "Tag Generator":"Generate a relevant list of YouTube tags for this video topic. Include broad and specific tags. Do not claim guaranteed rankings.",
+   "Description Generator":"Write an engaging YouTube description with a strong opening, useful summary, natural keywords and a clear call to action. Do not invent links or facts.",
+   "Script Generator":"Write a complete YouTube video script with an engaging opening, structured sections, transitions and a closing.",
+   "Video Ideas Generator":"Generate 15 original video ideas for this topic. Include a short explanation and suggested angle for each."
+  };
+  prompt=(instructions[name]||"Help me improve this YouTube video.")+"\nTopic: "+topic;
+ }
+ const btn=$("runTool");
+ btn.disabled=true;
+ btn.textContent="Generating...";
+ setStatus("toolStatus","CreatorPulse AI is working...");
+ $("toolOutput").style.display="none";
+ try{
+  const result=await askAI(prompt);
+  lastOutput=result;
+  $("toolOutput").textContent=result;
+  $("toolOutput").style.display="block";
+  $("copyOutput").style.display="inline-block";
+  setStatus("toolStatus","Your result is ready.","success");
+ }catch(e){
+  setStatus("toolStatus",e.message,"error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Generate with AI →";
+ }
+};
+
+$("copyOutput").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(lastOutput);
+  $("copyOutput").textContent="Copied!";
+  setTimeout(()=>$("copyOutput").textContent="Copy Result",1500);
+ }catch(e){
+  setStatus("toolStatus","Copy was not available in this browser.","error");
+ }
+};
+
 async function sendChat(){
- if(chatBusy)return;
- const message=$("chatInput").value.trim();if(!message)return;
- $("chatWelcome")?.remove();$("chatInput").value="";addChat("user",message);
- chatHistory.push({role:"user",content:message});chatHistory=chatHistory.slice(-8);
- chatBusy=true;$("sendChat").disabled=true;$("sendChat").textContent="...";
- const waiting=addChat("assistant","CreatorPulse AI is thinking...");
- try{  const r=await fetch("/api/ai-chat",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({messages:chatHistory})});
-  const data=await r.json();if(r.status===401){window.location.href="/login.html";throw new Error("Please log in again.")}
-  if(!r.ok)throw new Error(data.error||"AI could not respond.");
-  waiting.textContent=data.reply||"No response returned.";
-  chatHistory.push({role:"assistant",content:data.reply});chatHistory=chatHistory.slice(-8);
- }catch(e){waiting.textContent="I couldn't complete that request. "+e.message}
- finally{chatBusy=false;$("sendChat").disabled=false;$("sendChat").textContent="Send ↗"}
+ const input=$("chatInput");
+ const question=input.value.trim();
+ if(!question)return;
+ input.value="";
+ addMessage(question,"user");
+ $("sendChat").disabled=true;
+ setStatus("chatStatus","CreatorPulse AI is thinking...");
+ try{
+  const reply=await askAI(question);
+  addMessage(reply,"ai");
+  setStatus("chatStatus","");
+ }catch(e){
+  addMessage("Sorry, I couldn't respond: "+e.message,"ai");
+  setStatus("chatStatus",e.message,"error");
+ }finally{
+  $("sendChat").disabled=false;
+ }
 }
 $("sendChat").onclick=sendChat;
-$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
-$("clearChat").onclick=()=>{if(chatBusy)return;chatHistory=[];$("chatMessages").replaceChildren();const w=document.createElement("div");w.className="chat-welcome";w.id="chatWelcome";w.innerHTML="<div class='chat-welcome-icon'>✦</div><h2>What are we creating today?</h2><p>Ask about YouTube growth, content ideas, scripts, SEO or thumbnails.</p>";$("chatMessages").appendChild(w)};
-document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.prompt;$("chatInput").focus()});
+$("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendChat();
+});
 
-/* TOOL WORKSPACES */
-function openTool(name){
- activeTool=name;
- if(name==="Script Generator"){showPage("script");return}
- if(name==="Thumbnail Generator"){showPage("thumbnail");return}
- if(name==="Channel Analyzer"){showPage("performance");return}
- if(!registry[name])return;
- $("detailTitle").textContent=name;
- $("detailDescription").textContent=tools.find(t=>t.name===name)?.desc||"Creator tool";
- $("mainInput").value="";$("extraFields").replaceChildren();
- $("toolOutput").style.display="none";$("toolStatus").style.display="none";$("toolOutputCards").replaceChildren();$("toolOutputText").textContent="";
- $("mainInput").placeholder=name==="Keyword Explorer"?"Enter your main keyword":"Enter your video topic";
- if(name==="Description Generator"){
-  const l=document.createElement("label");l.textContent="Optional Video Title";
-  const f=document.createElement("input");f.className="field";f.id="videoTitle";f.placeholder="Enter video title";$("extraFields").append(l,f);
- }
- if(name==="SEO Score Checker"){
-  [["seoTitle","Video Title","input"],["seoDescription","Video Description","textarea"],["seoTags","Video Tags (comma separated)","input"]].forEach(([id,title,type])=>{
-   const l=document.createElement("label");l.textContent=title;
-   const f=document.createElement(type);f.className="field";f.id=id;f.placeholder="Enter "+title.toLowerCase();$("extraFields").append(l,f);
-  });
- }
- showPage("tool-detail");
-}
-document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
-$("backTools").onclick=()=>showPage("tools");
-
-function keywordScore(keyword,topic){
- const words=topic.toLowerCase().split(/\s+/).filter(Boolean);
- const phrase=keyword.toLowerCase();
- const overlap=words.filter(w=>phrase.includes(w)).length;
- let score=45+Math.min(25,overlap*12)+Math.min(15,Math.floor(keyword.length/8));
- if(keyword.length>90)score-=15;
- return Math.max(20,Math.min(95,score));
-}
-function addResultCard(title,body,score,label){
- const card=document.createElement("div");card.className="result-item";
- const h=document.createElement("strong");h.textContent=title;
- const p=document.createElement("p");p.textContent=body;
- const meta=document.createElement("div");meta.className="result-meta";
- const s=document.createElement("span");s.className="pill";s.textContent="SEO Score: "+score+"/100";
- const l=document.createElement("span");l.className="pill";l.textContent=label;
- meta.append(s,l);card.append(h,p,meta);$("toolOutputCards").appendChild(card);
-}
-function scoreTitle(title,keyword){
- let score=0,notes=[];
- const len=title.length;
- if(len>=40&&len<=70)score+=25;else notes.push("Aim for a clear title around 40–70 characters.");
- if(title.toLowerCase().includes(keyword.toLowerCase()))score+=30;else notes.push("Include the main keyword naturally.");
- if(/\d/.test(title))score+=10;
- if(/how to|guide|tips|explained|beginner|best/i.test(title))score+=15;
- if(title.split(/\s+/).length>=5)score+=10;
- if(!/[!?]/.test(title))score+=10;
- return {score:Math.min(100,score),notes};
-}
-function scoreDescription(desc,keyword){
- let score=0,notes=[];
- if(desc.length>=200)score+=25;else notes.push("Add more helpful detail; your description is short.");
- if(desc.toLowerCase().includes(keyword.toLowerCase()))score+=30;else notes.push("Mention your main keyword naturally.");
- if(desc.slice(0,150).toLowerCase().includes(keyword.toLowerCase()))score+=20;else notes.push("Consider placing the keyword naturally near the beginning.");
- if(/\n/.test(desc))score+=10;
- if(/subscribe|comment|watch|learn/i.test(desc))score+=15;
- return {score:Math.min(100,score),notes};
-}
-async function runTool(){
- const mode=registry[activeTool],topic=$("mainInput").value.trim();
- if(!mode)return;
- if(!topic){showStatus("toolStatus","Please enter a topic or keyword.");return}
- const btn=$("runButton");btn.disabled=true;btn.textContent="Working...";
- $("toolOutput").style.display="none";$("toolOutputCards").replaceChildren();showStatus("toolStatus","Preparing your results...");
- try{
-  let result="";
-  if(mode==="keywords"||mode==="tags"){
-   const r=await fetch("/api/keywords?q="+encodeURIComponent(topic),{credentials:"same-origin"});
-   const d=await r.json();if(!r.ok)throw new Error(d.error||"Keyword suggestions unavailable.");
-   const suggestions=unique(d.keywords||[]);
-   if(mode==="keywords"){
-    result="KEYWORD RESEARCH: "+topic+"\n\nYouTube autocomplete suggestions are search-intent clues, not exact monthly search-volume figures.\n\n";
-    if(!suggestions.length)result+="No suggestions returned. Try a broader keyword.";
-    suggestions.forEach((word,i)=>{
-     const s=keywordScore(word,topic);
-     addResultCard((i+1)+". "+word,"Relevance estimate based on phrase match and wording. Actual search volume is not available from this endpoint.",s,s>=75?"Strong topic match":s>=55?"Related idea":"Explore further");
-    });
-    const demand=suggestions.length>=8?"Higher autocomplete activity":suggestions.length>=4?"Moderate autocomplete activity":"Limited autocomplete activity";
-    result+="Demand signal: "+demand+"\nThis is an autocomplete-based indicator, not measured search volume.";
-   }else{
-    result="TAG IDEAS\n\n"+unique([topic,...suggestions,topic+" tutorial",topic+" tips",topic+" guide"]).join(", ");
-   }
-  }else if(mode==="titles"){
-   const prompt=`Generate 8 distinct, compelling, honest YouTube video titles for this topic: "${topic}". Include the main keyword naturally where it fits. Avoid misleading clickbait. Return only one title per line, no numbering.`;
-   const raw=await askAI(prompt);
-   const titles=unique(raw.split("\n").map(x=>x.replace(/^\s*(?:\d+[.)-]\s*|[-*]\s*)/,"").trim()).filter(x=>x.length>10)).slice(0,8);
-   result="TITLE IDEAS WITH CREATORPULSE SEO CHECKLIST SCORES\nScores are optimization estimates, not YouTube ranking scores.\n";
-   titles.forEach((t,i)=>{const s=scoreTitle(t,topic);addResultCard((i+1)+". "+t,s.notes.join(" ")||"Good match against the basic title checklist.",s.score,s.score>=80?"Strong match":s.score>=60?"Good match":"Needs improvement")});
-   if(!titles.length)result+="No title ideas returned. Please try again.";
-  }else if(mode==="descriptions"){
-   const title=$("videoTitle")?.value.trim()||topic;
-   const prompt=`Write a useful, natural YouTube video description for this topic: "${topic}". Suggested title: "${title}". Put the topic keyword naturally in the opening, explain what viewers will learn, use readable paragraphs and include a suitable call to action. Do not invent links, timestamps or claims.`;
-   const desc=await askAI(prompt),s=scoreDescription(desc,topic);
-   result="GENERATED DESCRIPTION\n\n"+desc+"\n\nDESCRIPTION SEO CHECKLIST SCORE: "+s.score+"/100\n"+(s.notes.length?s.notes.join("\n"):"The description meets the basic checks.")+"\n\nThis is an estimated content checklist, not an official YouTube score.";
-   addResultCard("Description SEO Score",s.notes.join(" ")||"Good match against the basic description checklist.",s.score,s.score>=80?"Strong match":s.score>=60?"Good match":"Needs improvement");
-  }else if(mode==="seo"){
-   const title=$("seoTitle").value.trim(),desc=$("seoDescription").value.trim(),tags=$("seoTags").value.trim();
-   if(!title||!desc||!tags)throw new Error("Please complete the title, description and tags.");
-   const ts=scoreTitle(title,topic),ds=scoreDescription(desc,topic);
-   const tagCount=tags.split(",").map(x=>x.trim()).filter(Boolean).length;
-   const tagScore=Math.min(100,tagCount*15);
-   const overall=Math.round((ts.score+ds.score+tagScore)/3);
-   result="OVERALL ESTIMATED SEO CHECKLIST: "+overall+"/100\n\nTITLE SCORE: "+ts.score+"/100\n"+(ts.notes.join("\n")||"Title checks look good.")+"\n\nDESCRIPTION SCORE: "+ds.score+"/100\n"+(ds.notes.join("\n")||"Description checks look good.")+"\n\nTAGS SCORE: "+tagScore+"/100\n"+(tagCount<5?"Add more relevant tags if they genuinely describe the video.":"Tag count check passed.")+"\n\nThese are CreatorPulse content checks, not official YouTube ranking scores.";
-   addResultCard("Overall SEO Score", "Title: "+ts.score+" · Description: "+ds.score+" · Tags: "+tagScore,overall,overall>=80?"Strong optimization":overall>=60?"Good starting point":"Needs improvement");
-  }
-  toolOutput=result;$("toolOutputText").textContent=result;
-  $("toolOutput").style.display="block";
-  showStatus("toolStatus","Your results are ready. Review and customize before publishing.");
- }catch(e){showStatus("toolStatus",e.message)}
- finally{btn.disabled=false;btn.textContent="Generate"}
-}
-$("runButton").onclick=runTool;
-$("copyToolOutput").onclick=async()=>{
- const textToCopy=toolOutput+"\n"+$("toolOutputCards").innerText;
- try{await navigator.clipboard.writeText(textToCopy);showStatus("toolStatus","Results copied.")}
- catch(e){showStatus("toolStatus","Clipboard unavailable. Select and copy the result manually.")}
-};
-
-/* YOUTUBE CHANNEL CONNECTION */
 async function loadYoutubeStatus(){
  const btn=$("refreshYoutube");
  btn.disabled=true;
-
  try{
   const r=await fetch("/api/youtube/status",{credentials:"same-origin"});
   const d=await r.json();
-
   if(!r.ok)throw new Error(d.error||"Could not check YouTube status.");
-
   if(d.connected){
    $("youtubeConnectionTitle").textContent="YouTube channel connected";
-   $("youtubeConnectionText").textContent="Your channel is authorized. Load your available analytics below.";
+   $("youtubeConnectionText").textContent="Your channel is authorized.";
    $("connectYoutube").style.display="none";
    $("youtubeAnalytics").style.display="block";
-   $("overviewChannelState").textContent="Connected";
+   $("overviewConnection").textContent="Connected";
    $("youtubeChannelTitle").textContent=d.channel?.title||"Connected YouTube Channel";
    await loadYoutubeAnalytics();
   }else{
@@ -597,10 +647,14 @@ async function loadYoutubeStatus(){
    $("youtubeConnectionText").textContent="Authorize CreatorPulse to read your channel information and analytics.";
    $("connectYoutube").style.display="inline-block";
    $("youtubeAnalytics").style.display="none";
-   $("overviewChannelState").textContent="Not connected";
+   $("overviewConnection").textContent="Not connected";
+   $("overviewViews").textContent="—";
+   $("overviewSubs").textContent="—";
+   $("overviewWatch").textContent="—";
   }
  }catch(e){
-  showStatus("youtubeStatus",e.message);
+  setStatus("youtubeStatus",e.message,"error");
+  $("overviewConnection").textContent="Unavailable";
  }finally{
   btn.disabled=false;
  }
@@ -610,24 +664,27 @@ async function loadYoutubeAnalytics(){
  try{
   const r=await fetch("/api/youtube/analytics",{credentials:"same-origin"});
   const d=await r.json();
-
   if(!r.ok)throw new Error(d.error||"Could not load YouTube analytics.");
-
   const a=d.analytics||{};
+  const views=Number(a.views||0);
+  const gained=Number(a.subscribersGained||0);
+  const watch=Number(a.watchTimeMinutes||0);
+  const likes=Number(a.likes||0);
   $("youtubeChannelTitle").textContent=d.channel?.title||"Your YouTube Channel";
-  $("ytViews").textContent=Number(a.views||0).toLocaleString();
-  $("ytGained").textContent=Number(a.subscribersGained||0).toLocaleString();
-  $("ytWatch").textContent=Number(a.watchTimeMinutes||0).toLocaleString();
-  $("ytLikes").textContent=Number(a.likes||0).toLocaleString();
-
+  $("ytViews").textContent=views.toLocaleString();
+  $("ytGained").textContent=gained.toLocaleString();
+  $("ytWatch").textContent=watch.toLocaleString();
+  $("ytLikes").textContent=likes.toLocaleString();
+  $("overviewViews").textContent=views.toLocaleString();
+  $("overviewSubs").textContent=gained.toLocaleString();
+  $("overviewWatch").textContent=watch.toLocaleString();
   $("youtubePeriod").textContent="Reporting period: "+
    (d.period?.startDate||"Available report")+" to "+
    (d.period?.endDate||"latest available date")+
    ". YouTube analytics may be delayed.";
-
-  $("youtubeStatus").style.display="none";
+  $("youtubeStatus").textContent="";
  }catch(e){
-  showStatus("youtubeStatus",e.message);
+  setStatus("youtubeStatus",e.message,"error");
  }
 }
 
@@ -637,20 +694,32 @@ $("disconnectYoutube").onclick=async()=>{
  if(!confirm("Disconnect your YouTube channel from CreatorPulse?"))return;
  try{
   const r=await fetch("/api/youtube/disconnect",{method:"POST",credentials:"same-origin"});
-  const d=await r.json();if(!r.ok)throw new Error(d.error||"Disconnect failed.");
-  $("youtubeAnalytics").style.display="none";$("connectYoutube").style.display="inline-block";
-  $("overviewChannelState").textContent="Not connected";
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Disconnect failed.");
+  $("youtubeAnalytics").style.display="none";
+  $("connectYoutube").style.display="inline-block";
+  $("overviewConnection").textContent="Not connected";
   $("youtubeConnectionTitle").textContent="YouTube channel disconnected";
   $("youtubeConnectionText").textContent="You can connect your channel again whenever you want.";
-  showStatus("youtubeStatus","Your YouTube connection has been disconnected.");
- }catch(e){showStatus("youtubeStatus",e.message)}
+  setStatus("youtubeStatus","Your YouTube connection has been disconnected.","success");
+ }catch(e){
+  setStatus("youtubeStatus",e.message,"error");
+ }
 };
 
-/* PRIVACY AND ACCOUNT */
-const modal=$("privacyModal");
-$("privacyButton").onclick=()=>modal.style.display="flex";
-$("closePrivacy").onclick=()=>modal.style.display="none";
-modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none"});
+$("globalSearch").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();
+ if(!q)return;
+ showPage("tools");
+ document.querySelectorAll(".tool-card").forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(q)?"block":"none";
+ });
+});
+
+$("privacyButton").onclick=()=>{
+ alert("CreatorPulse uses your account session to provide its services. YouTube analytics are accessed only after you authorize the YouTube connection. You can disconnect YouTube from Channel Analytics.");
+};
+
 loadAccount();
 loadYoutubeStatus();
 </script>
