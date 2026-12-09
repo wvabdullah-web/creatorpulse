@@ -237,8 +237,7 @@ label{display:block;font-size:10px;color:#b4c5dc;margin:14px 0 7px;font-weight:7
    <div><label for="scriptLength">Video Length</label><select class="field" id="scriptLength"><option>3–5 minutes</option><option selected>8–10 minutes</option><option>12–15 minutes</option><option>20+ minutes</option></select></div>
    <div><label for="scriptTone">Video Tone</label><select class="field" id="scriptTone"><option>Friendly and conversational</option><option>Educational and professional</option><option>Energetic and entertaining</option><option>Storytelling</option></select></div>
    <div><label for="scriptLanguage">Language</label><select class="field" id="scriptLanguage"><option>English</option><option>Urdu</option><option>Roman Urdu</option></select></div>
-  </div>
-  <div class="tool-actions"><button class="primary-btn" id="generateScript">Generate Full Script ✦</button><button class="secondary-btn" id="clearScript">Clear</button></div>
+  </div>  <div class="tool-actions"><button class="primary-btn" id="generateScript">Generate Full Script ✦</button><button class="secondary-btn" id="clearScript">Clear</button></div>
   <div class="status" id="scriptStatus"></div>
   <div class="output" id="scriptOutput"><h3>Your Generated Script</h3><div class="output-text" id="scriptText"></div><div class="tool-actions"><button class="secondary-btn" id="copyScript">Copy Script</button></div></div>
  </div>
@@ -437,8 +436,7 @@ async function sendChat(){
  chatHistory.push({role:"user",content:message});chatHistory=chatHistory.slice(-8);
  chatBusy=true;$("sendChat").disabled=true;$("sendChat").textContent="...";
  const waiting=addChat("assistant","CreatorPulse AI is thinking...");
- try{
-  const r=await fetch("/api/ai-chat",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({messages:chatHistory})});
+ try{  const r=await fetch("/api/ai-chat",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({messages:chatHistory})});
   const data=await r.json();if(r.status===401){window.location.href="/login.html";throw new Error("Please log in again.")}
   if(!r.ok)throw new Error(data.error||"AI could not respond.");
   waiting.textContent=data.reply||"No response returned.";
@@ -577,18 +575,22 @@ $("copyToolOutput").onclick=async()=>{
 
 /* YOUTUBE CHANNEL CONNECTION */
 async function loadYoutubeStatus(){
- const btn=$("refreshYoutube");btn.disabled=true;
+ const btn=$("refreshYoutube");
+ btn.disabled=true;
+
  try{
   const r=await fetch("/api/youtube/status",{credentials:"same-origin"});
   const d=await r.json();
+
   if(!r.ok)throw new Error(d.error||"Could not check YouTube status.");
+
   if(d.connected){
    $("youtubeConnectionTitle").textContent="YouTube channel connected";
    $("youtubeConnectionText").textContent="Your channel is authorized. Load your available analytics below.";
    $("connectYoutube").style.display="none";
    $("youtubeAnalytics").style.display="block";
    $("overviewChannelState").textContent="Connected";
-   $("youtubeChannelTitle").textContent=d.channel_title||"Connected YouTube Channel";
+   $("youtubeChannelTitle").textContent=d.channel?.title||"Connected YouTube Channel";
    await loadYoutubeAnalytics();
   }else{
    $("youtubeConnectionTitle").textContent="Connect your YouTube channel";
@@ -597,23 +599,38 @@ async function loadYoutubeStatus(){
    $("youtubeAnalytics").style.display="none";
    $("overviewChannelState").textContent="Not connected";
   }
- }catch(e){showStatus("youtubeStatus",e.message)}
- finally{btn.disabled=false}
+ }catch(e){
+  showStatus("youtubeStatus",e.message);
+ }finally{
+  btn.disabled=false;
+ }
 }
+
 async function loadYoutubeAnalytics(){
  try{
   const r=await fetch("/api/youtube/analytics",{credentials:"same-origin"});
   const d=await r.json();
+
   if(!r.ok)throw new Error(d.error||"Could not load YouTube analytics.");
-  const a=d.analytics||d.data||d;
+
+  const a=d.analytics||{};
+  $("youtubeChannelTitle").textContent=d.channel?.title||"Your YouTube Channel";
   $("ytViews").textContent=Number(a.views||0).toLocaleString();
   $("ytGained").textContent=Number(a.subscribersGained||0).toLocaleString();
-  $("ytWatch").textContent=Number(a.estimatedMinutesWatched||0).toLocaleString();
+  $("ytWatch").textContent=Number(a.watchTimeMinutes||0).toLocaleString();
   $("ytLikes").textContent=Number(a.likes||0).toLocaleString();
-  $("youtubePeriod").textContent="Reporting period: "+(d.startDate||"Available report")+" to "+(d.endDate||"latest available date")+". YouTube analytics may be delayed.";
+
+  $("youtubePeriod").textContent="Reporting period: "+
+   (d.period?.startDate||"Available report")+" to "+
+   (d.period?.endDate||"latest available date")+
+   ". YouTube analytics may be delayed.";
+
   $("youtubeStatus").style.display="none";
- }catch(e){showStatus("youtubeStatus",e.message)}
+ }catch(e){
+  showStatus("youtubeStatus",e.message);
+ }
 }
+
 $("connectYoutube").onclick=()=>{window.location.href="/auth/youtube"};
 $("refreshYoutube").onclick=loadYoutubeStatus;
 $("disconnectYoutube").onclick=async()=>{
