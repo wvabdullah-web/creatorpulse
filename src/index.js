@@ -1,4 +1,3 @@
-
 const json = (data, status = 200, headers = {}) =>
   Response.json(data, { status, headers });
 
@@ -77,6 +76,12 @@ function googleCookieHeaders() {
   ];
 }
 
+function youtubeCookieHeaders() {
+  return [
+    "cp_youtube_state=; HttpOnly; Secure; SameSite=Lax; Path=/auth/youtube; Max-Age=0"
+  ];
+}
+
 async function createSession(env, userId) {
   const token = toHex(crypto.getRandomValues(new Uint8Array(32)));
   const tokenHash = toHex(await sha256(token));
@@ -105,7 +110,7 @@ async function getUser(request, env) {
   `).bind(tokenHash, new Date().toISOString()).first();
 }
 
-// SEND VERIFICATION EMAIL
+// EMAIL VERIFICATION
 async function sendVerificationEmail(env, email, token, origin) {
   if (!env.RESEND_API_KEY) {
     throw new Error("Resend API key is missing");
@@ -213,6 +218,150 @@ async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
   return payload;
 }
 
+// YOUTUBE TOKEN ENCRYPTION
+async function getYoutubeEncryptionKey(env) {
+  if (!env.YOUTUBE_TOKEN_ENCRYPTION_KEY) {
+    throw new Error("YouTube encryption secret is missing");
+  }
+
+  const digest = await sha256(env.YOUTUBE_TOKEN_ENCRYPTION_KEY);
+
+  return crypto.subtle.importKey(
+    "raw",
+    digest,
+    { name: "AES-GCM" },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+
+async function encryptYoutubeToken(token, env) {
+  if (!token) return null;
+
+  const key = await getYoutubeEncryptionKey(env);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+
+  const encrypted = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    key,
+    encoder.encode(token)
+  );
+
+  const combined = new Uint8Array(iv.length + encrypted.byteLength);
+  combined.set(iv, 0);
+  combined.set(new Uint8Array(encrypted), iv.length);
+
+  return base64url(combined);
+}
+
+async function decryptYoutubeToken(value, env) {
+  if (!value) return null;
+
+  const key = await getYoutubeEncryptionKey(env);
+  const combined = fromBase64url(value);
+
+  const iv = combined.slice(0, 12);
+  const encrypted = combined.slice(12);
+
+  const decrypted = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv },
+    key,
+    encrypted
+  );
+
+  return new TextDecoder().decode(decrypted);
+}
+
+// YOUTUBE OAUTH TOKEN REFRESH
+async function refreshYoutubeAccessToken(connection, env) {
+  const refreshToken = await decryptYoutubeToken(
+    connection.refresh_token_encrypted,
+    env
+  );
+
+  if (!refreshToken) {
+    throw new Error("YouTube reconnection required");
+  }
+
+  const response = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: new URLSearchParams({
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      refresh_token: refreshToken,
+      grant_type: "refresh_token"
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.access_token) {
+    console.error("YouTube token refresh failed:", data.error || response.status);
+    throw new Error("YouTube authorization expired. Please reconnect your channel.");
+  }
+
+  const encryptedAccessToken = await encryptYoutubeToken(
+    data.access_token,
+    env
+  );
+
+  const expiresAt = new Date(
+    Date.now() + Number(data.expires_in || 3600) * 1000
+  ).toISOString();
+
+  await env.DB.prepare(`
+    UPDATE youtube_connections
+    SET access_token_encrypted = ?,
+        token_expires_at = ?,
+        updated_at = CURRENT_TIMESTAMP
+    WHERE user_id = ?
+  `).bind(
+    encryptedAccessToken,
+    expiresAt,
+    connection.user_id
+  ).run();
+
+  return data.access_token;
+}
+
+// GET A VALID YOUTUBE ACCESS TOKEN
+async function getYoutubeAccessToken(connection, env) {
+  const expiresAt = connection.token_expires_at
+    ? new Date(connection.token_expires_at).getTime()
+    : 0;
+
+  if (expiresAt > Date.now() + 60000) {
+    return decryptYoutubeToken(
+      connection.access_token_encrypted,
+      env
+    );
+  }
+
+  return refreshYoutubeAccessToken(connection, env);
+}
+
+// GOOGLE API HELPER
+async function googleApi(url, accessToken) {
+  const response = await fetch(url, {
+    headers: {
+      "Authorization": `Bearer ${accessToken}`,
+      "Accept": "application/json"
+    }
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    console.error("Google API error:", response.status, data.error?.message || "");
+    throw new Error("YouTube data could not be loaded. Please try again.");
+  }
+
+  return data;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -260,6 +409,207 @@ export default {
         return new Response("Verification could not be completed. Please try again.", {
           status: 500
         });
+      }
+    }
+
+    // YOUTUBE CONNECTION START
+    if (url.pathname === "/auth/youtube") {
+      if (request.method !== "GET") {
+        return json({ error: "Method not allowed" }, 405);
+      }
+
+      const user = await getUser(request, env);
+
+      if (!user) {
+        return Response.redirect(url.origin + "/login.html", 302);
+      }
+
+      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+        return json({ error: "Google OAuth configuration is missing." }, 500);
+      }
+
+      const state = base64url(
+        crypto.getRandomValues(new Uint8Array(32))
+      );
+
+      const redirectUri = url.origin + "/auth/youtube/callback";
+
+      const googleUrl = new URL(
+        "https://accounts.google.com/o/oauth2/v2/auth"
+      );
+
+      googleUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+      googleUrl.searchParams.set("redirect_uri", redirectUri);
+      googleUrl.searchParams.set("response_type", "code");
+      googleUrl.searchParams.set(
+        "scope",
+        "https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly"
+      );
+      googleUrl.searchParams.set("state", state);
+      googleUrl.searchParams.set("access_type", "offline");
+      googleUrl.searchParams.set("prompt", "consent");
+
+      const headers = new Headers({
+        Location: googleUrl.toString(),
+        "Cache-Control": "no-store"
+      });
+
+      headers.append(
+        "Set-Cookie",
+        `cp_youtube_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/auth/youtube; Max-Age=600`
+      );
+
+      return new Response(null, { status: 302, headers });
+    }
+
+    // YOUTUBE CONNECTION CALLBACK
+    if (url.pathname === "/auth/youtube/callback") {
+      if (request.method !== "GET") {
+        return json({ error: "Method not allowed" }, 405);
+      }
+
+      const user = await getUser(request, env);
+      const savedState = getCookie(request, "cp_youtube_state");
+      const returnedState = url.searchParams.get("state");
+      const code = url.searchParams.get("code");
+      const googleError = url.searchParams.get("error");
+
+      const headers = new Headers({
+        "Cache-Control": "no-store"
+      });
+
+      youtubeCookieHeaders().forEach(c => headers.append("Set-Cookie", c));
+
+      if (!user) {
+        headers.set("Location", "/login.html");
+        return new Response(null, { status: 302, headers });
+      }
+
+      if (googleError) {
+        headers.set("Location", "/dashboard.html?youtube=cancelled");
+        return new Response(null, { status: 302, headers });
+      }
+
+      if (
+        !savedState ||
+        !returnedState ||
+        savedState !== returnedState ||
+        !code
+      ) {
+        headers.set("Location", "/dashboard.html?youtube=error");
+        return new Response(null, { status: 302, headers });
+      }
+
+      try {
+        const redirectUri = url.origin + "/auth/youtube/callback";
+
+        const tokenResponse = await fetch(
+          "https://oauth2.googleapis.com/token",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+              code,
+              client_id: env.GOOGLE_CLIENT_ID,
+              client_secret: env.GOOGLE_CLIENT_SECRET,
+              redirect_uri: redirectUri,
+              grant_type: "authorization_code"
+            })
+          }
+        );
+
+        const tokens = await tokenResponse.json();
+
+        if (!tokenResponse.ok || !tokens.access_token) {
+          console.error("YouTube token exchange failed:", tokens.error || "");
+          throw new Error("Google authorization failed");
+        }
+
+        const channelUrl = new URL(
+          "https://www.googleapis.com/youtube/v3/channels"
+        );
+
+        channelUrl.searchParams.set("part", "snippet,statistics");
+        channelUrl.searchParams.set("mine", "true");
+
+        const channelData = await googleApi(
+          channelUrl.toString(),
+          tokens.access_token
+        );
+
+        const channel = channelData.items?.[0];
+
+        if (!channel) {
+          throw new Error("No YouTube channel was found for this Google account.");
+        }
+
+        const encryptedAccessToken = await encryptYoutubeToken(
+          tokens.access_token,
+          env
+        );
+
+        const expiresAt = new Date(
+          Date.now() + Number(tokens.expires_in || 3600) * 1000
+        ).toISOString();
+
+        const existing = await env.DB.prepare(`
+          SELECT refresh_token_encrypted
+          FROM youtube_connections
+          WHERE user_id = ?
+        `).bind(user.id).first();
+
+        let encryptedRefreshToken =
+          existing?.refresh_token_encrypted || null;
+
+        if (tokens.refresh_token) {
+          encryptedRefreshToken = await encryptYoutubeToken(
+            tokens.refresh_token,
+            env
+          );
+        }
+
+        if (!encryptedRefreshToken) {
+          throw new Error("Google did not provide a refresh token. Please reconnect and approve access.");
+        }
+
+        await env.DB.prepare(`
+          INSERT INTO youtube_connections (
+            id,
+            user_id,
+            channel_id,
+            channel_title,
+            access_token_encrypted,
+            refresh_token_encrypted,
+            token_expires_at
+          )
+          VALUES (?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(user_id) DO UPDATE SET
+            channel_id = excluded.channel_id,
+            channel_title = excluded.channel_title,
+            access_token_encrypted = excluded.access_token_encrypted,
+            refresh_token_encrypted = excluded.refresh_token_encrypted,
+            token_expires_at = excluded.token_expires_at,
+            updated_at = CURRENT_TIMESTAMP
+        `).bind(
+          crypto.randomUUID(),
+          user.id,
+          channel.id,
+          channel.snippet?.title || "YouTube Channel",
+          encryptedAccessToken,
+          encryptedRefreshToken,
+          expiresAt
+        ).run();
+
+        headers.set("Location", "/dashboard.html?youtube=connected");
+
+        return new Response(null, { status: 302, headers });
+
+      } catch (error) {
+        console.error("YouTube connection error:", error?.message || String(error));
+        headers.set("Location", "/dashboard.html?youtube=error");
+        return new Response(null, { status: 302, headers });
       }
     }
 
@@ -473,6 +823,163 @@ export default {
             id: user.id,
             email: user.email,
             email_verified: true
+          });
+        }
+
+        // YOUTUBE CONNECTION STATUS
+        if (url.pathname === "/api/youtube/status" && request.method === "GET") {
+          const user = await getUser(request, env);
+          if (!user) return json({ error: "Not logged in" }, 401);
+
+          const connection = await env.DB.prepare(`
+            SELECT channel_id, channel_title, created_at, updated_at
+            FROM youtube_connections
+            WHERE user_id = ?
+          `).bind(user.id).first();
+
+          return json({
+            connected: Boolean(connection),
+            channel: connection ? {
+              id: connection.channel_id,
+              title: connection.channel_title,
+              connected_at: connection.created_at
+            } : null
+          }, 200, {
+            "Cache-Control": "no-store"
+          });
+        }
+
+        // YOUTUBE ANALYTICS
+        if (url.pathname === "/api/youtube/analytics" && request.method === "GET") {
+          const user = await getUser(request, env);
+          if (!user) return json({ error: "Not logged in" }, 401);
+
+          const connection = await env.DB.prepare(`
+            SELECT *
+            FROM youtube_connections
+            WHERE user_id = ?
+          `).bind(user.id).first();
+
+          if (!connection) {
+            return json({
+              error: "Connect your YouTube channel first.",
+              connected: false
+            }, 404);
+          }
+
+          const accessToken = await getYoutubeAccessToken(connection, env);
+
+          // Channel overview from YouTube Data API
+          const channelUrl = new URL(
+            "https://www.googleapis.com/youtube/v3/channels"
+          );
+
+          channelUrl.searchParams.set("part", "snippet,statistics");
+          channelUrl.searchParams.set("id", connection.channel_id);
+
+          const channelData = await googleApi(
+            channelUrl.toString(),
+            accessToken
+          );
+
+          const channel = channelData.items?.[0];
+
+          if (!channel) {
+            return json({
+              error: "YouTube channel information is unavailable."
+            }, 502);
+          }
+
+          // Use the most recent 28 complete UTC days
+          const end = new Date();
+          end.setUTCDate(end.getUTCDate() - 2);
+
+          const start = new Date(end);
+          start.setUTCDate(start.getUTCDate() - 27);
+
+          const dateString = date =>
+            date.toISOString().slice(0, 10);
+
+          const analyticsUrl = new URL(
+            "https://youtubeanalytics.googleapis.com/v2/reports"
+          );
+
+          analyticsUrl.searchParams.set("ids", "channel==MINE");
+          analyticsUrl.searchParams.set("startDate", dateString(start));
+          analyticsUrl.searchParams.set("endDate", dateString(end));
+          analyticsUrl.searchParams.set(
+            "metrics",
+            "views,estimatedMinutesWatched,subscribersGained,subscribersLost,likes,comments,shares"
+          );
+
+          const report = await googleApi(
+            analyticsUrl.toString(),
+            accessToken
+          );
+
+          const headers = report.columnHeaders || [];
+          const row = report.rows?.[0] || [];
+
+          const metrics = {};
+
+          headers.forEach((header, index) => {
+            metrics[header.name] = Number(row[index] || 0);
+          });
+
+          return json({
+            status: "ok",
+            channel: {
+              id: channel.id,
+              title: channel.snippet?.title || connection.channel_title,
+              description: channel.snippet?.description || "",
+              thumbnail:
+                channel.snippet?.thumbnails?.high?.url ||
+                channel.snippet?.thumbnails?.default?.url ||
+                null,
+              publishedAt: channel.snippet?.publishedAt || null,
+              subscribers: Number(channel.statistics?.subscriberCount || 0),
+              totalViews: Number(channel.statistics?.viewCount || 0),
+              videoCount: Number(channel.statistics?.videoCount || 0),
+              hiddenSubscriberCount:
+                Boolean(channel.statistics?.hiddenSubscriberCount)
+            },
+            period: {
+              startDate: dateString(start),
+              endDate: dateString(end),
+              days: 28
+            },
+            analytics: {
+              views: metrics.views || 0,
+              watchTimeMinutes: metrics.estimatedMinutesWatched || 0,
+              watchTimeHours:
+                Math.round((metrics.estimatedMinutesWatched || 0) / 60 * 100) / 100,
+              subscribersGained: metrics.subscribersGained || 0,
+              subscribersLost: metrics.subscribersLost || 0,
+              likes: metrics.likes || 0,
+              comments: metrics.comments || 0,
+              shares: metrics.shares || 0
+            }
+          }, 200, {
+            "Cache-Control": "private, max-age=300"
+          });
+        }
+
+        // DISCONNECT YOUTUBE CHANNEL
+        if (url.pathname === "/api/youtube/disconnect") {
+          if (request.method !== "POST") {
+            return json({ error: "Method not allowed" }, 405);
+          }
+
+          const user = await getUser(request, env);
+          if (!user) return json({ error: "Not logged in" }, 401);
+
+          await env.DB.prepare(
+            "DELETE FROM youtube_connections WHERE user_id = ?"
+          ).bind(user.id).run();
+
+          return json({
+            status: "ok",
+            connected: false
           });
         }
 
@@ -789,7 +1296,9 @@ Keep answers friendly, professional and easy to understand.
           error?.message || String(error)
         );
 
-        return json({ error: "Something went wrong" }, 500);
+        return json({
+          error: error?.message || "Something went wrong"
+        }, 500);
       }
     }
 
