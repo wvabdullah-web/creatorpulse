@@ -65,7 +65,7 @@ async function hashPassword(password, saltHex) {
   );
 
   const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" },
+    { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
     key,
     256
   );
@@ -1280,7 +1280,7 @@ Keep answers friendly, professional and easy to understand.
           const passwordResult = await hashPassword(password);
 
           const newPasswordHash =
-            `pbkdf2$310000$${passwordResult.salt}$${passwordResult.hash}`;
+            `pbkdf2$100000$${passwordResult.salt}$${passwordResult.hash}`;
 
           await env.DB.prepare(
             "UPDATE users SET password_hash = ? WHERE id = ?"
@@ -1347,7 +1347,7 @@ Keep answers friendly, professional and easy to understand.
           `).bind(
             id,
             email,
-            `pbkdf2$310000$${passwordResult.salt}$${passwordResult.hash}`
+            `pbkdf2$100000$${passwordResult.salt}$${passwordResult.hash}`
           ).run();
 
           const verificationToken =
