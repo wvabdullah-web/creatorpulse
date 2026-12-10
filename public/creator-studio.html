@@ -1,246 +1,109 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Creator Studio | CreatorPulse</title>
+<link rel="stylesheet" href="/styles.css">
 <style>
-:root {
-  --bg:#080d1b;
-  --panel:#101a30;
-  --panel2:#14213b;
-  --border:#233451;
-  --blue:#3987ff;
-  --cyan:#35d5e8;
-  --text:#f3f7ff;
-  --muted:#93a4c0;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Segoe UI,Arial,sans-serif;
-}
-button,textarea,input{font:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;background:#0b1427;border-right:1px solid var(--border);
-  padding:25px 17px;flex-shrink:0;
-}
-.logo{font-size:22px;font-weight:800;margin:5px 8px 35px}
-.logo span{color:var(--cyan)}
-.nav-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:25px 10px 12px}
-.nav{
-  display:block;width:100%;text-align:left;padding:13px 12px;
-  margin:5px 0;border:1px solid transparent;border-radius:10px;
-  background:transparent;color:#bdcbe0;cursor:pointer;
-}
-.nav:hover,.nav.active{background:#172b4d;border-color:#294b79;color:white}
-.nav.active{box-shadow:inset 3px 0 var(--cyan)}
-.sidebar-bottom{margin-top:35px;padding:14px;border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
-.main{flex:1;min-width:0;padding:35px clamp(18px,5vw,65px)}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
-.back{color:#a9c8ff;text-decoration:none;font-size:14px}
-.pill{border:1px solid #275c70;color:var(--cyan);padding:7px 12px;border-radius:30px;font-size:12px}
-h1{font-size:clamp(27px,4vw,38px);margin:0 0 10px}
-.subtitle{color:var(--muted);line-height:1.7;margin:0 0 30px}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:22px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:23px}
-.panel h2{font-size:17px;margin:0 0 8px}
-.hint{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 22px}
-label{display:block;font-size:13px;color:#c5d2e7;margin:18px 0 9px}
-textarea,input{
-  width:100%;background:#0a1325;border:1px solid #2a3d5b;
-  color:white;border-radius:10px;padding:13px;outline:none;
-}
-textarea{min-height:145px;resize:vertical;line-height:1.6}
-textarea:focus,input:focus{border-color:var(--blue)}
-select{
-  width:100%;background:#0a1325;color:white;border:1px solid #2a3d5b;
-  border-radius:10px;padding:13px;
-}
-.generate{
-  width:100%;border:0;border-radius:10px;padding:14px;margin-top:20px;
-  background:linear-gradient(100deg,var(--blue),#2462d8);
-  color:white;font-weight:700;cursor:pointer;
-}
-.generate:hover{filter:brightness(1.12)}
-.generate:disabled{opacity:.55;cursor:wait}
-.output{min-height:300px;white-space:pre-wrap;line-height:1.8;color:#dce8fb;font-size:14px;overflow-wrap:anywhere}
-.empty{text-align:center;padding:65px 12px;color:var(--muted)}
-.empty .symbol{font-size:35px;margin-bottom:12px}
-.status{font-size:12px;color:var(--muted);margin-top:13px;min-height:18px}
-.small-title{font-size:12px;color:var(--cyan);letter-spacing:1px;margin-bottom:14px}
-.footer{margin-top:30px;color:#71829f;font-size:12px}
-@media(max-width:850px){
- .app{display:block}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border);padding:15px}
- .logo{margin:5px 8px 15px}.nav-label,.sidebar-bottom{display:none}
- .nav{display:inline-block;width:auto;margin:3px;padding:10px}
- .main{padding:25px 17px}.workspace{grid-template-columns:1fr}
-}
+.studio-app{display:flex;min-height:100vh}
+.studio-sidebar{width:245px;background:#0B1427;border-right:1px solid var(--border);padding:25px 17px;flex-shrink:0}
+.studio-main{flex:1;min-width:0;padding:35px clamp(18px,5vw,65px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px;flex-wrap:wrap}
+.back{color:#A9C8FF;font-size:14px}
+@media(max-width:850px){.studio-app{display:block}.studio-sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border);padding:15px}.studio-main{padding:25px 17px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="logo">Creator<span>Pulse</span></div>
-  <div class="nav-label">CREATOR WORKSPACE</div>
-  <button class="nav" onclick="location.href='/dashboard.html'">← Main Dashboard</button>
-  <div class="nav-label">AI CREATOR TOOLS</div>
-  <button class="nav active" data-tool="ideas" onclick="selectTool('ideas',this)">✦ Video Ideas</button>
-  <button class="nav" data-tool="hooks" onclick="selectTool('hooks',this)">⚡ Hook Generator</button>
-  <button class="nav" data-tool="outline" onclick="selectTool('outline',this)">☷ Video Outline</button>
-  <button class="nav" data-tool="hashtags" onclick="selectTool('hashtags',this)"># Hashtag Generator</button>
-  <button class="nav" data-tool="shorts" onclick="selectTool('shorts',this)">▶ Shorts Ideas</button>
-  <div class="sidebar-bottom">CreatorPulse AI Studio<br>AI tools use your existing CreatorPulse account.</div>
+<div class="studio-app">
+<aside class="studio-sidebar">
+  <div class="logo" style="margin:5px 8px 28px">Creator<span>Pulse</span></div>
+  <div class="nav-label">Creator workspace</div>
+  <a class="nav-btn" href="/dashboard.html">← Main Dashboard</a>
+  <div class="nav-label">AI Creator Tools — Preview only</div>
+  <button class="nav-btn active" data-tool="ideas" onclick="selectTool('ideas',this)">✦ Video Ideas</button>
+  <button class="nav-btn" data-tool="hooks" onclick="selectTool('hooks',this)">⚡ Hook Generator</button>
+  <button class="nav-btn" data-tool="outline" onclick="selectTool('outline',this)">☷ Video Outline</button>
+  <button class="nav-btn" data-tool="hashtags" onclick="selectTool('hashtags',this)"># Hashtag Generator</button>
+  <button class="nav-btn" data-tool="shorts" onclick="selectTool('shorts',this)">▶ Shorts Ideas</button>
+  <div class="sidebar-bottom"><strong>CreatorPulse AI Studio</strong><p>Preview only in this redesign. Inputs are shown for layout and are not sent to any service.</p></div>
 </aside>
-
-<main class="main">
+<main class="studio-main">
   <div class="topbar">
     <a class="back" href="/dashboard.html">← Back to Dashboard</a>
-    <span class="pill">✦ AI CREATOR STUDIO</span>
+    <span class="pill">✦ AI CREATOR STUDIO · <span class="badge badge-preview">Preview only</span></span>
   </div>
-
   <h1 id="pageTitle">Video Ideas Generator</h1>
-  <p class="subtitle" id="pageSubtitle">Discover fresh video concepts for your next upload.</p>
-
-  <div class="workspace">
+  <p class="subtitle" id="pageSubtitle" style="color:var(--muted);line-height:1.7;margin:10px 0 30px">Discover fresh video concepts for your next upload.</p>
+  <div class="studio-grid">
     <section class="panel">
       <h2>Build your next idea</h2>
-      <p class="hint">Tell the AI about your channel and the content you want to create.</p>
-
+      <p class="hint" style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 10px">Tell us about your channel and the content you want to create. This is a preview layout — nothing is sent or generated.</p>
       <label for="topic">Your topic or niche</label>
       <input id="topic" placeholder="Example: Gaming, technology, education...">
-
       <label for="audience">Target audience (optional)</label>
       <input id="audience" placeholder="Example: Beginners, students, gamers...">
-
       <label for="details">Extra instructions (optional)</label>
       <textarea id="details" placeholder="Describe your video, preferred style, language, or any extra details..."></textarea>
-
-      <button class="generate" id="generateBtn" onclick="generateContent()">✦ Generate with AI</button>
+      <button class="btn btn-secondary btn-block" id="generateBtn" type="button" onclick="showPreview()">✦ Show Preview</button>
       <div class="status" id="status"></div>
     </section>
-
     <section class="panel">
-      <div class="small-title">YOUR AI RESULTS</div>
+      <div style="font-size:12px;color:var(--cyan);letter-spacing:1px;margin-bottom:14px">YOUR PREVIEW</div>
       <h2 id="resultTitle">Creative workspace</h2>
-      <div class="output" id="output"><div class="empty"><div class="symbol">✧</div>Your generated content will appear here.<br><br>Choose a tool, enter a topic, and click Generate.</div></div>
-      <button class="generate" id="copyBtn" onclick="copyResult()" style="display:none">Copy result</button>
+      <div class="output show" id="output" style="min-height:260px">Preview — generation is unavailable in this redesign. Your input is shown here only.</div>
+      <button class="btn btn-secondary" id="copyBtn" type="button" onclick="copyResult()" style="display:none;margin-top:12px">Copy My Input</button>
     </section>
   </div>
-  <div class="footer">CreatorPulse · Create smarter, grow creatively.</div>
+  <div class="app-footer">CreatorPulse · Create smarter, grow creatively.</div>
 </main>
 </div>
-
 <script>
-const tools = {
- ideas:{
-  title:"Video Ideas Generator",
-  subtitle:"Discover fresh video concepts for your next upload.",
-  result:"Your video ideas",
-  prompt:"Generate 10 original YouTube video ideas for the following creator niche. For each idea provide a compelling title, a short explanation, and why viewers might find it interesting. Do not invent search volumes or guarantee virality."
- },
- hooks:{
-  title:"Hook Generator",
-  subtitle:"Create attention-grabbing openings for your videos.",
-  result:"Your video hooks",
-  prompt:"Create 10 engaging opening hooks for a YouTube video in this niche. Make them varied, natural, clear and suitable for the target audience. Avoid misleading clickbait."
- },
- outline:{
-  title:"Video Outline Generator",
-  subtitle:"Turn your topic into a structured video plan.",
-  result:"Your video outline",
-  prompt:"Create a detailed YouTube video outline for this topic. Include an introduction, main sections, useful talking points, transitions, and a conclusion. Make it easy for a creator to follow."
- },
- hashtags:{
-  title:"Hashtag Generator",
-  subtitle:"Find relevant hashtag ideas for your content.",
-  result:"Your hashtag ideas",
-  prompt:"Suggest relevant YouTube hashtags for this content. Organize them into broad, niche-specific and topic-specific groups. Explain briefly which groups fit best. Do not claim these hashtags have verified search volume."
- },
- shorts:{
-  title:"YouTube Shorts Ideas",
-  subtitle:"Find short-form content concepts for your channel.",
-  result:"Your Shorts concepts",
-  prompt:"Generate 10 original YouTube Shorts concepts for this niche. For each include a short title, opening hook, simple content structure, and suggested ending. Keep each concept suitable for short-form video."
- }
+var tools = {
+  ideas:{title:"Video Ideas Generator", subtitle:"Discover fresh video concepts for your next upload.", result:"Your video ideas"},
+  hooks:{title:"Hook Generator", subtitle:"Create attention-grabbing openings for your videos.", result:"Your video hooks"},
+  outline:{title:"Video Outline Generator", subtitle:"Turn your topic into a structured video plan.", result:"Your video outline"},
+  hashtags:{title:"Hashtag Generator", subtitle:"Find relevant hashtag ideas for your content.", result:"Your hashtag ideas"},
+  shorts:{title:"YouTube Shorts Ideas", subtitle:"Find short-form content concepts for your channel.", result:"Your Shorts concepts"}
 };
-
-let currentTool="ideas";
-let latestResult="";
-
-function selectTool(name,button){
- currentTool=name;
- document.querySelectorAll(".nav[data-tool]").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- const tool=tools[name];
- document.getElementById("pageTitle").textContent=tool.title;
- document.getElementById("pageSubtitle").textContent=tool.subtitle;
- document.getElementById("resultTitle").textContent=tool.result;
- document.getElementById("output").innerHTML='<div class="empty"><div class="symbol">✧</div>Enter your topic and generate new content.</div>';
- document.getElementById("status").textContent="";
- document.getElementById("copyBtn").style.display="none";
- latestResult="";
+var currentTool = "ideas";
+var latestInput = "";
+function selectTool(name, button){
+  currentTool = name;
+  document.querySelectorAll(".nav-btn[data-tool]").forEach(function(b){ b.classList.remove("active"); });
+  if(button) button.classList.add("active");
+  var tool = tools[name];
+  document.getElementById("pageTitle").textContent = tool.title;
+  document.getElementById("pageSubtitle").textContent = tool.subtitle;
+  document.getElementById("resultTitle").textContent = tool.result;
+  var out = document.getElementById("output");
+  out.textContent = "Preview — generation is unavailable in this redesign. Your input is shown here only.";
+  out.classList.add("show");
+  document.getElementById("status").textContent = "";
+  document.getElementById("copyBtn").style.display = "none";
+  latestInput = "";
 }
-
-async function generateContent(){
- const topic=document.getElementById("topic").value.trim();
- const audience=document.getElementById("audience").value.trim();
- const details=document.getElementById("details").value.trim();
- const status=document.getElementById("status");
- const output=document.getElementById("output");
- const btn=document.getElementById("generateBtn");
-
- if(!topic){
-  status.textContent="Please enter your topic or niche first.";
-  document.getElementById("topic").focus();
-  return;
- }
-
- btn.disabled=true;
- btn.textContent="Generating...";
- status.textContent="Connecting to CreatorPulse AI...";
- output.textContent="Your content is being generated. Please wait...";
- document.getElementById("copyBtn").style.display="none";
-
- const tool=tools[currentTool];
- const prompt=tool.prompt+
-  "\nCreator niche/topic: "+topic+
-  "\nTarget audience: "+(audience||"Not specified")+
-  "\nExtra instructions: "+(details||"None")+
-  "\nFormat the answer with clear headings and numbered items.";
-
- try{
-  const response=await fetch("/api/ai-chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({messages:[{role:"user",content:prompt}]})
-  });
-  const data=await response.json();
-  if(!response.ok) throw new Error(data.error||data.message||"AI request failed. Please try again.");
-  if(!data.reply) throw new Error("The AI returned an empty response.");
-  latestResult=data.reply;
-  output.textContent=latestResult;
-  status.textContent="Generation complete.";
-  document.getElementById("copyBtn").style.display="block";
- }catch(error){
-  output.textContent="We couldn't generate your content.\n\n"+error.message;
-  status.textContent="Please check your login and try again.";
- }finally{
-  btn.disabled=false;
-  btn.textContent="✦ Generate with AI";
- }
+function showPreview(){
+  var topic = document.getElementById("topic").value.trim();
+  var audience = document.getElementById("audience").value.trim();
+  var details = document.getElementById("details").value.trim();
+  var status = document.getElementById("status");
+  var output = document.getElementById("output");
+  if(!topic){ status.textContent = "Please enter your topic or niche first."; document.getElementById("topic").focus(); return; }
+  latestInput = "Tool: " + tools[currentTool].title + "\nTopic: " + topic + "\nAudience: " + (audience || "Not specified") + "\nExtra instructions: " + (details || "None");
+  output.textContent = "PREVIEW ONLY — " + tools[currentTool].title + "\n\n" + latestInput + "\n\nGeneration is unavailable in this redesign. Your input is shown here only and was not sent to any service.";
+  output.classList.add("show");
+  status.textContent = "Preview ready. Nothing was generated or sent.";
+  document.getElementById("copyBtn").style.display = "inline-block";
 }
-
 async function copyResult(){
- if(!latestResult)return;
- try{
-  await navigator.clipboard.writeText(latestResult);
-  document.getElementById("status").textContent="Result copied to clipboard.";
- }catch(e){
-  document.getElementById("status").textContent="Copy was blocked by your browser.";
- }
+  if(!latestInput) return;
+  try{
+    await navigator.clipboard.writeText(latestInput);
+    document.getElementById("status").textContent = "Your input was copied to clipboard.";
+  }catch(e){
+    document.getElementById("status").textContent = "Copy was blocked by your browser.";
+  }
 }
 </script>
 </body>
