@@ -155,7 +155,49 @@ async function sendVerificationEmail(env, email, token, origin) {
     throw new Error("Verification email could not be sent");
   }
 }
+// PASSWORD RESET EMAIL
+async function sendPasswordResetEmail(env, email, token, origin) {
+  if (!env.RESEND_API_KEY) {
+    throw new Error("Resend API key is missing");
+  }
 
+  const resetUrl =
+    `${origin}/reset-password.html?token=${encodeURIComponent(token)}`;
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      from: "CreatorPulse <onboarding@resend.dev>",
+      to: [email],
+      subject: "Reset your CreatorPulse password",
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:30px;color:#172033">
+          <h1 style="color:#2563eb">CreatorPulse</h1>
+          <h2>Password reset request</h2>
+          <p>We received a request to reset your CreatorPulse password.</p>
+          <p style="margin:30px 0">
+            <a href="${resetUrl}"
+              style="background:#2563eb;color:white;padding:14px 24px;text-decoration:none;border-radius:8px;font-weight:bold">
+              Reset Password
+            </a>
+          </p>
+          <p>This link expires in 30 minutes.</p>
+          <p>If you did not request this, you can ignore this email.</p>
+        </div>
+      `
+    })
+  });
+
+  if (!response.ok) {
+    const details = await response.text();
+    console.error("Password reset email error:", details);
+    throw new Error("Password reset email could not be sent");
+  }
+}
 // GOOGLE ID TOKEN VERIFICATION
 async function verifyGoogleIdToken(idToken, clientId, expectedNonce) {
   const parts = idToken.split(".");
@@ -1123,6 +1165,117 @@ Keep answers friendly, professional and easy to understand.
 
         if (request.method !== "POST") {
           return json({ error: "Method not allowed" }, 405);
+        }
+
+        // FORGOT PASSWORD
+        if (url.pathname === "/api/forgot-password") {
+          const body = await request.json();
+          const email = String(body.email || "").trim().toLowerCase();
+
+          const genericMessage = {
+            status: "ok",
+            message: "If an account exists with this email, a password reset link will be sent."
+          };
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return json(genericMessage);
+          }
+
+          const user = await env.DB.prepare(
+            "SELECT id, email FROM users WHERE email = ? AND email_verified = 1"
+          ).bind(email).first();
+
+          if (!user) return json(genericMessage);
+
+          try {
+            await env.DB.prepare(
+              "DELETE FROM password_reset_requests WHERE user_id = ?"
+            ).bind(user.id).run();
+
+            const token = toHex(
+              crypto.getRandomValues(new Uint8Array(32))
+            );
+
+            const tokenHash = toHex(await sha256(token));
+            const expires = new Date(
+              Date.now() + 30 * 60 * 1000
+            ).toISOString();
+
+            await env.DB.prepare(`
+              INSERT INTO password_reset_requests
+              (id, user_id, token_hash, expires_at)
+              VALUES (?, ?, ?, ?)
+            `).bind(
+              crypto.randomUUID(),
+              user.id,
+              tokenHash,
+              expires
+            ).run();
+
+            await sendPasswordResetEmail(
+              env,
+              user.email,
+              token,
+              url.origin
+            );
+          } catch (error) {
+            console.error("Password reset request failed:", error);
+          }
+
+          return json(genericMessage);
+        }
+
+        // RESET PASSWORD
+        if (url.pathname === "/api/reset-password") {
+          const body = await request.json();
+          const token = String(body.token || "");
+          const password = String(body.password || "");
+
+          if (password.length < 12) {
+            return json({
+              error: "Password must be at least 12 characters."
+            }, 400);
+          }
+
+          if (!/^[a-f0-9]{64}$/i.test(token)) {
+            return json({ error: "Invalid or expired reset link." }, 400);
+          }
+
+          const tokenHash = toHex(await sha256(token));
+
+          const resetRequest = await env.DB.prepare(`
+            SELECT user_id
+            FROM password_reset_requests
+            WHERE token_hash = ? AND expires_at > ?
+          `).bind(tokenHash, new Date().toISOString()).first();
+
+          if (!resetRequest) {
+            return json({
+              error: "Invalid or expired reset link."
+            }, 400);
+          }
+
+          const passwordResult = await hashPassword(password);
+
+          const newPasswordHash =
+            `pbkdf2$310000$${passwordResult.salt}$${passwordResult.hash}`;
+
+          await env.DB.prepare(
+            "UPDATE users SET password_hash = ? WHERE id = ?"
+          ).bind(newPasswordHash, resetRequest.user_id).run();
+
+          await env.DB.prepare(
+            "DELETE FROM password_reset_requests WHERE user_id = ?"
+          ).bind(resetRequest.user_id).run();
+
+          await env.DB.prepare(
+            "DELETE FROM sessions WHERE user_id = ?"
+          ).bind(resetRequest.user_id).run();
+
+          return json({
+            status: "ok",
+            message: "Password updated successfully. Please log in again."
+          });
         }
 
         // SIGNUP + SEND VERIFICATION EMAIL
