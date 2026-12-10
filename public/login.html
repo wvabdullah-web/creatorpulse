@@ -1,224 +1,88 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login | CreatorPulse</title>
-<style>
-:root{
-  --blue:#2563eb;
-  --blue-dark:#1d4ed8;
-  --text:#172b4d;
-  --muted:#8290a5;
-  --border:#e5ebf5;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
-  background:#f5f8ff;color:var(--text);
-  min-height:100vh;display:flex;flex-direction:column;
-}
-.top{
-  height:76px;background:white;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 6%;
-}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
-.brand-icon{
-  width:39px;height:39px;border-radius:12px;
-  background:linear-gradient(135deg,#2563eb,#55a9ff);
-  display:grid;place-items:center;color:white;font-size:20px;font-weight:900;
-}
-.brand-name{font-size:22px;font-weight:850;letter-spacing:-.7px}
-.brand-name span{color:var(--blue)}
-.top-link{font-size:13px;color:#687991}
-.top-link a{color:var(--blue);font-weight:750;text-decoration:none}
-main{
-  flex:1;display:grid;place-items:center;padding:35px 18px;
-}
-.login-card{
-  width:100%;max-width:445px;background:white;
-  border:1px solid var(--border);border-radius:21px;
-  padding:35px;box-shadow:0 15px 45px #1e40af0b;
-}
-.welcome-icon{
-  width:55px;height:55px;border-radius:16px;
-  background:#edf4ff;display:grid;place-items:center;
-  font-size:25px;margin-bottom:20px;
-}
-h1{font-size:27px;letter-spacing:-.8px;margin-bottom:9px}
-.subtitle{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:25px}
-.google{
-  width:100%;height:47px;border:1px solid var(--border);
-  border-radius:10px;background:white;color:#27364c;
-  font-weight:700;font-size:13px;text-decoration:none;
-  display:flex;align-items:center;justify-content:center;gap:11px;
-  transition:.2s;
-}
-.google:hover{background:#f7faff;border-color:#b8cdf6}
-.google img{width:19px;height:19px}
-.divider{
-  display:flex;align-items:center;gap:12px;
-  margin:23px 0;color:#9aa6b8;font-size:11px;
-}
-.divider:before,.divider:after{content:"";height:1px;background:var(--border);flex:1}
-label{display:block;font-size:12px;font-weight:750;margin:16px 0 8px}
-.field{position:relative}
-input{
-  width:100%;height:47px;padding:0 13px;
-  border:1px solid var(--border);border-radius:10px;
-  background:#fbfcff;outline:none;font-size:13px;color:var(--text);
-}
-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb12}
-.password-input{padding-right:65px}
-.show-password{
-  position:absolute;right:12px;top:14px;
-  border:0;background:none;color:var(--blue);
-  font-size:11px;font-weight:750;
-}
-.forgot{text-align:right;margin-top:11px}
-.forgot a{font-size:11px;color:var(--blue);text-decoration:none;font-weight:700}
-.submit{
-  width:100%;height:48px;margin-top:22px;
-  border:0;border-radius:10px;
-  background:linear-gradient(100deg,#2563eb,#4389f5);
-  color:white;font-weight:800;font-size:13px;
-  box-shadow:0 7px 17px #2563eb25;
-}
-.submit:hover{background:var(--blue-dark)}
-.submit:disabled{opacity:.65;cursor:not-allowed}
-.message{
-  display:none;margin-top:15px;padding:11px;
-  border-radius:9px;font-size:12px;line-height:1.6;
-}
-.message.error{display:block;background:#fff0f0;color:#c43d45}
-.message.success{display:block;background:#eafaf1;color:#18794e}
-.bottom-text{text-align:center;margin-top:23px;font-size:12px;color:var(--muted)}
-.bottom-text a{color:var(--blue);font-weight:800;text-decoration:none}
-.security{text-align:center;margin-top:22px;font-size:10px;color:#9aa6b8}
-footer{
-  text-align:center;padding:19px;color:#8b98ad;
-  font-size:11px;border-top:1px solid var(--border);background:white;
-}
-@media(max-width:480px){
- .top{padding:0 5%;height:68px}
- .brand-name{font-size:19px}
- .login-card{padding:26px 21px}
- h1{font-size:24px}
- .top-link{font-size:11px}
-}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-
-<header class="top">
-  <a class="brand" href="/">
+<body class="auth-page">
+<header class="auth-top">
+  <a class="brand" href="/" style="display:flex;align-items:center;gap:10px">
     <div class="brand-icon">C</div>
     <div class="brand-name">Creator<span>Pulse</span></div>
   </a>
   <div class="top-link">New here? <a href="/signup.html">Create account</a></div>
 </header>
-
-<main>
-  <section class="login-card">
-    <div class="welcome-icon">👋</div>
+<main class="auth-main">
+  <section class="auth-card">
+    <div class="auth-icon">👋</div>
     <h1>Welcome Back!</h1>
     <p class="subtitle">Sign in to your CreatorPulse workspace and continue growing your channel.</p>
-
-    <a class="google" href="/auth/google">
+    <a class="google-btn" href="/auth/google">
       <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
       Continue with Google
     </a>
-
     <div class="divider">OR CONTINUE WITH EMAIL</div>
-
+    <div class="message info" id="verifiedMessage" role="status"></div>
     <form id="loginForm">
       <label for="email">Email Address</label>
-      <input id="email" name="email" type="email"
-        placeholder="you@example.com" autocomplete="email" required>
-
+      <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
       <label for="password">Password</label>
       <div class="field">
-        <input class="password-input" id="password" name="password"
-          type="password" placeholder="Enter your password"
-          autocomplete="current-password" required>
+        <input class="password-input" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
         <button class="show-password" type="button" id="togglePassword">Show</button>
       </div>
-
-      <div class="forgot">
-        <a href="/forgot-password.html">Forgot password?</a>
-      </div>
-
-      <button class="submit" id="submitBtn" type="submit">Sign In →</button>
+      <div class="forgot"><a href="/forgot-password.html">Forgot password?</a></div>
+      <button class="btn btn-primary btn-block" id="submitBtn" type="submit" style="margin-top:22px">Sign In →</button>
       <div class="message" id="message" role="status"></div>
     </form>
-
-    <div class="bottom-text">
-      Don't have an account? <a href="/signup.html">Create one</a>
-    </div>
-
-    <div class="security">🔒 Secure login · CreatorPulse</div>
+    <div class="auth-bottom">Don&apos;t have an account? <a href="/signup.html">Create one</a></div>
+    <div class="auth-security">🔒 Secure login · CreatorPulse</div>
   </section>
 </main>
-
-<footer>© 2026 CreatorPulse · Analyze. Optimize. Grow.</footer>
-
+<footer class="auth-footer">© 2026 CreatorPulse · Analyse. Optimise. Grow.</footer>
 <script>
-const form=document.getElementById("loginForm");
-const message=document.getElementById("message");
-const submitBtn=document.getElementById("submitBtn");
-
+var form=document.getElementById("loginForm");
+var message=document.getElementById("message");
+var submitBtn=document.getElementById("submitBtn");
+var verifiedMessage=document.getElementById("verifiedMessage");
+if(new URLSearchParams(location.search).get("verified")==="1"){
+  verifiedMessage.textContent="Your email has been verified. You can now sign in.";
+  verifiedMessage.className="message info";
+}
 async function checkLogin(){
   try{
-    const response=await fetch("/api/me",{credentials:"same-origin"});
-    if(response.ok)window.location.replace("/dashboard.html");
+    var response=await fetch("/api/me",{credentials:"same-origin"});
+    if(response.ok) window.location.replace("/dashboard.html");
   }catch(e){}
 }
 checkLogin();
-
-document.getElementById("togglePassword").addEventListener("click",()=>{
-  const password=document.getElementById("password");
-  const button=document.getElementById("togglePassword");
-  const showing=password.type==="text";
+document.getElementById("togglePassword").addEventListener("click",function(){
+  var password=document.getElementById("password");
+  var button=document.getElementById("togglePassword");
+  var showing=password.type==="text";
   password.type=showing?"password":"text";
   button.textContent=showing?"Show":"Hide";
 });
-
-form.addEventListener("submit",async(event)=>{
+form.addEventListener("submit",async function(event){
   event.preventDefault();
-  message.className="message";
-  message.textContent="";
-  submitBtn.disabled=true;
-  submitBtn.textContent="Signing in...";
-
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-
+  message.className="message"; message.textContent="";
+  submitBtn.disabled=true; submitBtn.textContent="Signing in...";
+  var email=document.getElementById("email").value.trim();
+  var password=document.getElementById("password").value;
   try{
-    const response=await fetch("/api/login",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      credentials:"same-origin",
-      body:JSON.stringify({email,password})
-    });
-
-    const data=await response.json();
-
-    if(!response.ok){
-      throw new Error(data.error||"Login failed. Please try again.");
-    }
-
+    var response=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:email,password:password})});
+    var data=await response.json();
+    if(!response.ok) throw new Error(data.error||"Login failed. Please try again.");
     message.textContent="Login successful! Redirecting...";
     message.className="message success";
     window.location.href="/dashboard.html";
-
   }catch(error){
     message.textContent=error.message||"Something went wrong.";
     message.className="message error";
   }finally{
-    submitBtn.disabled=false;
-    submitBtn.textContent="Sign In →";
+    submitBtn.disabled=false; submitBtn.textContent="Sign In →";
   }
 });
 </script>
