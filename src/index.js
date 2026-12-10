@@ -29,7 +29,7 @@ async function sha256(value) {
   return new Uint8Array(hash);
 }
 
-async function hashPassword(password, saltHex) {
+async function hashPasswordasync function hashPassword(password, saltHex) {
   const salt = saltHex
     ? fromHex(saltHex)
     : crypto.getRandomValues(new Uint8Array(16));
@@ -52,30 +52,7 @@ async function hashPassword(password, saltHex) {
     salt: toHex(salt),
     hash: toHex(new Uint8Array(bits))
   };
-}  const salt = saltHex
-    ? fromHex(saltHex)
-    : crypto.getRandomValues(new Uint8Array(16));
-
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"]
-  );
-
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
-    key,
-    256
-  );
-
-  return {
-    salt: toHex(salt),
-    hash: toHex(new Uint8Array(bits))
-  };
 }
-
 function getCookie(request, name) {
   const cookies = request.headers.get("Cookie") || "";
   const item = cookies.split(";").find(c => c.trim().startsWith(name + "="));
