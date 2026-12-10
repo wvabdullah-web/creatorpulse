@@ -29,8 +29,7 @@ async function sha256(value) {
   return new Uint8Array(hash);
 }
 
-async function hashPasswordasync function hashPassword(password, saltHex) {
-  const salt = saltHex
+async function hashPassword(password, saltHex) {  const salt = saltHex
     ? fromHex(saltHex)
     : crypto.getRandomValues(new Uint8Array(16));
 
